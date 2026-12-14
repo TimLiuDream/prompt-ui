@@ -6,6 +6,18 @@ import { Demo } from './components/Demos'
 
 const GITHUB = 'https://github.com/TimLiuDream/prompt-ui'
 
+/* 跑马灯精选：只放视觉最出效果的 24 个，不随组件总数膨胀 */
+const MARQUEE_IDS = [
+  'magnetic', 'switch', 'like', 'liquid', 'payment', 'chart',
+  'achievement', 'weather', 'eyecare', 'lightbox', 'stream', 'donut',
+  'certificate', 'moodcal', 'streak', 'character', 'bubble', 'gallery',
+  'platform', 'templatepick', 'titlecards', 'ring', 'counter', 'tabs',
+]
+const MARQUEE = MARQUEE_IDS.map((id) => ITEMS.find((it) => it.id === id)!).filter(Boolean)
+const MARQUEE_A = MARQUEE.filter((_, i) => i % 2 === 0)
+const MARQUEE_B = MARQUEE.filter((_, i) => i % 2 === 1)
+
+
 function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState(false)
@@ -76,6 +88,24 @@ function CompCard({ item }: { item: ComponentItem }) {
         </button>
       </div>
     </article>
+  )
+}
+
+function Nav({ page }: { page: 'home' | 'library' }) {
+  return (
+    <header className="nav">
+      <a className="logo" href="#top">
+        <span className="logo-mark" />
+        Prompt UI
+      </a>
+      <nav className="nav-links">
+        <a href="#top" className={page === 'home' ? 'active' : ''}>首页</a>
+        <a href="#why">为什么</a>
+        <a href="#/components" className={page === 'library' ? 'active' : ''}>组件库</a>
+        <a href="#roadmap">下一批</a>
+      </nav>
+      <a className="nav-cta" href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
+    </header>
   )
 }
 
@@ -162,8 +192,13 @@ export default function App() {
   const [route, setRoute] = useState(() => window.location.hash)
   useEffect(() => {
     const onHash = () => {
-      setRoute(window.location.hash)
-      window.scrollTo({ top: 0 })
+      const h = window.location.hash
+      setRoute(h)
+      if (h.startsWith('#/') || h === '#top' || h === '') {
+        window.scrollTo({ top: 0 })
+      } else {
+        window.setTimeout(() => document.querySelector(h)?.scrollIntoView({ behavior: 'smooth' }), 60)
+      }
     }
     window.addEventListener('hashchange', onHash)
     return () => window.removeEventListener('hashchange', onHash)
@@ -173,19 +208,7 @@ export default function App() {
   if (isLibraryPage) {
     return (
       <div className="page">
-        <header className="nav">
-          <a className="logo" href="#top">
-            <span className="logo-mark">P</span>
-            Prompt UI
-          </a>
-          <nav className="nav-links">
-            <a href="#top">首页</a>
-            <a href="#/components" className="active">组件库</a>
-          </nav>
-          <a className="nav-cta" href="https://github.com/TimLiuDream/prompt-ui" target="_blank" rel="noreferrer">
-            GitHub ↗
-          </a>
-        </header>
+        <Nav page="library" />
         <main>
           <section className="section wide lib-page">
             <a className="back-link" href="#top">← 回首页</a>
@@ -212,18 +235,7 @@ export default function App() {
 
   return (
     <div className="page">
-      <header className="nav">
-        <a className="logo" href="#top">
-          <span className="logo-mark" />
-          Prompt UI
-        </a>
-        <nav className="nav-links">
-          <a href="#/components">组件库</a>
-          <a href="#why">为什么</a>
-          <a href="#roadmap">下一批</a>
-        </nav>
-        <a className="nav-cta" href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
-      </header>
+      <Nav page="home" />
 
       <main id="top">
         {/* ---------- Hero ---------- */}
@@ -261,7 +273,7 @@ export default function App() {
               <a href={GITHUB} target="_blank" rel="noreferrer" className="btn btn-white">看 GitHub 仓库</a>
             </div>
             <p className="hero-note hero-anim" style={{ animationDelay: '300ms' }}>
-              43 个组件 · 按钮 / 卡片 / 导航 / 表单 / 弹窗 / 加载全解锁
+              51 个组件 · 按钮 / 卡片 / 导航 / 表单 / 弹窗 / 加载全解锁
             </p>
           </div>
         </section>
@@ -272,7 +284,7 @@ export default function App() {
           <div className="marquee-track">
             {[0, 1].map((n) => (
               <div key={n} className="marquee-chunk" aria-hidden={n === 1}>
-                {ITEMS.map((it) => (
+                {MARQUEE_A.map((it) => (
                   <figure key={it.id} className="tile">
                     <div className="tile-stage">
                       <Demo id={it.id} />
@@ -289,7 +301,7 @@ export default function App() {
           <div className="marquee-track reverse" aria-hidden="true">
             {[0, 1].map((n) => (
               <div key={n} className="marquee-chunk">
-                {[...ITEMS].reverse().map((it) => (
+                {MARQUEE_B.map((it) => (
                   <figure key={it.id} className="tile">
                     <div className="tile-stage">
                       <Demo id={it.id} />

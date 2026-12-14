@@ -882,36 +882,50 @@ function Lightbox() {
     { label: '封面 C', bg: 'linear-gradient(150deg,#e8e2d5,#c9bda6)' },
     { label: '封面 D', bg: 'linear-gradient(150deg,#f0ddd3,#d9a98c)' },
   ]
+  const DURATION = 3200
   const [idx, setIdx] = useState(0)
-  const move = (d: number) => setIdx((i) => Math.min(scenes.length - 1, Math.max(0, i + d)))
+  const [paused, setPaused] = useState(false)
+  const move = (d: number) => setIdx((i) => (i + d + scenes.length) % scenes.length)
+
+  useEffect(() => {
+    if (paused) return
+    const t = window.setTimeout(() => move(1), DURATION)
+    return () => window.clearTimeout(t)
+  }, [idx, paused])
+
   return (
-    <div className="lightbox-demo">
+    <div
+      className="lightbox-demo"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
       <div className="lightbox-stage" style={{ background: scenes[idx].bg }} key={idx}>
         <strong>{scenes[idx].label}</strong>
         <span>
           {idx + 1} / {scenes.length}
         </span>
-        {idx > 0 && (
-          <button className="lightbox-arrow left" onClick={() => move(-1)} aria-label="上一张">
-            ‹
-          </button>
-        )}
-        {idx < scenes.length - 1 && (
-          <button className="lightbox-arrow right" onClick={() => move(1)} aria-label="下一张">
-            ›
-          </button>
-        )}
-      </div>
-      <div className="lightbox-thumbs">
-        {scenes.map((sc, i) => (
-          <button
-            key={sc.label}
-            className={i === idx ? 'active' : ''}
-            style={{ background: sc.bg }}
-            onClick={() => setIdx(i)}
-            aria-label={sc.label}
-          />
-        ))}
+        <button className="lightbox-arrow left" onClick={() => move(-1)} aria-label="上一张">
+          ‹
+        </button>
+        <button className="lightbox-arrow right" onClick={() => move(1)} aria-label="下一张">
+          ›
+        </button>
+        <div className="lightbox-progress">
+          {scenes.map((sc, i) => (
+            <button
+              key={sc.label}
+              className="lightbox-seg"
+              onClick={() => setIdx(i)}
+              aria-label={sc.label}
+            >
+              <i
+                className={i < idx ? 'done' : i === idx ? `filling${paused ? ' paused' : ''}` : ''}
+                key={i === idx ? `fill-${idx}` : sc.label}
+                style={i === idx ? { animationDuration: `${DURATION}ms` } : undefined}
+              />
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   )
@@ -1185,6 +1199,245 @@ function ContextMenu() {
 }
 
 /* ---------- 注册表 ---------- */
+/* ---------- 第六批：contentPolish 启发 ---------- */
+
+function PlatformPreview() {
+  const [tab, setTab] = useState(0)
+  const tabs = ['公众号', '小红书', '推特']
+  return (
+    <div className="cp-platform">
+      <div className="cp-tabs">
+        {tabs.map((t, i) => (
+          <button key={t} className={i === tab ? 'active' : ''} onClick={() => setTab(i)}>{t}</button>
+        ))}
+      </div>
+      <div className="cp-platform-body" key={tab}>
+        {tab === 0 && (
+          <>
+            <h4 className="cp-wechat-title">把手感写进参数里</h4>
+            <p>动效跑多快、按下缩多少，都有具体数字。</p>
+            <p>1. 先定参数</p>
+            <p>2. 再写护栏</p>
+          </>
+        )}
+        {tab === 1 && (
+          <>
+            <h4>✨ 把手感写进参数里</h4>
+            <p>动效跑多快、按下缩多少，都有具体数字～</p>
+            <p>1️⃣ 先定参数</p>
+            <p>2️⃣ 再写护栏</p>
+          </>
+        )}
+        {tab === 2 && (
+          <>
+            <p>把手感写进参数里</p>
+            <p>动效跑多快、按下缩多少，都有具体数字。</p>
+            <p>1. 先定参数 2. 再写护栏</p>
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function TemplatePicker() {
+  const tpls = [
+    { name: '极简黑白', main: '#1a1815', bg: '#ffffff', soft: '#f3f0e9' },
+    { name: '橙红活力', main: '#e85d1f', bg: '#fff8f2', soft: '#fdeadd' },
+    { name: '萌绿', main: '#5d8a5a', bg: '#f6faf3', soft: '#e3efdd' },
+    { name: '蔷薇紫', main: '#8a6a9e', bg: '#faf6fc', soft: '#eee3f2' },
+  ]
+  const [sel, setSel] = useState(1)
+  const cur = tpls[sel]
+  return (
+    <div className="cp-template">
+      <div className="cp-template-swatches">
+        {tpls.map((t, i) => (
+          <button key={t.name} className={i === sel ? 'active' : ''} onClick={() => setSel(i)}>
+            <i style={{ background: `linear-gradient(135deg, ${t.main} 0 45%, ${t.soft} 45% 100%)` }} />
+            {t.name}
+          </button>
+        ))}
+      </div>
+      <div className="cp-template-preview" style={{ background: cur.bg }}>
+        <h4 style={{ color: cur.main }}>文章标题</h4>
+        <span style={{ background: cur.soft }} />
+        <span style={{ background: cur.soft, width: '72%' }} />
+        <span style={{ background: cur.soft, width: '85%' }} />
+      </div>
+    </div>
+  )
+}
+
+function HeadingStyle() {
+  const styles = ['默认', '左竖线', '方框', '双线']
+  const [sel, setSel] = useState(1)
+  return (
+    <div className="cp-heading">
+      <div className="cp-heading-opts">
+        {styles.map((t, i) => (
+          <button key={t} className={i === sel ? 'active' : ''} onClick={() => setSel(i)}>{t}</button>
+        ))}
+      </div>
+      <div className="cp-heading-preview">
+        <h4 className={`hs-${sel}`}>这一节讲参数</h4>
+        <p>标题长什么样，点一下就知道。</p>
+      </div>
+    </div>
+  )
+}
+
+function SplitDrag() {
+  const [ratio, setRatio] = useState(50)
+  const ref = useRef<HTMLDivElement>(null)
+  const drag = (e: React.PointerEvent<HTMLDivElement>) => {
+    const box = ref.current
+    if (!box) return
+    const rect = box.getBoundingClientRect()
+    const move = (ev: globalThis.PointerEvent) => {
+      const r = ((ev.clientX - rect.left) / rect.width) * 100
+      setRatio(Math.min(75, Math.max(25, r)))
+    }
+    const up = () => {
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', up)
+    }
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', up)
+    e.preventDefault()
+  }
+  return (
+    <div className="cp-split" ref={ref}>
+      <div className="cp-split-pane edit" style={{ width: `${ratio}%` }}>
+        <strong>编辑</strong>
+        <span />
+        <span style={{ width: '70%' }} />
+        <span style={{ width: '82%' }} />
+      </div>
+      <div className="cp-split-handle" onPointerDown={drag} onDoubleClick={() => setRatio(50)}>
+        <i />
+      </div>
+      <div className="cp-split-pane preview">
+        <strong>预览 {Math.round(ratio)}%</strong>
+        <span />
+        <span style={{ width: '64%' }} />
+        <span style={{ width: '78%' }} />
+      </div>
+    </div>
+  )
+}
+
+function FindReplace() {
+  const [text, setText] = useState('好的组件有手感，组件的参数决定手感，护栏让组件不翻车。')
+  const [kw, setKw] = useState('组件')
+  const [cur, setCur] = useState(0)
+  const parts = kw ? text.split(kw) : [text]
+  const count = kw ? parts.length - 1 : 0
+  const active = count ? ((cur % count) + count) % count : -1
+  const replaceOne = () => {
+    if (!count) return
+    let seen = -1
+    setText(parts.map((seg, i) => {
+      if (i === parts.length - 1) return seg
+      seen += 1
+      return seg + (seen === active ? '元件' : kw)
+    }).join(''))
+  }
+  return (
+    <div className="cp-find">
+      <div className="cp-find-bar">
+        <input value={kw} onChange={(e) => { setKw(e.target.value); setCur(0) }} placeholder="查找…" />
+        <span>{count ? `${active + 1}/${count}` : '0/0'}</span>
+        <button onClick={() => setCur((c) => c - 1)} aria-label="上一个">↑</button>
+        <button onClick={() => setCur((c) => c + 1)} aria-label="下一个">↓</button>
+        <button className="cp-find-replace" onClick={replaceOne} disabled={!count}>替换</button>
+      </div>
+      <p className="cp-find-text">
+        {parts.map((seg, i) => (
+          <span key={i}>
+            {seg}
+            {i < parts.length - 1 && <mark className={i === active ? 'active' : ''}>{kw}</mark>}
+          </span>
+        ))}
+      </p>
+    </div>
+  )
+}
+
+function StreamOutput() {
+  const full = '参数决定手感，护栏决定它会不会翻车。把这两样写进 Prompt，AI 画出来的组件就不廉价了。'
+  const [n, setN] = useState(0)
+  const [running, setRunning] = useState(false)
+  useEffect(() => {
+    if (!running) return
+    if (n >= full.length) { setRunning(false); return }
+    const t = window.setTimeout(() => setN((v) => v + 1), 55)
+    return () => window.clearTimeout(t)
+  }, [running, n])
+  return (
+    <div className="cp-stream">
+      <p>
+        {full.slice(0, n)}
+        {(running || n === 0) && <i className="cp-cursor" />}
+        {n === 0 && !running && <span className="cp-stream-hint">点开始，看它逐字蹦出来</span>}
+      </p>
+      <div className="cp-stream-actions">
+        {running ? (
+          <button onClick={() => setRunning(false)}>■ 停止</button>
+        ) : (
+          <button onClick={() => { if (n >= full.length) setN(0); setRunning(true) }}>
+            {n >= full.length ? '↻ 再来一遍' : '▶ 开始生成'}
+          </button>
+        )}
+        <span>{n}/{full.length} 字</span>
+      </div>
+    </div>
+  )
+}
+
+function TitleCards() {
+  const titles = [
+    '一天时间，我把一个想法做成了 51 个能直接抄的 UI 组件',
+    'AI 画 UI 不难，难的是把手感写成参数',
+    '复制 Prompt 就能用的组件库，长这样',
+    '别再让 AI 猜动效了：参数+护栏一次给全',
+  ]
+  const [sel, setSel] = useState(0)
+  return (
+    <div className="cp-titles">
+      {titles.map((t, i) => (
+        <button key={t} className={i === sel ? 'active' : ''} style={{ animationDelay: `${i * 60}ms` }} onClick={() => setSel(i)}>
+          <span>{t}</span>
+          {i === sel && <em>✓ 已应用</em>}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+function TableGrid() {
+  const [hover, setHover] = useState({ r: 2, c: 3 })
+  const [picked, setPicked] = useState('')
+  return (
+    <div className="cp-tablegrid">
+      <div className="cp-grid" onMouseLeave={() => setHover({ r: 0, c: 0 })}>
+        {Array.from({ length: 4 }, (_, r) =>
+          Array.from({ length: 6 }, (_, c) => (
+            <button
+              key={`${r}-${c}`}
+              className={r < hover.r && c < hover.c ? 'on' : ''}
+              onMouseEnter={() => setHover({ r: r + 1, c: c + 1 })}
+              onClick={() => setPicked(`${hover.c} 列 × ${hover.r} 行`)}
+              aria-label={`${c + 1} 列 ${r + 1} 行`}
+            />
+          )),
+        )}
+      </div>
+      <p>{picked ? `已插入 ${picked} 表格` : hover.r ? `${hover.c} 列 × ${hover.r} 行，点击插入` : '扫过网格选尺寸'}</p>
+    </div>
+  )
+}
+
 const DEMOS: Record<string, () => ReactNode> = {
   magnetic: () => <Magnetic />,
   switch: () => <ElasticSwitch />,
@@ -1233,6 +1486,14 @@ const DEMOS: Record<string, () => ReactNode> = {
   changelog: () => <Changelog />,
   pricing: () => <SpecPricing />,
   contextmenu: () => <ContextMenu />,
+  platform: () => <PlatformPreview />,
+  templatepick: () => <TemplatePicker />,
+  headingstyle: () => <HeadingStyle />,
+  splitdrag: () => <SplitDrag />,
+  findreplace: () => <FindReplace />,
+  stream: () => <StreamOutput />,
+  titlecards: () => <TitleCards />,
+  tablegrid: () => <TableGrid />,
 }
 
 export function Demo({ id }: { id: string }) {
