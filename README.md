@@ -2,7 +2,7 @@
 
 好看的 UI 组件库，每个组件带参数和一条可复制的 Prompt——换掉双花括号里的占位符，丢给你的 AI 就能生成。
 
-在线演示：{{部署后填 Vercel 链接}}
+在线演示：https://prompt-ui-phi.vercel.app
 
 ## 为什么做这个
 
