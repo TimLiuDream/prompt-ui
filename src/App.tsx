@@ -125,6 +125,10 @@ export default function App() {
             <div className="floater fl-4"><Demo id="glass" /></div>
             <div className="floater fl-5"><span className="floater-code">scale(0.94) · 450ms</span></div>
             <div className="floater fl-6"><Demo id="arrow" /></div>
+            <div className="floater fl-7"><Demo id="payment" /></div>
+            <div className="floater fl-8"><Demo id="ring" /></div>
+            <div className="floater fl-9"><Demo id="chart" /></div>
+            <div className="floater fl-10"><Demo id="liquid" /></div>
           </div>
           <div className="hero-inner">
             <h1 className="hero-anim">
@@ -140,7 +144,7 @@ export default function App() {
               <a href={GITHUB} target="_blank" rel="noreferrer" className="btn btn-white">看 GitHub 仓库</a>
             </div>
             <p className="hero-note hero-anim" style={{ animationDelay: '300ms' }}>
-              18 个组件 · 按钮 / 卡片 / 弹窗 / 加载 · 导航 / 表单陆续加
+              19 个组件 · 按钮 / 卡片 / 弹窗 / 加载 · 导航 / 表单陆续加
             </p>
           </div>
         </section>

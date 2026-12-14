@@ -379,6 +379,28 @@ function Ring() {
   )
 }
 
+/* ---------- 液态玻璃按钮 ---------- */
+function LiquidGlass() {
+  const ref = useRef<HTMLButtonElement>(null)
+  const move = (e: PointerEvent<HTMLButtonElement>) => {
+    const el = ref.current
+    if (!el) return
+    const r = el.getBoundingClientRect()
+    el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`)
+    el.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`)
+  }
+  return (
+    <div className="liquid-wrap">
+      <i className="liquid-blob b1" />
+      <i className="liquid-blob b2" />
+      <i className="liquid-blob b3" />
+      <button ref={ref} className="liquid-btn" onPointerMove={move}>
+        开始创作
+      </button>
+    </div>
+  )
+}
+
 /* ---------- 注册表 ---------- */
 const DEMOS: Record<string, () => ReactNode> = {
   magnetic: () => <Magnetic />,
@@ -403,6 +425,7 @@ const DEMOS: Record<string, () => ReactNode> = {
   toast: () => <Toast />,
   skeleton: () => <Skeleton />,
   ring: () => <Ring />,
+  liquid: () => <LiquidGlass />,
 }
 
 export function Demo({ id }: { id: string }) {
