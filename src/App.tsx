@@ -144,7 +144,7 @@ export default function App() {
               <a href={GITHUB} target="_blank" rel="noreferrer" className="btn btn-white">看 GitHub 仓库</a>
             </div>
             <p className="hero-note hero-anim" style={{ animationDelay: '300ms' }}>
-              19 个组件 · 按钮 / 卡片 / 弹窗 / 加载 · 导航 / 表单陆续加
+              27 个组件 · 按钮 / 卡片 / 导航 / 表单 / 弹窗 / 加载全解锁
             </p>
           </div>
         </section>
@@ -296,16 +296,21 @@ export default function App() {
         <section id="roadmap" className="section narrow">
           <Reveal>
             <h2 className="section-title">下一批</h2>
-            <p className="section-sub">所有组件类型都收，按钮只是第一批。</p>
+            <p className="section-sub">六个分类已全解锁，下一批从这些候选里挑。</p>
           </Reveal>
           <div className="road-list">
-            {CATEGORIES.filter((c) => c.soon).map((c, i) => (
+            {[
+              { id: 'starfield', name: '星空背景', blurb: '闪烁星点 + 缓慢漂移的氛围层' },
+              { id: 'graph', name: '关系图谱', blurb: '节点连线、拖拽缩放的社交图' },
+              { id: 'gift', name: '礼物选择', blurb: '礼物格子选中弹跳 + 数量步进' },
+              { id: 'transition', name: '页面转场', blurb: '前进后退方向感知的滑入滑出' },
+            ].map((c, i) => (
               <Reveal key={c.id} delay={i * 50}>
                 <div className="road-row">
                   <span className="road-no">{String(i + 1).padStart(2, '0')}</span>
                   <h3>{c.name}</h3>
                   <p>{c.blurb}</p>
-                  <span className="road-soon">敬请期待</span>
+                  <span className="road-soon">候选中</span>
                 </div>
               </Reveal>
             ))}

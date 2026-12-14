@@ -401,6 +401,205 @@ function LiquidGlass() {
   )
 }
 
+/* ---------- 打字指示器 ---------- */
+function Typing() {
+  return (
+    <div className="typing-row">
+      <span className="typing-avatar">满</span>
+      <span className="typing-bubble">
+        对方正在输入
+        <i style={{ animationDelay: '0ms' }} />
+        <i style={{ animationDelay: '150ms' }} />
+        <i style={{ animationDelay: '300ms' }} />
+      </span>
+    </div>
+  )
+}
+
+/* ---------- 底部弹层 ---------- */
+function BottomSheet() {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="stage-fill">
+      <button className="btn btn-primary" onClick={() => setOpen(true)}>
+        打开弹层
+      </button>
+      {open && (
+        <div className="sheet-backdrop" onClick={() => setOpen(false)}>
+          <div className="sheet-panel" onClick={(e) => e.stopPropagation()}>
+            <i className="sheet-grip" />
+            <strong>分享到</strong>
+            <div className="sheet-options">
+              <button onClick={() => setOpen(false)}>微信</button>
+              <button onClick={() => setOpen(false)}>小红书</button>
+              <button onClick={() => setOpen(false)}>复制链接</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/* ---------- 滑动标签页 ---------- */
+function SlidingTabs() {
+  const tabs = ['全部', '进行中', '已完成']
+  const [active, setActive] = useState(0)
+  const refs = useRef<(HTMLButtonElement | null)[]>([])
+  const [pill, setPill] = useState({ left: 4, width: 52 })
+  useEffect(() => {
+    const el = refs.current[active]
+    if (el) setPill({ left: el.offsetLeft, width: el.offsetWidth })
+  }, [active])
+  return (
+    <div className="tabs-demo">
+      <span
+        className="tabs-pill"
+        style={{ transform: `translateX(${pill.left}px)`, width: pill.width }}
+      />
+      {tabs.map((t, i) => (
+        <button
+          key={t}
+          ref={(el) => {
+            refs.current[i] = el
+          }}
+          className={i === active ? 'active' : ''}
+          onClick={() => setActive(i)}
+        >
+          {t}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/* ---------- 成就解锁 ---------- */
+function Achievement() {
+  const [round, setRound] = useState(0)
+  return (
+    <button className="achieve-card" onClick={() => setRound((r) => r + 1)} title="点一下重播">
+      <span className="achieve-badge" key={round}>
+        ★
+        {Array.from({ length: 24 }).map((_, i) => (
+          <i
+            key={i}
+            className="confetti"
+            style={
+              {
+                '--a': `${(i * 360) / 24}deg`,
+                '--d': `${52 + (i % 4) * 14}px`,
+                background: ['#e85d1f', '#d99a26', '#2f9e5f', '#c94f6d'][i % 4],
+                animationDelay: `${(i % 5) * 30}ms`,
+              } as React.CSSProperties
+            }
+          />
+        ))}
+      </span>
+      <strong>连续打卡 7 天</strong>
+      <span className="achieve-sub">成就解锁 · 点一下重播</span>
+    </button>
+  )
+}
+
+/* ---------- 心情选择器 ---------- */
+function MoodPicker() {
+  const moods = [
+    { face: '😞', label: '难过' },
+    { face: '😐', label: '平静' },
+    { face: '🙂', label: '不错' },
+    { face: '😊', label: '开心' },
+    { face: '🤩', label: '超棒' },
+  ]
+  const [active, setActive] = useState(3)
+  return (
+    <div className="mood-demo">
+      <div className="mood-row">
+        {moods.map((m, i) => (
+          <button
+            key={m.label}
+            className={i === active ? 'active' : ''}
+            onClick={() => setActive(i)}
+            aria-label={m.label}
+          >
+            {m.face}
+          </button>
+        ))}
+      </div>
+      <span>今天的心情：{moods[active].label}</span>
+    </div>
+  )
+}
+
+/* ---------- 人物卡片 ---------- */
+function ProfileCard() {
+  return (
+    <button className="profile-card">
+      <i className="profile-dot" />
+      <span className="profile-avatar">满</span>
+      <strong>小满</strong>
+      <span className="profile-meta">
+        ♥ 86 <em>亲近</em>
+      </span>
+    </button>
+  )
+}
+
+/* ---------- 校验抖动 ---------- */
+function ShakeInput() {
+  const [value, setValue] = useState('')
+  const [error, setError] = useState(false)
+  const [round, setRound] = useState(0)
+  const submit = () => {
+    if (value.trim().length >= 4) {
+      setError(false)
+    } else {
+      setError(true)
+      setRound((r) => r + 1)
+    }
+  }
+  return (
+    <div className="shake-demo">
+      <div key={round} className={`shake-wrap${error ? ' error shake' : ''}`}>
+        <input
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          onKeyDown={(e) => e.key === 'Enter' && submit()}
+          placeholder="输入至少 4 个字"
+        />
+        <button className="btn btn-primary" onClick={submit}>
+          提交
+        </button>
+      </div>
+      {error && <span className="shake-error">太短了，至少输入 4 个字</span>}
+    </div>
+  )
+}
+
+/* ---------- 消息气泡入场 ---------- */
+function MessageBubble() {
+  const [round, setRound] = useState(0)
+  const [generating, setGenerating] = useState(true)
+  const timer = useRef<number | undefined>(undefined)
+  useEffect(() => {
+    timer.current = window.setTimeout(() => setGenerating(false), 2400)
+    return () => clearTimeout(timer.current)
+  }, [])
+  const replay = () => {
+    setRound((r) => r + 1)
+    setGenerating(true)
+    clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setGenerating(false), 2400)
+  }
+  return (
+    <button className="bubble-demo" onClick={replay} title="点一下重播">
+      <span key={round} className={`bubble${generating ? ' generating' : ''}`}>
+        {generating ? '正在为你整理答案…' : '整理好了，一共三点，都在下面。'}
+      </span>
+      <span className="bubble-hint">点一下重播入场</span>
+    </button>
+  )
+}
+
 /* ---------- 注册表 ---------- */
 const DEMOS: Record<string, () => ReactNode> = {
   magnetic: () => <Magnetic />,
@@ -426,6 +625,14 @@ const DEMOS: Record<string, () => ReactNode> = {
   skeleton: () => <Skeleton />,
   ring: () => <Ring />,
   liquid: () => <LiquidGlass />,
+  typing: () => <Typing />,
+  sheet: () => <BottomSheet />,
+  tabs: () => <SlidingTabs />,
+  achievement: () => <Achievement />,
+  mood: () => <MoodPicker />,
+  character: () => <ProfileCard />,
+  shake: () => <ShakeInput />,
+  bubble: () => <MessageBubble />,
 }
 
 export function Demo({ id }: { id: string }) {
