@@ -874,6 +874,316 @@ function EyeCare() {
   )
 }
 
+/* ---------- 图片查看器 ---------- */
+function Lightbox() {
+  const scenes = [
+    { label: '封面 A', bg: 'linear-gradient(150deg,#f3e2cf,#e6c39a)' },
+    { label: '封面 B', bg: 'linear-gradient(150deg,#dfe8dc,#aec6a8)' },
+    { label: '封面 C', bg: 'linear-gradient(150deg,#e8e2d5,#c9bda6)' },
+    { label: '封面 D', bg: 'linear-gradient(150deg,#f0ddd3,#d9a98c)' },
+  ]
+  const [idx, setIdx] = useState(0)
+  const move = (d: number) => setIdx((i) => Math.min(scenes.length - 1, Math.max(0, i + d)))
+  return (
+    <div className="lightbox-demo">
+      <div className="lightbox-stage" style={{ background: scenes[idx].bg }} key={idx}>
+        <strong>{scenes[idx].label}</strong>
+        <span>
+          {idx + 1} / {scenes.length}
+        </span>
+        {idx > 0 && (
+          <button className="lightbox-arrow left" onClick={() => move(-1)} aria-label="上一张">
+            ‹
+          </button>
+        )}
+        {idx < scenes.length - 1 && (
+          <button className="lightbox-arrow right" onClick={() => move(1)} aria-label="下一张">
+            ›
+          </button>
+        )}
+      </div>
+      <div className="lightbox-thumbs">
+        {scenes.map((sc, i) => (
+          <button
+            key={sc.label}
+            className={i === idx ? 'active' : ''}
+            style={{ background: sc.bg }}
+            onClick={() => setIdx(i)}
+            aria-label={sc.label}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/* ---------- 自定义下拉 ---------- */
+function CustomSelect() {
+  const options = ['全部状态', '生成中', '已完成', '已失败']
+  const [open, setOpen] = useState(false)
+  const [value, setValue] = useState(0)
+  return (
+    <div className="select-demo">
+      <button className={`select-trigger${open ? ' open' : ''}`} onClick={() => setOpen((o) => !o)}>
+        {options[value]}
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+          <path d="m6 8 4 4 4-4" />
+        </svg>
+      </button>
+      {open && (
+        <div className="select-menu">
+          {options.map((o, i) => (
+            <button
+              key={o}
+              className={i === value ? 'selected' : ''}
+              onClick={() => {
+                setValue(i)
+                setOpen(false)
+              }}
+            >
+              {o}
+              {i === value && <span>✓</span>}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+/* ---------- 拖拽上传区 ---------- */
+function Dropzone() {
+  const [over, setOver] = useState(false)
+  const [files, setFiles] = useState<string[]>(['封面素材.png'])
+  const add = () => setFiles((f) => (f.length >= 3 ? ['封面素材.png'] : [...f, `参考图 ${f.length}.jpg`]))
+  return (
+    <div className="dropzone-demo">
+      <button
+        className={`dropzone${over ? ' over' : ''}`}
+        onClick={add}
+        onDragOver={(e) => {
+          e.preventDefault()
+          setOver(true)
+        }}
+        onDragLeave={() => setOver(false)}
+        onDrop={(e) => {
+          e.preventDefault()
+          setOver(false)
+          add()
+        }}
+      >
+        <strong>拖拽图片到此处</strong>
+        <span>或点击选择 · 支持 Ctrl+V 粘贴</span>
+      </button>
+      <div className="dropzone-files">
+        {files.map((f) => (
+          <span key={f}>▦ {f}</span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/* ---------- 涂抹标记 ---------- */
+function MaskBrush() {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const drawing = useRef(false)
+  const [brush, setBrush] = useState(22)
+  const pos = (e: PointerEvent<HTMLCanvasElement>) => {
+    const r = e.currentTarget.getBoundingClientRect()
+    return { x: ((e.clientX - r.left) / r.width) * 272, y: ((e.clientY - r.top) / r.height) * 148 }
+  }
+  const paint = (e: PointerEvent<HTMLCanvasElement>) => {
+    const ctx = canvasRef.current?.getContext('2d')
+    if (!ctx) return
+    const { x, y } = pos(e)
+    ctx.fillStyle = 'rgba(232,93,31,0.42)'
+    ctx.beginPath()
+    ctx.arc(x, y, brush / 2, 0, Math.PI * 2)
+    ctx.fill()
+  }
+  const clear = () => {
+    const c = canvasRef.current
+    c?.getContext('2d')?.clearRect(0, 0, c.width, c.height)
+  }
+  return (
+    <div className="mask-demo">
+      <div className="mask-stage">
+        <span className="mask-scene">在图上涂出要处理的地方</span>
+        <canvas
+          ref={canvasRef}
+          width={272}
+          height={148}
+          onPointerDown={(e) => {
+            drawing.current = true
+            e.currentTarget.setPointerCapture(e.pointerId)
+            paint(e)
+          }}
+          onPointerMove={(e) => drawing.current && paint(e)}
+          onPointerUp={() => (drawing.current = false)}
+        />
+      </div>
+      <div className="mask-tools">
+        {[14, 22, 34].map((b) => (
+          <button key={b} className={brush === b ? 'active' : ''} onClick={() => setBrush(b)}>
+            <i style={{ width: b / 2, height: b / 2 }} />
+          </button>
+        ))}
+        <button className="mask-clear" onClick={clear}>
+          清除
+        </button>
+      </div>
+    </div>
+  )
+}
+
+/* ---------- 生成画廊 ---------- */
+function GeneratingGallery() {
+  const [round, setRound] = useState(0)
+  const [done, setDone] = useState(0)
+  useEffect(() => {
+    setDone(0)
+    const timers = [700, 1300, 1900, 2500].map((t, i) =>
+      setTimeout(() => setDone(i + 1), t),
+    )
+    return () => timers.forEach(clearTimeout)
+  }, [round])
+  const bgs = [
+    'linear-gradient(150deg,#f3e2cf,#e0b98e)',
+    'linear-gradient(150deg,#dfe8dc,#a8c2a2)',
+    'linear-gradient(150deg,#efe6da,#cdbfa8)',
+    'linear-gradient(150deg,#f0ddd3,#d69f7e)',
+  ]
+  return (
+    <button className="gallery-demo" onClick={() => setRound((r) => r + 1)} title="点一下重新生成">
+      {bgs.map((bg, i) =>
+        i < done ? (
+          <span key={`${round}-${i}`} className="gallery-tile done" style={{ background: bg }}>
+            封面 {String.fromCharCode(65 + i)}
+          </span>
+        ) : (
+          <span key={`${round}-${i}`} className="gallery-tile generating">
+            生成中…
+          </span>
+        ),
+      )}
+    </button>
+  )
+}
+
+/* ---------- 更新日志时间线 ---------- */
+function Changelog() {
+  const entries = [
+    { date: '12-14', ver: 'v2.4', text: '变体抽卡一次生成 4 张', fresh: true },
+    { date: '12-07', ver: 'v2.3', text: '涂抹标记局部重绘' },
+    { date: '11-28', ver: 'v2.2', text: '粘贴上传参考图' },
+  ]
+  return (
+    <div className="changelog-demo">
+      {entries.map((e, i) => (
+        <div key={e.ver} className="changelog-row" style={{ animationDelay: `${i * 60}ms` }}>
+          <span className={`changelog-dot${e.fresh ? ' fresh' : ''}`} />
+          <span className="changelog-date">{e.date}</span>
+          <span className="changelog-ver">{e.ver}</span>
+          <span className="changelog-text">
+            {e.text}
+            {e.fresh && <i />}
+          </span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/* ---------- 规格价格选择 ---------- */
+function SpecPricing() {
+  const sizes = [
+    { label: '1:1 方图', price: 0.4 },
+    { label: '3:4 竖版', price: 0.5 },
+    { label: '16:9 横版', price: 0.6 },
+  ]
+  const qualities = [
+    { label: '标准', mult: 1 },
+    { label: '高清', mult: 1.8 },
+    { label: '超清', mult: 3 },
+  ]
+  const [size, setSize] = useState(1)
+  const [quality, setQuality] = useState(1)
+  const total = sizes[size].price * qualities[quality].mult
+  return (
+    <div className="pricing-demo">
+      <div className="pricing-row">
+        {sizes.map((s, i) => (
+          <button key={s.label} className={i === size ? 'active' : ''} onClick={() => setSize(i)}>
+            {s.label}
+          </button>
+        ))}
+      </div>
+      <div className="pricing-row">
+        {qualities.map((q, i) => (
+          <button key={q.label} className={i === quality ? 'active' : ''} onClick={() => setQuality(i)}>
+            {q.label}
+          </button>
+        ))}
+      </div>
+      <div className="pricing-total">
+        <span>
+          ¥{sizes[size].price.toFixed(2)} × {qualities[quality].mult}
+        </span>
+        <strong key={total}>¥{total.toFixed(2)}</strong>
+      </div>
+    </div>
+  )
+}
+
+/* ---------- 右键菜单 ---------- */
+function ContextMenu() {
+  const [menu, setMenu] = useState<{ x: number; y: number } | null>(null)
+  const [picked, setPicked] = useState('')
+  return (
+    <div
+      className="ctx-demo"
+      onContextMenu={(e) => {
+        e.preventDefault()
+        const r = e.currentTarget.getBoundingClientRect()
+        setMenu({
+          x: Math.min(e.clientX - r.left, r.width - 148),
+          y: Math.min(e.clientY - r.top, r.height - 168),
+        })
+      }}
+      onClick={() => setMenu(null)}
+    >
+      <strong>在这里右键试试</strong>
+      <span>{picked ? `已选择：${picked}` : '画廊图片 · 右键打开菜单'}</span>
+      {menu && (
+        <div className="ctx-menu" style={{ left: menu.x, top: menu.y }} onClick={(e) => e.stopPropagation()}>
+          {['下载原图', '复制到剪贴板', '再次生成'].map((item) => (
+            <button
+              key={item}
+              onClick={() => {
+                setPicked(item)
+                setMenu(null)
+              }}
+            >
+              {item}
+            </button>
+          ))}
+          <i />
+          <button
+            className="danger"
+            onClick={() => {
+              setPicked('删除')
+              setMenu(null)
+            }}
+          >
+            删除
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
 /* ---------- 注册表 ---------- */
 const DEMOS: Record<string, () => ReactNode> = {
   magnetic: () => <Magnetic />,
@@ -915,6 +1225,14 @@ const DEMOS: Record<string, () => ReactNode> = {
   certificate: () => <Certificate />,
   weather: () => <Weather />,
   eyecare: () => <EyeCare />,
+  lightbox: () => <Lightbox />,
+  select: () => <CustomSelect />,
+  dropzone: () => <Dropzone />,
+  mask: () => <MaskBrush />,
+  gallery: () => <GeneratingGallery />,
+  changelog: () => <Changelog />,
+  pricing: () => <SpecPricing />,
+  contextmenu: () => <ContextMenu />,
 }
 
 export function Demo({ id }: { id: string }) {

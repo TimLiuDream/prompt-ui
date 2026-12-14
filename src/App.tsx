@@ -14,7 +14,7 @@ function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; 
     if (!el) return
     const io = new IntersectionObserver(
       (entries) => entries.forEach((e) => e.isIntersecting && setShown(true)),
-      { threshold: 0.08 },
+      { threshold: 0, rootMargin: '0px 0px -60px 0px' },
     )
     io.observe(el)
     return () => io.disconnect()
@@ -79,7 +79,7 @@ function CompCard({ item }: { item: ComponentItem }) {
   )
 }
 
-export default function App() {
+function LibraryPanel({ full = false }: { full?: boolean }) {
   const [cat, setCat] = useState<'all' | string>('all')
   const [keyword, setKeyword] = useState('')
 
@@ -92,6 +92,123 @@ export default function App() {
       ),
     [cat, keyword],
   )
+  const shown = full ? list : list.slice(0, 10)
+
+  return (
+    <div className="library">
+      <aside className="library-side">
+        <p className="side-label">分类</p>
+        <button className={`side-item${cat === 'all' ? ' active' : ''}`} onClick={() => setCat('all')}>
+          全部组件 <span>{ITEMS.length}</span>
+        </button>
+        {CATEGORIES.map((c) =>
+          c.soon ? (
+            <button key={c.id} className="side-item soon" disabled>
+              {c.name} <span>敬请期待</span>
+            </button>
+          ) : (
+            <button key={c.id} className={`side-item${cat === c.id ? ' active' : ''}`} onClick={() => setCat(c.id)}>
+              {c.name} <span>{ITEMS.filter((i) => i.cat === c.id).length}</span>
+            </button>
+          ),
+        )}
+        <p className="side-foot">
+          每加一批组件，
+          <br />
+          这里就多一排能点的东西。
+        </p>
+      </aside>
+
+      <div className="library-main">
+        <div className="library-bar">
+          <div className="library-tabs">
+            <button className={`pill${cat === 'all' ? ' active' : ''}`} onClick={() => setCat('all')}>全部</button>
+            {CATEGORIES.filter((c) => !c.soon).map((c) => (
+              <button key={c.id} className={`pill${cat === c.id ? ' active' : ''}`} onClick={() => setCat(c.id)}>
+                {c.name}
+              </button>
+            ))}
+          </div>
+          <label className="search">
+            <span aria-hidden="true">⌕</span>
+            <input value={keyword} onChange={(e) => setKeyword(e.target.value)} placeholder="搜组件…" />
+          </label>
+        </div>
+        {list.length ? (
+          <>
+            <div className="comp-grid">
+              {shown.map((it) => (
+                <CompCard key={it.id} item={it} />
+              ))}
+            </div>
+            {!full && list.length > 10 && (
+              <div className="load-more">
+                <a className="load-more-btn" href="#/components">
+                  查看全部 {list.length} 个组件 →
+                </a>
+                <span>首页只放前 10 个，完整组件库在单独页面</span>
+              </div>
+            )}
+          </>
+        ) : (
+          <p className="empty">没找到这个组件，换个关键词试试。</p>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export default function App() {
+  const [route, setRoute] = useState(() => window.location.hash)
+  useEffect(() => {
+    const onHash = () => {
+      setRoute(window.location.hash)
+      window.scrollTo({ top: 0 })
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+  const isLibraryPage = route.startsWith('#/components')
+
+  if (isLibraryPage) {
+    return (
+      <div className="page">
+        <header className="nav">
+          <a className="logo" href="#top">
+            <span className="logo-mark">P</span>
+            Prompt UI
+          </a>
+          <nav className="nav-links">
+            <a href="#top">首页</a>
+            <a href="#/components" className="active">组件库</a>
+          </nav>
+          <a className="nav-cta" href="https://github.com/TimLiuDream/prompt-ui" target="_blank" rel="noreferrer">
+            GitHub ↗
+          </a>
+        </header>
+        <main>
+          <section className="section wide lib-page">
+            <a className="back-link" href="#top">← 回首页</a>
+            <h1 className="section-title lib-page-title">组件库</h1>
+            <p className="section-sub">
+              全部 {ITEMS.length} 个组件都在这里。能直接点，点完觉得手感对，复制 Prompt 带走。
+            </p>
+            <div className="lib-page-panel">
+              <LibraryPanel full />
+            </div>
+          </section>
+        </main>
+        <footer className="footer">
+          <p className="footer-big">参数决定手感，护栏决定它会不会翻车。</p>
+          <div className="footer-meta">
+            <span>Prompt UI · {ITEMS.length} 个组件</span>
+            <a href="https://github.com/TimLiuDream/prompt-ui" target="_blank" rel="noreferrer">GitHub 仓库 ↗</a>
+            <a href="#top">回首页 ↑</a>
+          </div>
+        </footer>
+      </div>
+    )
+  }
 
   return (
     <div className="page">
@@ -101,7 +218,7 @@ export default function App() {
           Prompt UI
         </a>
         <nav className="nav-links">
-          <a href="#components">组件</a>
+          <a href="#/components">组件库</a>
           <a href="#why">为什么</a>
           <a href="#roadmap">下一批</a>
         </nav>
@@ -144,7 +261,7 @@ export default function App() {
               <a href={GITHUB} target="_blank" rel="noreferrer" className="btn btn-white">看 GitHub 仓库</a>
             </div>
             <p className="hero-note hero-anim" style={{ animationDelay: '300ms' }}>
-              35 个组件 · 按钮 / 卡片 / 导航 / 表单 / 弹窗 / 加载全解锁
+              43 个组件 · 按钮 / 卡片 / 导航 / 表单 / 弹窗 / 加载全解锁
             </p>
           </div>
         </section>
@@ -235,60 +352,7 @@ export default function App() {
           </Reveal>
 
           <Reveal>
-            <div className="library">
-              <aside className="library-side">
-                <p className="side-label">分类</p>
-                <button className={`side-item${cat === 'all' ? ' active' : ''}`} onClick={() => setCat('all')}>
-                  全部组件 <span>{ITEMS.length}</span>
-                </button>
-                {CATEGORIES.map((c) =>
-                  c.soon ? (
-                    <button key={c.id} className="side-item soon" disabled>
-                      {c.name} <span>敬请期待</span>
-                    </button>
-                  ) : (
-                    <button
-                      key={c.id}
-                      className={`side-item${cat === c.id ? ' active' : ''}`}
-                      onClick={() => setCat(c.id)}
-                    >
-                      {c.name} <span>{ITEMS.filter((i) => i.cat === c.id).length}</span>
-                    </button>
-                  ),
-                )}
-                <p className="side-foot">
-                  每加一批组件，
-                  <br />
-                  这里就多一排能点的东西。
-                </p>
-              </aside>
-
-              <div className="library-main">
-                <div className="library-bar">
-                  <div className="library-tabs">
-                    <button className={`pill${cat === 'all' ? ' active' : ''}`} onClick={() => setCat('all')}>全部</button>
-                    {CATEGORIES.filter((c) => !c.soon).map((c) => (
-                      <button key={c.id} className={`pill${cat === c.id ? ' active' : ''}`} onClick={() => setCat(c.id)}>
-                        {c.name}
-                      </button>
-                    ))}
-                  </div>
-                  <label className="search">
-                    <span aria-hidden="true">⌕</span>
-                    <input value={keyword} onChange={(e) => setKeyword(e.target.value)} placeholder="搜组件…" />
-                  </label>
-                </div>
-                {list.length ? (
-                  <div className="comp-grid">
-                    {list.map((it) => (
-                      <CompCard key={it.id} item={it} />
-                    ))}
-                  </div>
-                ) : (
-                  <p className="empty">没找到这个组件，换个关键词试试。</p>
-                )}
-              </div>
-            </div>
+            <LibraryPanel />
           </Reveal>
         </section>
 
