@@ -600,6 +600,280 @@ function MessageBubble() {
   )
 }
 
+/* ---------- 积分目标卡 ---------- */
+function PointsCard() {
+  const [points, setPoints] = useState(86)
+  const [floats, setFloats] = useState<number[]>([])
+  const target = 120
+  const add = () => {
+    if (points >= target) {
+      setPoints(86)
+      return
+    }
+    setPoints((p) => Math.min(target, p + 10))
+    const id = Date.now()
+    setFloats((f) => [...f, id])
+    setTimeout(() => setFloats((f) => f.filter((x) => x !== id)), 1100)
+  }
+  const pct = Math.max(6, Math.round((points / target) * 100))
+  return (
+    <button className="points-card" onClick={add} title="点一下加 10 分">
+      <span className="points-top">
+        <span>
+          <em>小太阳积分</em>
+          <strong>
+            {points}
+            <small>分</small>
+          </strong>
+        </span>
+        <span className="points-medal">☀</span>
+        {floats.map((id) => (
+          <i key={id} className="points-float">
+            +10
+          </i>
+        ))}
+      </span>
+      <span className="points-bar">
+        <i style={{ width: `${pct}%` }} />
+      </span>
+      <span className="points-target">
+        {points >= target ? '已经可以兑换「周末野餐」啦！' : `距离「周末野餐」还差 ${target - points} 分 · 点我加分`}
+      </span>
+    </button>
+  )
+}
+
+/* ---------- 底部标签栏 ---------- */
+function TabBar() {
+  const tabs = [
+    { icon: '⌂', label: '首页' },
+    { icon: '❀', label: '花园' },
+    { icon: '★', label: '奖励', dot: true },
+    { icon: '☰', label: '记录' },
+    { icon: '☺', label: '我的' },
+  ]
+  const [active, setActive] = useState(0)
+  return (
+    <div className="tabbar-demo">
+      {tabs.map((t, i) => (
+        <button key={t.label} className={i === active ? 'active' : ''} onClick={() => setActive(i)}>
+          <span className="tabbar-icon">
+            {t.icon}
+            {t.dot && <i />}
+          </span>
+          <em>{t.label}</em>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/* ---------- 心情日历 ---------- */
+function MoodCalendar() {
+  const faces = ['😊', '🙂', '😊', '🤩', '😐', '😊', '🙂', null, '😊', '🤩', '🙂', '😊', null, '😐', '😊', '🙂', '🤩', '😊', '🙂', null, '😊', '🙂', '😊', '🤩', '😐', '🙂', '😊', null]
+  const [selected, setSelected] = useState(17)
+  return (
+    <div className="moodcal-demo">
+      <div className="moodcal-grid">
+        {faces.map((f, i) => (
+          <button
+            key={i}
+            className={`${i === selected ? 'selected' : ''}${i === 17 ? ' today' : ''}`}
+            onClick={() => setSelected(i)}
+          >
+            {f ?? <i />}
+            <em>{i + 1}</em>
+          </button>
+        ))}
+      </div>
+      <span>
+        {selected + 1} 日 · {faces[selected] ? `心情 ${faces[selected]}` : '没有记录'}
+      </span>
+    </div>
+  )
+}
+
+/* ---------- 环形占比图 ---------- */
+function Donut() {
+  const items = [
+    { label: '开心', value: 46, color: '#dfa04e' },
+    { label: '平静', value: 32, color: '#8aab7c' },
+    { label: '兴奋', value: 22, color: '#e85d1f' },
+  ]
+  const [hover, setHover] = useState<number | null>(null)
+  const total = items.reduce((s, i) => s + i.value, 0)
+  const r = 44
+  const c = 2 * Math.PI * r
+  let acc = 0
+  return (
+    <div className="donut-demo">
+      <svg viewBox="0 0 120 120" className="donut-svg">
+        <circle cx="60" cy="60" r={r} fill="none" stroke="#f0eadd" strokeWidth="15" />
+        {items.map((it, idx) => {
+          const frac = it.value / total
+          const dash = `${Math.max(frac * c - 3, 0)} ${c}`
+          const offset = -acc * c
+          acc += frac
+          return (
+            <circle
+              key={it.label}
+              cx="60"
+              cy="60"
+              r={r}
+              fill="none"
+              stroke={it.color}
+              strokeWidth={hover === idx ? 20 : 15}
+              strokeDasharray={dash}
+              strokeDashoffset={offset}
+              strokeLinecap="round"
+              transform="rotate(-90 60 60)"
+              opacity={hover === null || hover === idx ? 1 : 0.35}
+              style={{ transition: 'all .3s', animation: `donut-grow .9s ease ${idx * 0.15}s backwards` }}
+            />
+          )
+        })}
+        <text x="60" y="58" textAnchor="middle" className="donut-total">
+          {total}
+        </text>
+        <text x="60" y="76" textAnchor="middle" className="donut-caption">
+          条记录
+        </text>
+      </svg>
+      <div className="donut-legend">
+        {items.map((it, idx) => (
+          <button
+            key={it.label}
+            onMouseEnter={() => setHover(idx)}
+            onMouseLeave={() => setHover(null)}
+          >
+            <i style={{ background: it.color }} />
+            {it.label}
+            <b>{it.value}</b>
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/* ---------- 连胜打卡 ---------- */
+function Streak() {
+  const [days, setDays] = useState(5)
+  const week = ['一', '二', '三', '四', '五', '六', '日']
+  return (
+    <button
+      className="streak-card"
+      onClick={() => setDays((d) => (d >= 7 ? 5 : d + 1))}
+      title="点一下打卡"
+    >
+      <span className="streak-top">
+        <span className="streak-flame">🔥</span>
+        <strong>
+          {days}
+          <small>天连胜</small>
+        </strong>
+        <em>点我打卡</em>
+      </span>
+      <span className="streak-week">
+        {week.map((w, i) => (
+          <span key={w} className={i < days ? 'done' : ''} style={{ transitionDelay: `${i * 60}ms` }}>
+            {i < days ? '✓' : w}
+          </span>
+        ))}
+      </span>
+      <span className="streak-next">
+        {days >= 7 ? '里程碑达成：7 天贴纸已解锁 ★' : `再坚持 ${7 - days} 天解锁 7 天贴纸`}
+      </span>
+    </button>
+  )
+}
+
+/* ---------- 奖状证书 ---------- */
+function Certificate() {
+  const [round, setRound] = useState(0)
+  return (
+    <button className="cert-card" onClick={() => setRound((r) => r + 1)} title="点一下盖章">
+      <span className="cert-inner">
+        <i className="cert-corner tl" />
+        <i className="cert-corner tr" />
+        <i className="cert-corner bl" />
+        <i className="cert-corner br" />
+        <span className="cert-emblem">★</span>
+        <em>奖 状</em>
+        <span className="cert-divider">
+          <i />
+          <b>◆</b>
+          <i />
+        </span>
+        <strong>小满同学</strong>
+        <span>连续打卡 7 天，特发此状，以资鼓励。</span>
+        <small>巴学园 · 2026 年 12 月</small>
+        <i key={round} className="cert-seal">
+          奖励
+        </i>
+      </span>
+    </button>
+  )
+}
+
+/* ---------- 天气氛围卡 ---------- */
+function Weather() {
+  const [rainy, setRainy] = useState(false)
+  return (
+    <button
+      className={`weather-card${rainy ? ' rainy' : ''}`}
+      onClick={() => setRainy((r) => !r)}
+      title="点一下切换天气"
+    >
+      {rainy ? (
+        <>
+          <span className="weather-cloud dark" />
+          {Array.from({ length: 12 }).map((_, i) => (
+            <i
+              key={i}
+              className="weather-rain"
+              style={{ left: `${8 + i * 7.5}%`, animationDelay: `${(i % 5) * 0.18}s` }}
+            />
+          ))}
+          <strong>小雨 · 18°</strong>
+          <em>点我放晴</em>
+        </>
+      ) : (
+        <>
+          <span className="weather-sun" />
+          <span className="weather-cloud" />
+          <strong>晴 · 24°</strong>
+          <em>点我下雨</em>
+        </>
+      )}
+    </button>
+  )
+}
+
+/* ---------- 护眼休息屏 ---------- */
+function EyeCare() {
+  const [phase, setPhase] = useState<'吸气' | '呼气'>('吸气')
+  useEffect(() => {
+    const t = setInterval(() => setPhase((p) => (p === '吸气' ? '呼气' : '吸气')), 4000)
+    return () => clearInterval(t)
+  }, [])
+  return (
+    <div className="eyecare-demo">
+      <svg className="eyecare-hills" viewBox="0 0 272 148" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 96 Q60 62 128 84 T272 76 V148 H0 Z" fill="#e3ecdf" />
+        <path d="M0 116 Q72 88 148 104 T272 100 V148 H0 Z" fill="#cfdfc9" />
+        <circle cx="228" cy="34" r="13" fill="#f2cf92" />
+      </svg>
+      <span className="eyecare-ripple r1" />
+      <span className="eyecare-ripple r2" />
+      <span className="eyecare-circle">
+        <strong>{phase}</strong>
+      </span>
+      <em>看向远处，放松眼睛</em>
+    </div>
+  )
+}
+
 /* ---------- 注册表 ---------- */
 const DEMOS: Record<string, () => ReactNode> = {
   magnetic: () => <Magnetic />,
@@ -633,6 +907,14 @@ const DEMOS: Record<string, () => ReactNode> = {
   character: () => <ProfileCard />,
   shake: () => <ShakeInput />,
   bubble: () => <MessageBubble />,
+  points: () => <PointsCard />,
+  tabbar: () => <TabBar />,
+  moodcal: () => <MoodCalendar />,
+  donut: () => <Donut />,
+  streak: () => <Streak />,
+  certificate: () => <Certificate />,
+  weather: () => <Weather />,
+  eyecare: () => <EyeCare />,
 }
 
 export function Demo({ id }: { id: string }) {

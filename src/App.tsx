@@ -144,7 +144,7 @@ export default function App() {
               <a href={GITHUB} target="_blank" rel="noreferrer" className="btn btn-white">看 GitHub 仓库</a>
             </div>
             <p className="hero-note hero-anim" style={{ animationDelay: '300ms' }}>
-              27 个组件 · 按钮 / 卡片 / 导航 / 表单 / 弹窗 / 加载全解锁
+              35 个组件 · 按钮 / 卡片 / 导航 / 表单 / 弹窗 / 加载全解锁
             </p>
           </div>
         </section>
