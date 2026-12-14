@@ -1438,6 +1438,806 @@ function TableGrid() {
   )
 }
 
+/* ---------- 第七批：ccTeacher 启发 ---------- */
+
+function Timetable() {
+  const days = ['一', '二', '三', '四', '五']
+  const rows = [
+    ['语文', '数学', '英语', '语文', '数学'],
+    ['数学', '语文', '语文', '英语', '语文'],
+    ['体育', '美术', '科学', '音乐', '班会'],
+  ]
+  const today = 2
+  return (
+    <div className="ct-timetable">
+      <div className="ct-tt-head">
+        {days.map((d, i) => (
+          <span key={d} className={i === today ? 'today' : ''}>周{d}</span>
+        ))}
+      </div>
+      {rows.map((row, r) => (
+        <div className="ct-tt-row" key={r}>
+          {row.map((c, i) => (
+            <span key={i} className={`${i === today ? 'today' : ''}${i === today && r === 1 ? ' now' : ''}`}>
+              {c}
+              {i === today && r === 1 && <i />}
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function Leaderboard() {
+  const [boost, setBoost] = useState(false)
+  const base = [
+    { name: '小宇', score: 128 },
+    { name: '朵朵', score: 121 },
+    { name: '阿哲', score: 115 },
+    { name: '米粒', score: 104 },
+    { name: '团团', score: 97 },
+  ]
+  const list = base
+    .map((s) => (boost && s.name === '米粒' ? { ...s, score: s.score + 26 } : s))
+    .sort((a, b) => b.score - a.score)
+  const podium = [list[1], list[0], list[2]]
+  return (
+    <div className="ct-board">
+      <div className="ct-podium">
+        {podium.map((s, i) => (
+          <div key={s.name} className={`ct-pod p${i}`}>
+            <strong>{s.name}</strong>
+            <span>{s.score} 分</span>
+            <i>{[2, 1, 3][i]}</i>
+          </div>
+        ))}
+      </div>
+      {list.slice(3).map((s, i) => (
+        <div className="ct-board-row" key={s.name}>
+          <span>{i + 4}</span>
+          <strong>{s.name}</strong>
+          <em>{s.score} 分</em>
+        </div>
+      ))}
+      <button className="ct-board-btn" onClick={() => setBoost((b) => !b)}>
+        {boost ? '↩ 还原' : '给米粒 +26 分看换位'}
+      </button>
+    </div>
+  )
+}
+
+function PinPad() {
+  const [pin, setPin] = useState('')
+  const [state, setState] = useState<'idle' | 'ok' | 'err'>('idle')
+  const press = (k: string) => {
+    if (state !== 'idle') return
+    if (k === 'del') { setPin((v) => v.slice(0, -1)); return }
+    const next = (pin + k).slice(0, 4)
+    setPin(next)
+    if (next.length === 4) {
+      const ok = next === '1234'
+      setState(ok ? 'ok' : 'err')
+      window.setTimeout(() => { setPin(''); setState('idle') }, ok ? 1400 : 700)
+    }
+  }
+  return (
+    <div className="ct-pin">
+      <p className="ct-pin-hint">{state === 'ok' ? '✓ 已解锁' : state === 'err' ? '密码不对，再试一次' : '输入大屏 PIN（试试 1234）'}</p>
+      <div className={`ct-pin-dots ${state}`}>
+        {[0, 1, 2, 3].map((i) => (
+          <i key={i} className={i < pin.length ? 'filled' : ''} />
+        ))}
+      </div>
+      <div className="ct-pin-keys">
+        {['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'del'].map((k, i) =>
+          k ? (
+            <button key={i} onClick={() => press(k)}>{k === 'del' ? '⌫' : k}</button>
+          ) : (
+            <span key={i} />
+          ),
+        )}
+      </div>
+    </div>
+  )
+}
+
+function DatePickerDemo() {
+  const [open, setOpen] = useState(true)
+  const [sel, setSel] = useState(14)
+  const today = 14
+  const firstDay = 3 // 本月 1 号是周三（演示固定）
+  const days = 31
+  return (
+    <div className="ct-datepicker">
+      <button className="ct-dp-input" onClick={() => setOpen((o) => !o)}>
+        2026-12-{String(sel).padStart(2, '0')} <span>▾</span>
+      </button>
+      {open && (
+        <div className="ct-dp-pop">
+          <div className="ct-dp-head">
+            <button aria-label="上个月">‹</button>
+            <strong>2026 年 12 月</strong>
+            <button aria-label="下个月">›</button>
+          </div>
+          <div className="ct-dp-week">
+            {['一', '二', '三', '四', '五', '六', '日'].map((d) => <span key={d}>{d}</span>)}
+          </div>
+          <div className="ct-dp-days">
+            {Array.from({ length: firstDay }, (_, i) => <span key={`e${i}`} />)}
+            {Array.from({ length: days }, (_, i) => i + 1).map((d) => (
+              <button
+                key={d}
+                className={`${d === sel ? 'sel' : ''}${d === today ? ' today' : ''}`}
+                onClick={() => { setSel(d); setOpen(false) }}
+              >
+                {d}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function BigClock() {
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    const t = window.setInterval(() => setNow(new Date()), 1000)
+    return () => window.clearInterval(t)
+  }, [])
+  const pad = (n: number) => String(n).padStart(2, '0')
+  const minsLeft = 60 - now.getMinutes()
+  return (
+    <div className="ct-clock">
+      <strong>
+        {pad(now.getHours())}:{pad(now.getMinutes())}
+        <em>:{pad(now.getSeconds())}</em>
+      </strong>
+      <p>
+        {now.getMonth() + 1} 月 {now.getDate()} 日 · 下一节课还有{' '}
+        <span className={minsLeft <= 1 ? 'soon' : ''}>{minsLeft} 分钟</span>
+      </p>
+    </div>
+  )
+}
+
+function EmptyState() {
+  const [has, setHas] = useState(false)
+  return (
+    <div className="ct-empty">
+      {has ? (
+        <>
+          <div className="ct-empty-row"><span>批改作业</span><em>今天</em></div>
+          <div className="ct-empty-row"><span>家长会通知</span><em>明天</em></div>
+          <button className="ct-empty-btn ghost" onClick={() => setHas(false)}>清空看看</button>
+        </>
+      ) : (
+        <>
+          <div className="ct-empty-art">✎</div>
+          <strong>还没有待办</strong>
+          <p>今天的事都处理完了，或者先加一件。</p>
+          <button className="ct-empty-btn" onClick={() => setHas(true)}>＋ 新增待办</button>
+        </>
+      )}
+    </div>
+  )
+}
+
+function DataTable() {
+  const [sort, setSort] = useState<{ key: 'score' | 'name'; dir: 1 | -1 }>({ key: 'score', dir: -1 })
+  const rows = [
+    { name: '小宇', score: 96, status: '优秀' },
+    { name: '朵朵', score: 88, status: '良好' },
+    { name: '阿哲', score: 72, status: '待提升' },
+    { name: '米粒', score: 91, status: '优秀' },
+  ]
+  const sorted = [...rows].sort((a, b) =>
+    sort.key === 'score' ? (a.score - b.score) * sort.dir : a.name.localeCompare(b.name) * sort.dir,
+  )
+  const head = (key: 'score' | 'name', label: string) => (
+    <button
+      className={sort.key === key ? 'active' : ''}
+      onClick={() => setSort((s) => ({ key, dir: s.key === key ? (s.dir === 1 ? -1 : 1) : -1 }))}
+    >
+      {label}
+      <i className={sort.key === key && sort.dir === 1 ? 'up' : ''}>▾</i>
+    </button>
+  )
+  return (
+    <div className="ct-table">
+      <div className="ct-table-head">
+        {head('name', '姓名')}
+        {head('score', '分数')}
+        <span>状态</span>
+      </div>
+      {sorted.map((r) => (
+        <div className="ct-table-row" key={r.name}>
+          <strong>{r.name}</strong>
+          <span className="num">{r.score}</span>
+          <em className={r.status === '优秀' ? 'good' : r.status === '良好' ? 'mid' : 'low'}>{r.status}</em>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function TaskList() {
+  const [tasks, setTasks] = useState([
+    { id: 1, text: '批改五（2）班作业', urgent: true, done: false },
+    { id: 2, text: '发家长会通知', urgent: false, done: false },
+    { id: 3, text: '准备明天的课件', urgent: false, done: false },
+    { id: 4, text: '填晨检表', urgent: false, done: true },
+  ])
+  const toggle = (id: number) =>
+    setTasks((ts) => ts.map((t) => (t.id === id ? { ...t, done: !t.done } : t)))
+  const ordered = [...tasks].sort((a, b) => Number(a.done) - Number(b.done))
+  const pct = Math.round((tasks.filter((t) => t.done).length / tasks.length) * 100)
+  return (
+    <div className="ct-tasks">
+      <div className="ct-tasks-bar">
+        <i style={{ width: `${pct}%` }} />
+        <span>{pct}%</span>
+      </div>
+      {ordered.map((t) => (
+        <button key={t.id} className={`ct-task${t.done ? ' done' : ''}`} onClick={() => toggle(t.id)}>
+          <span className="ct-task-box">{t.done ? '✓' : ''}</span>
+          <strong>{t.text}</strong>
+          {t.urgent && !t.done && <em>P1</em>}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/* ---------- 第八批：DadHustle 启发 ---------- */
+
+function NetWorth() {
+  const [val, setVal] = useState(0)
+  const [hidden, setHidden] = useState(false)
+  const target = 486320
+  useEffect(() => {
+    let raf = 0
+    const t0 = performance.now()
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - t0) / 1200)
+      setVal(Math.round(target * (1 - Math.pow(1 - k, 3))))
+      if (k < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [])
+  return (
+    <div className="dh-card dh-networth">
+      <div className="dh-nw-head">
+        <span>资产净值</span>
+        <button onClick={() => setHidden((h) => !h)} aria-label="切换金额可见">{hidden ? '◉' : '◎'}</button>
+      </div>
+      <strong>{hidden ? '¥ ••••••' : `¥ ${val.toLocaleString()}`}</strong>
+      <div className="dh-nw-foot">
+        <em className="up">▲ 3.2% 本月</em>
+        <svg viewBox="0 0 120 32" className="dh-spark">
+          <polyline points="0,26 18,22 36,24 54,16 72,18 90,10 108,12 120,5" />
+        </svg>
+      </div>
+    </div>
+  )
+}
+
+function Cashflow() {
+  const months = [
+    { m: '8月', inn: 62, out: 48 },
+    { m: '9月', inn: 78, out: 52 },
+    { m: '10月', inn: 70, out: 66 },
+    { m: '11月', inn: 92, out: 58 },
+    { m: '12月', inn: 84, out: 44 },
+  ]
+  const [hover, setHover] = useState(4)
+  return (
+    <div className="dh-card dh-cashflow">
+      <div className="dh-cf-head">
+        <span>现金流</span>
+        <strong>
+          {months[hover].m}净结余 ¥{((months[hover].inn - months[hover].out) * 100).toLocaleString()}
+        </strong>
+      </div>
+      <div className="dh-cf-bars">
+        {months.map((d, i) => (
+          <div
+            key={d.m}
+            className={`dh-cf-group${i === hover ? ' active' : ''}`}
+            onMouseEnter={() => setHover(i)}
+          >
+            <div className="dh-cf-pair">
+              <i className="inn" style={{ height: `${d.inn}%`, animationDelay: `${i * 70}ms` }} />
+              <i className="out" style={{ height: `${d.out}%`, animationDelay: `${i * 70 + 40}ms` }} />
+            </div>
+            <span>{d.m}</span>
+          </div>
+        ))}
+      </div>
+      <p className="dh-cf-legend"><i className="inn" />收入 <i className="out" />支出</p>
+    </div>
+  )
+}
+
+function Countdown() {
+  const [days, setDays] = useState(23)
+  return (
+    <div className="dh-card dh-countdown">
+      <div className="dh-cd-head">
+        <span>🎂 大儿子的生日</span>
+        <em>农历冬月十八</em>
+      </div>
+      <div className="dh-cd-main">
+        <strong className={days <= 7 ? 'soon' : ''}>{days}</strong>
+        <span>天后</span>
+      </div>
+      <div className="dh-cd-bar">
+        <i className={days <= 7 ? 'soon' : ''} style={{ width: `${Math.max(4, 100 - (days / 365) * 100)}%` }} />
+      </div>
+      <button className="dh-cd-btn" onClick={() => setDays((d) => (d <= 3 ? 23 : d - 10))}>
+        {days <= 3 ? '↩ 还原' : '快进 10 天看看'}
+      </button>
+    </div>
+  )
+}
+
+function RiskGauge() {
+  const score = 72
+  const dims = [
+    { name: '集中度', v: 64 },
+    { name: '杠杆健康', v: 82 },
+    { name: '市场波动', v: 58 },
+    { name: '清算接近度', v: 88 },
+  ]
+  const angle = -90 + (score / 100) * 180
+  return (
+    <div className="dh-card dh-gauge">
+      <div className="dh-gauge-dial">
+        <svg viewBox="0 0 200 110">
+          <path d="M 15 100 A 85 85 0 0 1 185 100" className="dh-gauge-track" />
+          <path
+            d="M 15 100 A 85 85 0 0 1 185 100"
+            className="dh-gauge-fill"
+            strokeDasharray={`${(score / 100) * 267} 267`}
+          />
+          <line x1="100" y1="100" x2="100" y2="34" className="dh-gauge-needle" style={{ transform: `rotate(${angle}deg)` }} />
+          <circle cx="100" cy="100" r="7" className="dh-gauge-hub" />
+        </svg>
+        <strong>{score}</strong>
+        <span>风险评分 · 中等</span>
+      </div>
+      <div className="dh-gauge-dims">
+        {dims.map((d, i) => (
+          <div key={d.name}>
+            <span>{d.name}</span>
+            <i><b style={{ width: `${d.v}%`, animationDelay: `${i * 120}ms` }} /></i>
+            <em>{d.v}</em>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function SidebarNav() {
+  const groups = [
+    { name: '经营', items: ['看板', '撸毛项目', '收益'] },
+    { name: '家庭', items: ['重要日子', 'FIRE 总览'] },
+  ]
+  const [active, setActive] = useState('看板')
+  const [closed, setClosed] = useState<string[]>([])
+  const toggle = (g: string) =>
+    setClosed((c) => (c.includes(g) ? c.filter((x) => x !== g) : [...c, g]))
+  return (
+    <div className="dh-sidebar">
+      {groups.map((g) => (
+        <div key={g.name} className="dh-side-group">
+          <button className="dh-side-head" onClick={() => toggle(g.name)}>
+            {g.name}
+            <i className={closed.includes(g.name) ? 'closed' : ''}>▾</i>
+          </button>
+          <div className={`dh-side-items${closed.includes(g.name) ? ' closed' : ''}`}>
+            {g.items.map((it) => (
+              <button
+                key={it}
+                className={it === active ? 'active' : ''}
+                onClick={() => setActive(it)}
+              >
+                {it}
+                {it === '撸毛项目' && <em>3</em>}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function CmdK() {
+  const all = [
+    { type: '页面', name: '资产总览' },
+    { type: '页面', name: '风险诊断' },
+    { type: '项目', name: '币安 Alpha 刷分' },
+    { type: '项目', name: '资产配置复盘' },
+    { type: '文章', name: 'FIRE 测算笔记' },
+  ]
+  const [kw, setKw] = useState('资产')
+  const [sel, setSel] = useState(0)
+  const results = all.filter((r) => r.name.includes(kw))
+  const mark = (name: string) => {
+    const i = kw ? name.indexOf(kw) : -1
+    if (i < 0) return name
+    return (
+      <>
+        {name.slice(0, i)}
+        <mark>{kw}</mark>
+        {name.slice(i + kw.length)}
+      </>
+    )
+  }
+  return (
+    <div className="dh-card dh-cmdk">
+      <div className="dh-cmdk-input">
+        <span>⌕</span>
+        <input
+          value={kw}
+          onChange={(e) => { setKw(e.target.value); setSel(0) }}
+          onKeyDown={(e) => {
+            if (e.key === 'ArrowDown') { e.preventDefault(); setSel((v) => Math.min(results.length - 1, v + 1)) }
+            if (e.key === 'ArrowUp') { e.preventDefault(); setSel((v) => Math.max(0, v - 1)) }
+          }}
+          placeholder="搜页面、项目、文章…"
+        />
+        <kbd>⌘K</kbd>
+      </div>
+      <div className="dh-cmdk-results">
+        {results.length ? (
+          results.map((r, i) => (
+            <button key={r.name} className={i === sel ? 'active' : ''} onMouseEnter={() => setSel(i)}>
+              <em>{r.type}</em>
+              <span>{mark(r.name)}</span>
+              {i === sel && <i>↵</i>}
+            </button>
+          ))
+        ) : (
+          <p>没找到，换个关键词试试</p>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function ServerStatus() {
+  const [m, setM] = useState({ cpu: 42, mem: 63, disk: 71 })
+  useEffect(() => {
+    const t = window.setInterval(() => {
+      setM((v) => ({
+        cpu: Math.min(96, Math.max(12, v.cpu + Math.round((Math.random() - 0.45) * 22))),
+        mem: Math.min(92, Math.max(40, v.mem + Math.round((Math.random() - 0.5) * 8))),
+        disk: v.disk,
+      }))
+    }, 2000)
+    return () => window.clearInterval(t)
+  }, [])
+  const bar = (label: string, v: number) => (
+    <div className="dh-srv-row">
+      <span>{label}</span>
+      <i><b className={v > 95 ? 'bad' : v > 80 ? 'warn' : ''} style={{ width: `${v}%` }} /></i>
+      <em>{v}%</em>
+    </div>
+  )
+  return (
+    <div className="dh-card dh-server">
+      <div className="dh-srv-head">
+        <span><i className="dh-dot ok" /> 主服务器</span>
+        <em>已运行 23 天</em>
+      </div>
+      {bar('CPU', m.cpu)}
+      {bar('内存', m.mem)}
+      {bar('磁盘', m.disk)}
+      <div className="dh-srv-procs">
+        <span><i className="dh-dot ok" /> api</span>
+        <span><i className="dh-dot ok" /> web</span>
+        <span><i className="dh-dot off" /> worker</span>
+      </div>
+    </div>
+  )
+}
+
+function Kanban() {
+  const cols = ['待开始', '进行中', '已完成']
+  const [cards, setCards] = useState([
+    { id: 1, title: 'Alpha 每日任务', tag: 'Web3', col: 1 },
+    { id: 2, title: '绘本第 19 篇', tag: '内容', col: 0 },
+    { id: 3, title: '闲鱼圣诞海报', tag: '副业', col: 2 },
+    { id: 4, title: '面试复习 Day 12', tag: '成长', col: 1 },
+  ])
+  const move = (id: number) =>
+    setCards((cs) => cs.map((c) => (c.id === id ? { ...c, col: Math.min(2, c.col + 1) } : c)))
+  const [dragId, setDragId] = useState<number | null>(null)
+  const [overCol, setOverCol] = useState<number | null>(null)
+  const dropTo = (ci: number) => {
+    if (dragId != null) {
+      setCards((cs) => cs.map((c) => (c.id === dragId ? { ...c, col: ci } : c)))
+    }
+    setDragId(null)
+    setOverCol(null)
+  }
+  return (
+    <div className="dh-kanban">
+      {cols.map((col, ci) => (
+        <div
+          key={col}
+          className={`dh-kb-col${overCol === ci && dragId != null ? ' over' : ''}`}
+          onDragOver={(e) => { e.preventDefault(); setOverCol(ci) }}
+          onDragLeave={() => setOverCol((v) => (v === ci ? null : v))}
+          onDrop={(e) => { e.preventDefault(); dropTo(ci) }}
+        >
+          <div className="dh-kb-head">
+            {col}
+            <span>{cards.filter((c) => c.col === ci).length}</span>
+          </div>
+          {cards.filter((c) => c.col === ci).map((c) => (
+            <div
+              key={c.id}
+              className={`dh-kb-card${dragId === c.id ? ' dragging' : ''}`}
+              draggable
+              onDragStart={(e) => {
+                setDragId(c.id)
+                e.dataTransfer.effectAllowed = 'move'
+                e.dataTransfer.setData('text/plain', String(c.id))
+              }}
+              onDragEnd={() => { setDragId(null); setOverCol(null) }}
+            >
+              <strong>{c.title}</strong>
+              <div>
+                <em>{c.tag}</em>
+                {ci < 2 && (
+                  <button onClick={() => move(c.id)} aria-label="推进">→</button>
+                )}
+              </div>
+            </div>
+          ))}
+          {!cards.some((c) => c.col === ci) && <div className="dh-kb-empty">拖到这里</div>}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+/* ---------- 第九批：落地页质感（参考站方向启发） ---------- */
+
+function ParallaxHero() {
+  const [pos, setPos] = useState({ x: 0, y: 0 })
+  return (
+    <div
+      className="lp-parallax"
+      onMouseMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect()
+        setPos({
+          x: ((e.clientX - r.left) / r.width - 0.5) * 2,
+          y: ((e.clientY - r.top) / r.height - 0.5) * 2,
+        })
+      }}
+      onMouseLeave={() => setPos({ x: 0, y: 0 })}
+    >
+      <i className="lp-px-blob b1" style={{ transform: `translate(${pos.x * -6}px, ${pos.y * -6}px)` }} />
+      <i className="lp-px-blob b2" style={{ transform: `translate(${pos.x * -12}px, ${pos.y * -12}px)` }} />
+      <span className="lp-px-chip" style={{ transform: `translate(${pos.x * 14}px, ${pos.y * 10}px)` }}>
+        scale(0.94)
+      </span>
+      <h4 style={{ transform: `translate(${pos.x * 8}px, ${pos.y * 6}px)` }}>
+        好看的组件
+        <br />
+        复制就能用
+      </h4>
+      <p style={{ transform: `translate(${pos.x * 4}px, ${pos.y * 3}px)` }}>移动鼠标试试三层漂移</p>
+    </div>
+  )
+}
+
+function RevealLines() {
+  const [run, setRun] = useState(0)
+  const lines = ['AI 不缺代码，', '缺的是手感。', '把参数写死，', '它就不廉价了。']
+  return (
+    <div className="lp-reveal">
+      <h4 key={run}>
+        {lines.map((l, i) => (
+          <span className="lp-reveal-mask" key={l}>
+            <span style={{ animationDelay: `${i * 90}ms` }}>{l}</span>
+          </span>
+        ))}
+      </h4>
+      <button onClick={() => setRun((r) => r + 1)}>↻ 再播一遍</button>
+    </div>
+  )
+}
+
+function PricingToggle() {
+  const [yearly, setYearly] = useState(true)
+  const plans = [
+    { name: '免费', m: 0, y: 0, feats: ['10 个组件', '社区支持'] },
+    { name: '专业', m: 29, y: 23, feats: ['全部组件', '优先更新'], hot: true },
+    { name: '团队', m: 79, y: 63, feats: ['全部组件', '专属支持'] },
+  ]
+  return (
+    <div className="lp-pricing">
+      <div className="lp-price-switch">
+        <span className={!yearly ? 'active' : ''}>月付</span>
+        <button
+          className={yearly ? 'on' : ''}
+          onClick={() => setYearly((y) => !y)}
+          aria-label="切换年付"
+        >
+          <i />
+        </button>
+        <span className={yearly ? 'active' : ''}>年付 <em>省 20%</em></span>
+      </div>
+      <div className="lp-price-plans">
+        {plans.map((pl) => (
+          <div key={pl.name} className={`lp-plan${pl.hot ? ' hot' : ''}`}>
+            {pl.hot && <em className="lp-plan-tag">推荐</em>}
+            <span>{pl.name}</span>
+            <strong key={yearly ? 'y' : 'm'}>¥{yearly ? pl.y : pl.m}</strong>
+            <small>/月</small>
+            {pl.feats.map((f) => (
+              <p key={f}>✓ {f}</p>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function BigFooter() {
+  const word = 'PROMPT UI'
+  return (
+    <div className="lp-footer">
+      <div className="lp-footer-links">
+        <span>组件库</span>
+        <span>GitHub</span>
+        <span>更新日志</span>
+      </div>
+      <h4 aria-label={word}>
+        {word.split('').map((ch, i) => (
+          <span key={i} style={{ transitionDelay: `${i * 30}ms` }}>
+            {ch === ' ' ? '\u00A0' : ch}
+          </span>
+        ))}
+      </h4>
+      <p>© 2026 Prompt UI · 参数决定手感</p>
+    </div>
+  )
+}
+
+function TextMarquee() {
+  const words = ['好看', '好用', '参数', '护栏', '手感', '复制即用']
+  const row = [...words, ...words]
+  return (
+    <div className="lp-textmarquee">
+      <div className="lp-tm-track">
+        {[0, 1].map((n) => (
+          <div className="lp-tm-chunk" key={n} aria-hidden={n === 1}>
+            {row.map((w, i) => (
+              <span key={i} className={i % 2 ? 'outline' : ''}>
+                {w} <i>✦</i>
+              </span>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function StatsRow() {
+  const stats = [
+    { v: 76, suffix: ' 个', label: '能点的组件' },
+    { v: 6, suffix: ' 类', label: '全解锁分类' },
+    { v: 100, suffix: '%', label: '带参数护栏' },
+  ]
+  const [vals, setVals] = useState([0, 0, 0])
+  const [run, setRun] = useState(0)
+  useEffect(() => {
+    let raf = 0
+    const t0 = performance.now()
+    const tick = (t: number) => {
+      const k = Math.min(1, (t - t0) / 1400)
+      const e = 1 - Math.pow(1 - k, 4)
+      setVals(stats.map((s) => Math.round(s.v * e)))
+      if (k < 1) raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [run])
+  return (
+    <div className="lp-stats">
+      <div className="lp-stats-row">
+        {stats.map((s, i) => (
+          <div key={s.label}>
+            <strong>
+              {vals[i]}
+              <em>{s.suffix}</em>
+            </strong>
+            <span>{s.label}</span>
+          </div>
+        ))}
+      </div>
+      <button onClick={() => setRun((r) => r + 1)}>↻ 再滚一遍</button>
+    </div>
+  )
+}
+
+function FillButton() {
+  const [done, setDone] = useState(false)
+  return (
+    <div className="lp-fill-wrap">
+      <button
+        className={`lp-fill-btn${done ? ' done' : ''}`}
+        onClick={() => {
+          setDone(true)
+          window.setTimeout(() => setDone(false), 1600)
+        }}
+      >
+        <span>{done ? '✓ 已开始' : '免费开始使用 →'}</span>
+      </button>
+      <p>悬停看填充扫入</p>
+    </div>
+  )
+}
+
+function ImageZoom() {
+  return (
+    <div className="lp-zoom">
+      <div className="lp-zoom-img" />
+      <div className="lp-zoom-shade" />
+      <div className="lp-zoom-text">
+        <strong>品牌官网改版</strong>
+        <span>落地页 · 2026</span>
+      </div>
+    </div>
+  )
+}
+
+function ScrollStory() {
+  const steps = ['挑组件', '复制 Prompt', '粘给 AI', '微调参数']
+  const [active, setActive] = useState(0)
+  useEffect(() => {
+    const t = window.setInterval(() => setActive((a) => (a + 1) % steps.length), 1800)
+    return () => window.clearInterval(t)
+  }, [])
+  return (
+    <div className="lp-story">
+      <div className="lp-story-steps">
+        {steps.map((st, i) => (
+          <button key={st} className={i === active ? 'active' : ''} onClick={() => setActive(i)}>
+            <span>0{i + 1}</span>
+            {st}
+          </button>
+        ))}
+      </div>
+      <div className="lp-story-panel">
+        <div key={active} className="lp-story-visual">
+          {active === 0 && <Demo id="switch" />}
+          {active === 1 && <strong>✓ Prompt 已复制</strong>}
+          {active === 2 && <strong>AI 正在按参数生成…</strong>}
+          {active === 3 && <strong>1.3× · 280ms · 1.03×</strong>}
+        </div>
+        <div className="lp-story-dots">
+          {steps.map((st, i) => (
+            <i key={st} className={i === active ? 'active' : ''} />
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 const DEMOS: Record<string, () => ReactNode> = {
   magnetic: () => <Magnetic />,
   switch: () => <ElasticSwitch />,
@@ -1494,6 +2294,31 @@ const DEMOS: Record<string, () => ReactNode> = {
   stream: () => <StreamOutput />,
   titlecards: () => <TitleCards />,
   tablegrid: () => <TableGrid />,
+  timetable: () => <Timetable />,
+  leaderboard: () => <Leaderboard />,
+  pinpad: () => <PinPad />,
+  datepicker: () => <DatePickerDemo />,
+  bigclock: () => <BigClock />,
+  emptystate: () => <EmptyState />,
+  datatable: () => <DataTable />,
+  tasklist: () => <TaskList />,
+  networth: () => <NetWorth />,
+  cashflow: () => <Cashflow />,
+  countdown: () => <Countdown />,
+  riskgauge: () => <RiskGauge />,
+  sidebarnav: () => <SidebarNav />,
+  cmdk: () => <CmdK />,
+  serverstatus: () => <ServerStatus />,
+  kanban: () => <Kanban />,
+  parallax: () => <ParallaxHero />,
+  reveallines: () => <RevealLines />,
+  pricingtable: () => <PricingToggle />,
+  bigfooter: () => <BigFooter />,
+  textmarquee: () => <TextMarquee />,
+  statsrow: () => <StatsRow />,
+  fillbutton: () => <FillButton />,
+  imagezoom: () => <ImageZoom />,
+  scrollstory: () => <ScrollStory />,
 }
 
 export function Demo({ id }: { id: string }) {
