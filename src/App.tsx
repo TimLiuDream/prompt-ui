@@ -140,7 +140,7 @@ export default function App() {
               <a href={GITHUB} target="_blank" rel="noreferrer" className="btn btn-white">看 GitHub 仓库</a>
             </div>
             <p className="hero-note hero-anim" style={{ animationDelay: '300ms' }}>
-              第一批 · 10 个按钮 · 卡片 / 导航 / 表单陆续加
+              18 个组件 · 按钮 / 卡片 / 弹窗 / 加载 · 导航 / 表单陆续加
             </p>
           </div>
         </section>
@@ -226,7 +226,7 @@ export default function App() {
         {/* ---------- 组件库面板 ---------- */}
         <section id="components" className="section wide">
           <Reveal>
-            <h2 className="section-title center">按钮组件</h2>
+            <h2 className="section-title center">组件库</h2>
             <p className="section-sub center">全部能直接点。点完觉得手感对，复制 Prompt 带走。</p>
           </Reveal>
 
@@ -263,7 +263,11 @@ export default function App() {
                 <div className="library-bar">
                   <div className="library-tabs">
                     <button className={`pill${cat === 'all' ? ' active' : ''}`} onClick={() => setCat('all')}>全部</button>
-                    <button className={`pill${cat === 'button' ? ' active' : ''}`} onClick={() => setCat('button')}>按钮</button>
+                    {CATEGORIES.filter((c) => !c.soon).map((c) => (
+                      <button key={c.id} className={`pill${cat === c.id ? ' active' : ''}`} onClick={() => setCat(c.id)}>
+                        {c.name}
+                      </button>
+                    ))}
                   </div>
                   <label className="search">
                     <span aria-hidden="true">⌕</span>

@@ -10,11 +10,11 @@ export interface Category {
 
 export const CATEGORIES: Category[] = [
   { id: 'button', name: '按钮', en: 'Buttons', blurb: '第一批已上线，10 个都能直接点' },
-  { id: 'card', name: '卡片', en: 'Cards', soon: true, blurb: '悬停倾斜、光泽扫过、堆叠展开' },
+  { id: 'card', name: '卡片', en: 'Cards', blurb: '支付成功、数字滚动、光标聚光、图表描线' },
   { id: 'nav', name: '导航', en: 'Navigation', soon: true, blurb: '胶囊导航、滑动指示器、毛玻璃顶栏' },
   { id: 'form', name: '表单', en: 'Forms', soon: true, blurb: '浮动标签、聚焦光环、错误抖动' },
-  { id: 'modal', name: '弹窗', en: 'Modals', soon: true, blurb: '弹簧入场、背景模糊、拖拽关闭' },
-  { id: 'loading', name: '加载', en: 'Loading', soon: true, blurb: '骨架屏、进度条、呼吸占位' },
+  { id: 'modal', name: '弹窗', en: 'Modals', blurb: '弹簧弹窗、Toast 滑入' },
+  { id: 'loading', name: '加载', en: 'Loading', blurb: '骨架屏、进度环' },
 ]
 
 export interface ComponentItem {
@@ -150,5 +150,101 @@ export const ITEMS: ComponentItem[] = [
       '做一个玻璃光泽按钮{{按钮文案}}：半透明毛玻璃质感，鼠标悬停时一道柔光斜着扫过按钮，约 600ms；按下缩放 0.94、下移 4px，松手弹回。光泽不要盖住文字，文字始终居中清晰。',
     tags: ['深色背景', 'AI 产品'],
     accent: '#e5e5e5',
+  },
+  {
+    id: 'payment',
+    cat: 'card',
+    name: '支付成功',
+    en: 'Payment Success',
+    scene: '对勾在圆圈里一笔描出来，周围撒一圈小点。支付、提交成功页的定番。',
+    params: '圆圈描边 **450ms**，对勾延迟 **150ms** 后 **300ms** 描出，小点 **10 个**向外散开淡出，只播一次。',
+    prompt:
+      '做一个支付成功动画：绿色圆圈先描边画出来约 450ms，对勾延迟 150ms 后用描边动画一笔写出约 300ms，周围 10 个小点向外散开淡出。金额和「支付成功」文字随后淡入，只播一次不要循环；失败状态不要播这个动画。',
+    tags: ['支付', '成功页'],
+    accent: '#2f9e5f',
+  },
+  {
+    id: 'counter',
+    cat: 'card',
+    name: '数字滚动',
+    en: 'Number Counter',
+    scene: '余额、数据从 0 滚到目标值，先快后慢收尾。仪表盘、钱包、数据卡片。',
+    params: '时长约 **1400ms**，easeOutExpo 先快后慢，千分位和两位小数全程保持，数字等宽不抖动。',
+    prompt:
+      '做一个数字滚动计数：数字从 0 滚到{{目标金额}}，约 1400ms、先快后慢收尾（easeOutExpo），全程保留千分位分隔和两位小数，数字用等宽字体不要左右抖。只在进入视口或数据变化时滚一次，不要循环。',
+    tags: ['仪表盘', '钱包'],
+    accent: '#1a1815',
+  },
+  {
+    id: 'spotlight',
+    cat: 'card',
+    name: '光标聚光卡片',
+    en: 'Spotlight Card',
+    scene: '鼠标移到哪，光就跟到哪，卡片像被手电照着。深色卡片、功能展示区。',
+    params: '聚光半径约 **220px**，光晕跟随鼠标实时更新、离开淡出 **300ms**，文字始终在光晕之上可读。',
+    prompt:
+      '做一个光标聚光卡片：深色卡片上有一团柔光跟随鼠标移动，半径约 220px，鼠标离开后 300ms 淡出。光晕不要盖住文字，触屏设备上显示为静态微光或直接隐藏，不要报错。',
+    tags: ['深色卡片', '光标交互'],
+    accent: '#e85d1f',
+  },
+  {
+    id: 'chart',
+    cat: 'card',
+    name: '图表描线',
+    en: 'Chart Draw',
+    scene: '折线一笔画出来，面积随后淡入。数据卡片、趋势图入场。',
+    params: '折线描边约 **1200ms** ease-out，面积填充延迟 **400ms** 淡入，终点圆点最后弹出。',
+    prompt:
+      '做一个折线图入场动画：折线用描边动画一笔画出来约 1200ms，线下方面积填充延迟 400ms 淡入，最后一个数据点的圆点在结尾弹出。数据变化时重新描线，不要让坐标轴跟着动。',
+    tags: ['数据', '趋势图'],
+    accent: '#e85d1f',
+  },
+  {
+    id: 'modal',
+    cat: 'modal',
+    name: '弹簧弹窗',
+    en: 'Spring Modal',
+    scene: '弹窗带一点过冲弹出来，背景同步模糊变暗。确认框、详情弹窗。',
+    params: '入场缩放 **0.92 → 1.02 → 1**，约 **380ms** 弹簧曲线；背景模糊 **8px** 并压暗，**250ms** 淡入。',
+    prompt:
+      '做一个弹簧弹窗：打开时弹窗从缩放 0.92 弹到 1.02 再回到 1，约 380ms 带弹簧过冲；背景同步模糊 8px 并压暗、250ms 淡入。关闭时反向收起，点击背景和按 Esc 都能关，弹窗内容不要跟着缩放变形。',
+    tags: ['确认框', '详情'],
+    accent: '#1a1815',
+  },
+  {
+    id: 'toast',
+    cat: 'modal',
+    name: 'Toast 滑入',
+    en: 'Toast Slide',
+    scene: '提示从底部滑上来，停一会儿自己滑走，带进度条告诉你还剩多久。',
+    params: '滑入约 **420ms** 弹簧曲线，停留 **2600ms**，底部进度条同步缩短，滑出 **300ms**。',
+    prompt:
+      '做一个 Toast 提示：从屏幕底部滑入约 420ms 带一点弹簧感，停留 2600ms 后自动滑出，底部有一条进度条同步缩短表示剩余时间。连续触发时不要叠一排，新的替换旧的；重要错误不要用会自动消失的 Toast。',
+    tags: ['提示', '反馈'],
+    accent: '#1a1815',
+  },
+  {
+    id: 'skeleton',
+    cat: 'loading',
+    name: '骨架屏',
+    en: 'Skeleton Shimmer',
+    scene: '内容没到之前先占位，一道微光扫过去。列表、卡片加载。',
+    params: '微光扫过一轮约 **1600ms** 循环，骨架形状和真实内容同尺寸，内容到达后 **250ms** 淡入替换。',
+    prompt:
+      '做一个骨架屏：用和真实内容同尺寸的灰色占位块排版，一道微光每 1600ms 扫过一次。内容加载完成后 250ms 淡入替换，替换前后布局高度不要跳动；加载超过几秒要给出失败重试，不要无限扫光。',
+    tags: ['列表', '占位'],
+    accent: '#a39c90',
+  },
+  {
+    id: 'ring',
+    cat: 'loading',
+    name: '进度环',
+    en: 'Progress Ring',
+    scene: '圆环顺时针长到目标百分比，中间数字同步滚动。目标完成度、上传进度。',
+    params: '圆环描边约 **1200ms** ease-out 到目标值，中间百分比同步计数，端点圆头。',
+    prompt:
+      '做一个进度环：圆环顺时针描边长到{{目标百分比}}，约 1200ms 先快后慢，中间百分比数字同步滚动，圆环端点用圆头。没有真实进度时不要假装百分比，用不确定态转圈代替。',
+    tags: ['完成度', '上传'],
+    accent: '#2f9e5f',
   },
 ]

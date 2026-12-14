@@ -160,6 +160,225 @@ function SuccessBtn() {
   )
 }
 
+/* ---------- 支付成功 ---------- */
+function Payment() {
+  const [round, setRound] = useState(0)
+  return (
+    <button className="payment-card" onClick={() => setRound((r) => r + 1)} title="点一下重播">
+      <span className="payment-badge" key={round}>
+        <svg viewBox="0 0 52 52">
+          <circle className="pay-circle" cx="26" cy="26" r="23" />
+          <path className="pay-check" d="M15 27 L23 35 L38 18" />
+        </svg>
+        {Array.from({ length: 10 }).map((_, i) => (
+          <i
+            key={i}
+            className="pay-dot"
+            style={{ '--a': `${i * 36}deg` } as React.CSSProperties}
+          />
+        ))}
+      </span>
+      <strong>支付成功</strong>
+      <span className="payment-amount">¥128.00</span>
+    </button>
+  )
+}
+
+/* ---------- 数字滚动 ---------- */
+function Counter() {
+  const [value, setValue] = useState(0)
+  const raf = useRef<number | undefined>(undefined)
+  const run = () => {
+    cancelAnimationFrame(raf.current ?? 0)
+    const target = 8420.5
+    const start = performance.now()
+    const tick = (now: number) => {
+      const t = Math.min((now - start) / 1400, 1)
+      setValue(target * (1 - Math.pow(2, -10 * t)))
+      if (t < 1) raf.current = requestAnimationFrame(tick)
+      else setValue(target)
+    }
+    raf.current = requestAnimationFrame(tick)
+  }
+  useEffect(() => {
+    run()
+    return () => cancelAnimationFrame(raf.current ?? 0)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  return (
+    <button className="counter-card" onClick={run} title="点一下重滚">
+      <span className="counter-label">账户余额</span>
+      <strong>
+        ¥{value.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+      </strong>
+      <span className="counter-delta">↑ 本月 +12.4%</span>
+    </button>
+  )
+}
+
+/* ---------- 光标聚光卡片 ---------- */
+function Spotlight() {
+  const ref = useRef<HTMLDivElement>(null)
+  const move = (e: PointerEvent<HTMLDivElement>) => {
+    const el = ref.current
+    if (!el) return
+    const r = el.getBoundingClientRect()
+    el.style.setProperty('--mx', `${e.clientX - r.left}px`)
+    el.style.setProperty('--my', `${e.clientY - r.top}px`)
+  }
+  return (
+    <div ref={ref} className="spotlight-card" onPointerMove={move}>
+      <strong>把鼠标放上来</strong>
+      <span>光会跟着你的光标走</span>
+    </div>
+  )
+}
+
+/* ---------- 图表描线 ---------- */
+function Chart() {
+  const [round, setRound] = useState(0)
+  return (
+    <button className="chart-card" onClick={() => setRound((r) => r + 1)} title="点一下重描">
+      <span className="counter-label">近 7 天收入</span>
+      <svg key={round} viewBox="0 0 220 84" className="chart-svg">
+        <path className="chart-area" d="M6 66 L40 52 L74 58 L108 36 L142 42 L176 20 L214 12 L214 84 L6 84 Z" />
+        <path className="chart-line" d="M6 66 L40 52 L74 58 L108 36 L142 42 L176 20 L214 12" />
+        <circle className="chart-dot" cx="214" cy="12" r="4.5" />
+      </svg>
+    </button>
+  )
+}
+
+/* ---------- 弹簧弹窗 ---------- */
+function SpringModal() {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="stage-fill">
+      <button className="btn btn-primary" onClick={() => setOpen(true)}>
+        打开弹窗
+      </button>
+      {open && (
+        <div className="modal-backdrop" onClick={() => setOpen(false)}>
+          <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
+            <strong>确定要删除吗？</strong>
+            <span>删掉就找不回来了。</span>
+            <div className="modal-actions">
+              <button className="btn btn-ghost" onClick={() => setOpen(false)}>取消</button>
+              <button className="btn btn-primary" onClick={() => setOpen(false)}>确定</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/* ---------- Toast ---------- */
+function Toast() {
+  const [show, setShow] = useState(false)
+  const timer = useRef<number | undefined>(undefined)
+  useEffect(() => () => clearTimeout(timer.current), [])
+  const fire = () => {
+    setShow(false)
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        setShow(true)
+        clearTimeout(timer.current)
+        timer.current = window.setTimeout(() => setShow(false), 2600)
+      }),
+    )
+  }
+  return (
+    <div className="stage-fill">
+      <button className="btn btn-primary" onClick={fire}>
+        触发提示
+      </button>
+      {show && (
+        <div className="toast">
+          <span>✓ 已保存到草稿箱</span>
+          <i className="toast-bar" />
+        </div>
+      )}
+    </div>
+  )
+}
+
+/* ---------- 骨架屏 ---------- */
+function Skeleton() {
+  const [loaded, setLoaded] = useState(false)
+  const timer = useRef<number | undefined>(undefined)
+  useEffect(() => () => clearTimeout(timer.current), [])
+  const reload = () => {
+    setLoaded(false)
+    clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setLoaded(true), 1800)
+  }
+  useEffect(() => {
+    timer.current = window.setTimeout(() => setLoaded(true), 1800)
+  }, [])
+  return (
+    <button className="skeleton-card" onClick={reload} title="点一下重新加载">
+      {loaded ? (
+        <span className="skeleton-done">
+          <span className="skeleton-avatar done" />
+          <span className="skeleton-lines">
+            <strong>内容加载好了</strong>
+            <em>点一下再看一遍骨架屏</em>
+          </span>
+        </span>
+      ) : (
+        <span className="skeleton-wrap">
+          <span className="skeleton-avatar shimmer" />
+          <span className="skeleton-lines">
+            <i className="shimmer" style={{ width: '72%' }} />
+            <i className="shimmer" style={{ width: '48%' }} />
+          </span>
+        </span>
+      )}
+    </button>
+  )
+}
+
+/* ---------- 进度环 ---------- */
+function Ring() {
+  const [pct, setPct] = useState(0)
+  const raf = useRef<number | undefined>(undefined)
+  const run = () => {
+    cancelAnimationFrame(raf.current ?? 0)
+    const target = 82
+    const start = performance.now()
+    const tick = (now: number) => {
+      const t = Math.min((now - start) / 1200, 1)
+      setPct(Math.round(target * (1 - Math.pow(1 - t, 3))))
+      if (t < 1) raf.current = requestAnimationFrame(tick)
+    }
+    raf.current = requestAnimationFrame(tick)
+  }
+  useEffect(() => {
+    run()
+    return () => cancelAnimationFrame(raf.current ?? 0)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const c = 2 * Math.PI * 34
+  return (
+    <button className="ring-card" onClick={run} title="点一下重跑">
+      <svg viewBox="0 0 84 84" className="ring-svg">
+        <circle className="ring-track" cx="42" cy="42" r="34" />
+        <circle
+          className="ring-value"
+          cx="42"
+          cy="42"
+          r="34"
+          strokeDasharray={c}
+          strokeDashoffset={c * (1 - pct / 100)}
+        />
+      </svg>
+      <strong>{pct}%</strong>
+      <span>本周目标</span>
+    </button>
+  )
+}
+
 /* ---------- 注册表 ---------- */
 const DEMOS: Record<string, () => ReactNode> = {
   magnetic: () => <Magnetic />,
@@ -176,6 +395,14 @@ const DEMOS: Record<string, () => ReactNode> = {
   'loading-btn': () => <LoadingBtn />,
   success: () => <SuccessBtn />,
   glass: () => <button className="btn glass-btn">生成图片</button>,
+  payment: () => <Payment />,
+  counter: () => <Counter />,
+  spotlight: () => <Spotlight />,
+  chart: () => <Chart />,
+  modal: () => <SpringModal />,
+  toast: () => <Toast />,
+  skeleton: () => <Skeleton />,
+  ring: () => <Ring />,
 }
 
 export function Demo({ id }: { id: string }) {
