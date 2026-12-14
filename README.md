@@ -39,3 +39,26 @@ AI 生成界面最大的问题不是不会写代码，是参数全靠猜：动�
 ## 贡献
 
 想加组件：每个组件需要三样东西——能实际运行的演示、调过的参数（带单位，约数标「约」）、一条带护栏的 Prompt。提 PR 即可。
+
+## 本地开发
+
+Vite + React + TypeScript，样式为手写设计系统（`src/styles.css`），无 UI 框架依赖。
+
+```bash
+npm install
+npm run dev      # 本地开发
+npm run build    # 类型检查 + 生产构建到 dist/
+npm run preview  # 预览构建产物
+```
+
+## 项目结构
+
+```
+src/
+  data/components.ts   # 组件目录：名称、场景、参数、Prompt、标签（加组件先改这里）
+  components/Demos.tsx # 每个组件的真实可交互演示
+  App.tsx              # 首页：Hero / 跑马灯 / Bento / 组件库 / 路线图
+  styles.css           # 设计系统与全部动效
+```
+
+加一个新组件：在 `data/components.ts` 加一条数据，在 `Demos.tsx` 注册一个同 id 的演示组件即可，卡片、搜索、分类、复制按钮自动生成。

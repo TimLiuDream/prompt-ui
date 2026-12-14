@@ -1,0 +1,328 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
+import { CATEGORIES, ITEMS } from './data/components'
+import type { ComponentItem } from './data/components'
+import { Demo } from './components/Demos'
+
+const GITHUB = 'https://github.com/TimLiuDream/prompt-ui'
+
+function Reveal({ children, delay = 0, className = '' }: { children: ReactNode; delay?: number; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setShown(true)),
+      { threshold: 0.08 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+  return (
+    <div ref={ref} className={`reveal${shown ? ' shown' : ''} ${className}`} style={{ transitionDelay: `${delay}ms` }}>
+      {children}
+    </div>
+  )
+}
+
+function Params({ text }: { text: string }) {
+  const parts = text.split(/\*\*(.+?)\*\*/g)
+  return (
+    <p className="params">
+      {parts.map((p, i) => (i % 2 === 1 ? <b key={i}>{p}</b> : <span key={i}>{p}</span>))}
+    </p>
+  )
+}
+
+function CompCard({ item }: { item: ComponentItem }) {
+  const [copied, setCopied] = useState(false)
+  const timer = useRef<number | undefined>(undefined)
+  useEffect(() => () => clearTimeout(timer.current), [])
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(item.prompt)
+    } catch {
+      const ta = document.createElement('textarea')
+      ta.value = item.prompt
+      document.body.appendChild(ta)
+      ta.select()
+      document.execCommand('copy')
+      ta.remove()
+    }
+    setCopied(true)
+    timer.current = window.setTimeout(() => setCopied(false), 1600)
+  }
+
+  return (
+    <article className="comp-card">
+      <div className="comp-stage">
+        <Demo id={item.id} />
+      </div>
+      <div className="comp-body">
+        <div className="comp-title">
+          <h3>{item.name}</h3>
+          <span>{item.en}</span>
+        </div>
+        <p className="scene">{item.scene}</p>
+        <Params text={item.params} />
+        <div className="prompt-box">
+          <span className="prompt-label">Prompt</span>
+          <p>{item.prompt}</p>
+        </div>
+        <button className={`copy-btn${copied ? ' done' : ''}`} onClick={copy}>
+          {copied ? '✓ 已复制' : '复制 Prompt'}
+        </button>
+      </div>
+    </article>
+  )
+}
+
+export default function App() {
+  const [cat, setCat] = useState<'all' | string>('all')
+  const [keyword, setKeyword] = useState('')
+
+  const list = useMemo(
+    () =>
+      ITEMS.filter(
+        (it) =>
+          (cat === 'all' || it.cat === cat) &&
+          (!keyword || `${it.name}${it.en}${it.scene}${it.tags.join('')}`.toLowerCase().includes(keyword.toLowerCase())),
+      ),
+    [cat, keyword],
+  )
+
+  return (
+    <div className="page">
+      <header className="nav">
+        <a className="logo" href="#top">
+          <span className="logo-mark" />
+          Prompt UI
+        </a>
+        <nav className="nav-links">
+          <a href="#components">组件</a>
+          <a href="#why">为什么</a>
+          <a href="#roadmap">下一批</a>
+        </nav>
+        <a className="nav-cta" href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
+      </header>
+
+      <main id="top">
+        {/* ---------- Hero ---------- */}
+        <section
+          className="hero"
+          onMouseMove={(e) => {
+            const r = e.currentTarget.getBoundingClientRect()
+            e.currentTarget.style.setProperty('--px', ((e.clientX - r.left) / r.width - 0.5).toFixed(3))
+            e.currentTarget.style.setProperty('--py', ((e.clientY - r.top) / r.height - 0.5).toFixed(3))
+          }}
+        >
+          <div className="floaters" aria-hidden="true">
+            <div className="floater fl-1"><Demo id="switch" /></div>
+            <div className="floater fl-2"><Demo id="like" /></div>
+            <div className="floater fl-3"><Demo id="checkbox" /></div>
+            <div className="floater fl-4"><Demo id="glass" /></div>
+            <div className="floater fl-5"><span className="floater-code">scale(0.94) · 450ms</span></div>
+            <div className="floater fl-6"><Demo id="arrow" /></div>
+          </div>
+          <div className="hero-inner">
+            <h1 className="hero-anim">
+              好看的组件，
+              <br />
+              复制 Prompt 就能用<span className="accent-dot">.</span>
+            </h1>
+            <p className="hero-sub hero-anim" style={{ animationDelay: '100ms' }}>
+              每个组件都能在线点，参数都调好了，Prompt 一键复制
+            </p>
+            <div className="hero-actions hero-anim" style={{ animationDelay: '200ms' }}>
+              <a href="#components" className="btn btn-black">开始挑组件</a>
+              <a href={GITHUB} target="_blank" rel="noreferrer" className="btn btn-white">看 GitHub 仓库</a>
+            </div>
+            <p className="hero-note hero-anim" style={{ animationDelay: '300ms' }}>
+              第一批 · 10 个按钮 · 卡片 / 导航 / 表单陆续加
+            </p>
+          </div>
+        </section>
+
+        {/* ---------- 组件跑马灯 ---------- */}
+        <h2 className="marquee-title">挑一个组件，点一点试试 <span>→</span></h2>
+        <section className="marquee" aria-label="组件一览">
+          <div className="marquee-track">
+            {[0, 1].map((n) => (
+              <div key={n} className="marquee-chunk" aria-hidden={n === 1}>
+                {ITEMS.map((it) => (
+                  <figure key={it.id} className="tile">
+                    <div className="tile-stage">
+                      <Demo id={it.id} />
+                    </div>
+                    <figcaption>
+                      <strong>{it.name}</strong>
+                      <span>{it.en}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            ))}
+          </div>
+          <div className="marquee-track reverse" aria-hidden="true">
+            {[0, 1].map((n) => (
+              <div key={n} className="marquee-chunk">
+                {[...ITEMS].reverse().map((it) => (
+                  <figure key={it.id} className="tile">
+                    <div className="tile-stage">
+                      <Demo id={it.id} />
+                    </div>
+                    <figcaption>
+                      <strong>{it.name}</strong>
+                      <span>{it.en}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ---------- 为什么 ---------- */}
+        <section id="why" className="section narrow">
+          <Reveal>
+            <h2 className="section-title">AI 不缺代码，缺的是手感</h2>
+            <p className="section-sub">
+              动效跑多快、按下缩多少、回弹过冲多少，它全靠猜，猜出来就是廉价感。
+            </p>
+          </Reveal>
+          <div className="why-list">
+            {[
+              {
+                no: '01',
+                title: '参数不靠猜',
+                body: '响应半径 110px、缩放 0.94、回弹 500ms——每个数字都是实际调过、能在线点着验证的。AI 拿到的是结论，不是让它再猜一遍。',
+              },
+              {
+                no: '02',
+                title: 'Prompt 带护栏',
+                body: '布局别动、文字别被盖住、失败别假装成功——约束写进 Prompt，生成出来的效果才稳。好看是手感，稳是规矩，两个都要。',
+              },
+              {
+                no: '03',
+                title: '先点，再复制',
+                body: '每个组件都是活的。手感对了再复制，不对就换下一个，不用对着截图脑补效果。换掉占位符，丢给 Claude Code / Cursor / v0 就行。',
+              },
+            ].map((w, i) => (
+              <Reveal key={w.no} delay={i * 80}>
+                <div className="why-row">
+                  <span className="why-no">{w.no}</span>
+                  <div>
+                    <h3>{w.title}</h3>
+                    <p>{w.body}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        {/* ---------- 组件库面板 ---------- */}
+        <section id="components" className="section wide">
+          <Reveal>
+            <h2 className="section-title center">按钮组件</h2>
+            <p className="section-sub center">全部能直接点。点完觉得手感对，复制 Prompt 带走。</p>
+          </Reveal>
+
+          <Reveal>
+            <div className="library">
+              <aside className="library-side">
+                <p className="side-label">分类</p>
+                <button className={`side-item${cat === 'all' ? ' active' : ''}`} onClick={() => setCat('all')}>
+                  全部组件 <span>{ITEMS.length}</span>
+                </button>
+                {CATEGORIES.map((c) =>
+                  c.soon ? (
+                    <button key={c.id} className="side-item soon" disabled>
+                      {c.name} <span>敬请期待</span>
+                    </button>
+                  ) : (
+                    <button
+                      key={c.id}
+                      className={`side-item${cat === c.id ? ' active' : ''}`}
+                      onClick={() => setCat(c.id)}
+                    >
+                      {c.name} <span>{ITEMS.filter((i) => i.cat === c.id).length}</span>
+                    </button>
+                  ),
+                )}
+                <p className="side-foot">
+                  每加一批组件，
+                  <br />
+                  这里就多一排能点的东西。
+                </p>
+              </aside>
+
+              <div className="library-main">
+                <div className="library-bar">
+                  <div className="library-tabs">
+                    <button className={`pill${cat === 'all' ? ' active' : ''}`} onClick={() => setCat('all')}>全部</button>
+                    <button className={`pill${cat === 'button' ? ' active' : ''}`} onClick={() => setCat('button')}>按钮</button>
+                  </div>
+                  <label className="search">
+                    <span aria-hidden="true">⌕</span>
+                    <input value={keyword} onChange={(e) => setKeyword(e.target.value)} placeholder="搜组件…" />
+                  </label>
+                </div>
+                {list.length ? (
+                  <div className="comp-grid">
+                    {list.map((it) => (
+                      <CompCard key={it.id} item={it} />
+                    ))}
+                  </div>
+                ) : (
+                  <p className="empty">没找到这个组件，换个关键词试试。</p>
+                )}
+              </div>
+            </div>
+          </Reveal>
+        </section>
+
+        {/* ---------- 下一批 ---------- */}
+        <section id="roadmap" className="section narrow">
+          <Reveal>
+            <h2 className="section-title">下一批</h2>
+            <p className="section-sub">所有组件类型都收，按钮只是第一批。</p>
+          </Reveal>
+          <div className="road-list">
+            {CATEGORIES.filter((c) => c.soon).map((c, i) => (
+              <Reveal key={c.id} delay={i * 50}>
+                <div className="road-row">
+                  <span className="road-no">{String(i + 1).padStart(2, '0')}</span>
+                  <h3>{c.name}</h3>
+                  <p>{c.blurb}</p>
+                  <span className="road-soon">敬请期待</span>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        {/* ---------- 页脚 ---------- */}
+        <footer className="footer">
+          <Reveal>
+            <h2>参数是起点，手感要自己调<span className="accent-dot">.</span></h2>
+            <p>
+              按钮尺寸、产品气质、平台规范不同，都值得再微调一轮。
+              动效的原则就一条：反馈要快、要克制，别让用户等动画演完。
+            </p>
+            <a href="#components" className="btn btn-black">回到组件区</a>
+            <div className="footer-meta">
+              <span>Prompt UI</span>
+              <span>
+                开源在 <a href={GITHUB} target="_blank" rel="noreferrer">GitHub</a> ·
+                想加组件提 PR：能运行的演示 + 调过的参数 + 一条带护栏的 Prompt
+              </span>
+            </div>
+          </Reveal>
+        </footer>
+      </main>
+    </div>
+  )
+}
