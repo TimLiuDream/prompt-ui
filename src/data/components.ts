@@ -1,4 +1,4 @@
-export type CategoryId = 'button' | 'card' | 'nav' | 'form' | 'modal' | 'loading' | 'ai' | 'landing' | 'data'
+export type CategoryId = 'button' | 'card' | 'nav' | 'form' | 'modal' | 'loading' | 'ai' | 'landing' | 'data' | 'motion'
 
 export interface Category {
   id: CategoryId
@@ -18,6 +18,7 @@ export const CATEGORIES: Category[] = [
   { id: 'ai', name: 'AI', en: 'AI', blurb: 'Agent 轨迹、决策收件箱、思考中' },
   { id: 'landing', name: '落地页', en: 'Landing', blurb: '视差 Hero、定价表、大字页脚' },
   { id: 'data', name: '数据', en: 'Data', blurb: '图表、排行榜、资产净值' },
+  { id: 'motion', name: '动效', en: 'Motion', blurb: '灵动岛、礼花、长按蓄力' },
 ]
 
 export interface ComponentItem {
@@ -1380,5 +1381,131 @@ export const ITEMS: ComponentItem[] = [
     params: '导航胶囊悬浮，展开面板**左列表右预览**；列表项图标 + 标题 + 一句说明，悬停高亮带箭头；右侧放新品/更新卡；展开约 **240ms** 淡入下移。',
     prompt: '做一个悬浮导航展开菜单：顶栏胶囊悬浮（Logo、菜单项、搜索快捷键、主按钮），悬停或点击「产品」展开大面板：左侧功能列表（图标 + 标题 + 一句说明，悬停浅灰高亮并出现右箭头），右侧新品预览卡（NEW 徽章 + 缩略图 + 标题 + 查看更新链接）。展开约 240ms 淡入下移，移出面板自动收起。',
     tags: ['导航', '菜单', '官网'], accent: '#e85d1f',
+  },
+  {
+    id: 'dampeddial', cat: 'motion', name: '阻尼刻度拨盘滑块', en: 'Damped Dial Slider',
+    scene: '音量、亮度、金额等连续调节，要有物理阻尼感。', params: '刻度吸附带**阻尼**，松手回弹约 **380ms**；当前值大号等宽显示，刻度线逐格高亮。',
+    prompt: '做一个阻尼刻度拨盘滑块动效：刻度吸附带阻尼，松手回弹约 380ms；当前值大号等宽显示，刻度线逐格高亮。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
+    tags: ['动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'strikecheck', cat: 'motion', name: '步骤勾选删除线', en: 'Strike Check Steps',
+    scene: '任务清单勾选完成时的满足感反馈。', params: '勾选后删除线**从左划过约 320ms**，文字变灰，圆圈变实色打勾；取消勾选反向收回。',
+    prompt: '做一个步骤勾选删除线动效：勾选后删除线从左划过约 320ms，文字变灰，圆圈变实色打勾；取消勾选反向收回。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
+    tags: ['动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'ticketpop', cat: 'motion', name: '滑动票券弹出', en: 'Ticket Slide Pop',
+    scene: '领券、票据、优惠码发放时刻。', params: '票券从卡片下方**滑出上弹约 480ms**，齿孔虚线分隔，金额数字滚动到位。',
+    prompt: '做一个滑动票券弹出动效：票券从卡片下方滑出上弹约 480ms，齿孔虚线分隔，金额数字滚动到位。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
+    tags: ['动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'pullrefresh', cat: 'motion', name: '下拉弹性刷新', en: 'Pull to Refresh',
+    scene: '移动端列表下拉刷新。', params: '下拉超过 **64px** 触发，橡皮筋阻尼，松手回弹；刷新中转圈，完成后提示条浮现。',
+    prompt: '做一个下拉弹性刷新动效：下拉超过 64px 触发，橡皮筋阻尼，松手回弹；刷新中转圈，完成后提示条浮现。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
+    tags: ['动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'dynamicisland', cat: 'motion', name: '灵动岛展开', en: 'Dynamic Island',
+    scene: '状态变化的胶囊通知：播放、计时、来电。', params: '胶囊宽度弹性展开约 **420ms** 弹簧，内容淡入；收起时先淡出内容再缩回。',
+    prompt: '做一个灵动岛展开动效：胶囊宽度弹性展开约 420ms 弹簧，内容淡入；收起时先淡出内容再缩回。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
+    tags: ['动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'blurtext', cat: 'motion', name: '文字模糊浮现', en: 'Blur Text Reveal',
+    scene: '标题入场：从模糊到清晰逐词浮现。', params: '每词 **blur 8px→0 + 上移 10px**，逐词延迟 **60ms**，总时长控制在 1 秒内。',
+    prompt: '做一个文字模糊浮现动效：每词 blur 8px→0 + 上移 10px，逐词延迟 60ms，总时长控制在 1 秒内。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
+    tags: ['动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'cardstack', cat: 'motion', name: '可拖拽层叠卡片组', en: 'Draggable Card Stack',
+    scene: '卡片堆叠浏览：拖走顶卡看下一张。', params: '顶卡可拖拽，拖过 **90px** 飞出并露出下一张；未过阈值弹簧回位；底层卡缩放 **0.95/0.9**。',
+    prompt: '做一个可拖拽层叠卡片组动效：顶卡可拖拽，拖过 90px 飞出并露出下一张；未过阈值弹簧回位；底层卡缩放 0.95/0.9。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
+    tags: ['动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'cardfan', cat: 'motion', name: '卡片扇形展开', en: 'Card Fan Spread',
+    scene: '多卡并排预览，悬停扇形展开。', params: '默认叠放微旋转，悬停时以底部为轴扇形展开约 **380ms**，每张间隔 **7°**。',
+    prompt: '做一个卡片扇形展开动效：默认叠放微旋转，悬停时以底部为轴扇形展开约 380ms，每张间隔 7°。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
+    tags: ['动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'confetti', cat: 'motion', name: '礼花粒子庆祝', en: 'Confetti Burst',
+    scene: '达成、支付成功、解锁时刻的庆祝。', params: '点击触发 **60 片**粒子爆开，随机旋转下落约 **1.4s**；只在真成功时放，不滥用。',
+    prompt: '做一个礼花粒子庆祝动效：点击触发 60 片粒子爆开，随机旋转下落约 1.4s；只在真成功时放，不滥用。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
+    tags: ['动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'dockwave', cat: 'motion', name: '磁吸图标波浪放大', en: 'Dock Wave Icons',
+    scene: '工具栏图标悬停波浪放大，如 macOS Dock。', params: '悬停图标放大 **1.5 倍**，相邻 **1.25 倍**，再邻 **1.1 倍**，过渡约 **180ms**。',
+    prompt: '做一个磁吸图标波浪放大动效：悬停图标放大 1.5 倍，相邻 1.25 倍，再邻 1.1 倍，过渡约 180ms。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
+    tags: ['动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'glowborder', cat: 'motion', name: '流光渐变描边', en: 'Glow Border',
+    scene: '强调卡片、AI 入口的流光边框。', params: '描边渐变**旋转流动 3s 一圈**，光晕柔和不刺眼；内容区保持纯色可读。',
+    prompt: '做一个流光渐变描边动效：描边渐变旋转流动 3s 一圈，光晕柔和不刺眼；内容区保持纯色可读。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
+    tags: ['动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'copymorph', cat: 'motion', name: '复制成功图标变形', en: 'Copy Morph Icon',
+    scene: '复制按钮的图标变形反馈。', params: '点击后复制图标**变形为对勾约 260ms**，1.6s 后变回；不弹 Toast 打断。',
+    prompt: '做一个复制成功图标变形动效：点击后复制图标变形为对勾约 260ms，1.6s 后变回；不弹 Toast 打断。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
+    tags: ['动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'benefitcheck', cat: 'motion', name: '权益清单逐项打勾', en: 'Benefit Checklist',
+    scene: '付费权益、开通成功的逐项确认。', params: '条目逐项出现，每项延迟 **140ms**，对勾描线约 **300ms**，全部完成轻微放大。',
+    prompt: '做一个权益清单逐项打勾动效：条目逐项出现，每项延迟 140ms，对勾描线约 300ms，全部完成轻微放大。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
+    tags: ['动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'bellbadge', cat: 'motion', name: '通知铃铛角标弹跳', en: 'Bell Badge Bounce',
+    scene: '新通知到达时铃铛与角标的提醒。', params: '铃铛摇摆约 **600ms**，角标数字弹跳放大 **1.3 倍**回落；只提醒一次不持续晃。',
+    prompt: '做一个通知铃铛角标弹跳动效：铃铛摇摆约 600ms，角标数字弹跳放大 1.3 倍回落；只提醒一次不持续晃。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
+    tags: ['动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'swipedelete', cat: 'motion', name: '左滑删除', en: 'Swipe to Delete',
+    scene: '移动端列表项左滑露出删除。', params: '左滑跟手露出红色删除区，滑过 **72px** 松手吸附展开；点删除行高收起约 **300ms**。',
+    prompt: '做一个左滑删除动效：左滑跟手露出红色删除区，滑过 72px 松手吸附展开；点删除行高收起约 300ms。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
+    tags: ['动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'segmented', cat: 'motion', name: '分段滑块切换', en: 'Segmented Control',
+    scene: '二选一/三选一的模式切换。', params: '选中滑块弹簧滑动约 **340ms**，文字颜色同步过渡；选项不超过 **4 个**。',
+    prompt: '做一个分段滑块切换动效：选中滑块弹簧滑动约 340ms，文字颜色同步过渡；选项不超过 4 个。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
+    tags: ['动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'shinetext', cat: 'motion', name: '高光文字扫过', en: 'Shine Text Sweep',
+    scene: '标题关键词的高光扫过强调。', params: '高光带**斜向扫过约 900ms**，每 3.5s 一次；只扫关键词，不整段闪。',
+    prompt: '做一个高光文字扫过动效：高光带斜向扫过约 900ms，每 3.5s 一次；只扫关键词，不整段闪。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
+    tags: ['动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'pulseonline', cat: 'motion', name: '实时在线脉冲指示', en: 'Online Pulse',
+    scene: '在线状态、实时连接指示。', params: '绿点外扩脉冲环约 **1.8s 一圈**，透明度渐隐；离线变灰停脉冲。',
+    prompt: '做一个实时在线脉冲指示动效：绿点外扩脉冲环约 1.8s 一圈，透明度渐隐；离线变灰停脉冲。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
+    tags: ['动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'voiceorb', cat: 'motion', name: 'AI 语音聆听光球', en: 'Voice Orb',
+    scene: 'AI 语音输入的聆听状态可视化。', params: '光球随音量**呼吸缩放**，渐变流动；聆听时波纹外扩，静默时收小。',
+    prompt: '做一个AI 语音聆听光球动效：光球随音量呼吸缩放，渐变流动；聆听时波纹外扩，静默时收小。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
+    tags: ['动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'holdconfirm', cat: 'motion', name: '长按蓄力确认', en: 'Hold to Confirm',
+    scene: '危险或重要操作的长按确认，防误触。', params: '长按 **900ms** 进度环蓄满触发，松手进度快速回退；蓄力中按钮微缩。',
+    prompt: '做一个长按蓄力确认动效：长按 900ms 进度环蓄满触发，松手进度快速回退；蓄力中按钮微缩。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
+    tags: ['动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'themetoggle', cat: 'motion', name: '昼夜主题丝滑切换', en: 'Theme Toggle',
+    scene: '深浅色主题切换的过渡。', params: '切换时全卡颜色**过渡约 450ms**，太阳/月亮图标旋转变形；不闪白。',
+    prompt: '做一个昼夜主题丝滑切换动效：切换时全卡颜色过渡约 450ms，太阳/月亮图标旋转变形；不闪白。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
+    tags: ['动效'], accent: '#e85d1f',
   },
 ]

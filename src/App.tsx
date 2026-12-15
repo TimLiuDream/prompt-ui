@@ -123,7 +123,7 @@ function Nav({ page }: { page: 'home' | 'library' }) {
 function HeroStats() {
   const stats = [
     { v: ITEMS.length, suffix: ' 个', label: '能直接点的组件' },
-    { v: 9, suffix: ' 类', label: '组件分类' },
+    { v: 10, suffix: ' 类', label: '组件分类' },
     { v: 100, suffix: '%', label: '带参数与护栏' },
   ]
   const [vals, setVals] = useState([0, 0, 0])
@@ -623,7 +623,7 @@ export default function App() {
         <section id="roadmap" className="section narrow">
           <Reveal>
             <h2 className="section-title">下一批</h2>
-            <p className="section-sub">九个分类，下一批从这些候选里挑。</p>
+            <p className="section-sub">十个分类，下一批从这些候选里挑。</p>
           </Reveal>
           <div className="road-list">
             {[

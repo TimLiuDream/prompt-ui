@@ -861,7 +861,7 @@ function EyeCare() {
     <div className="eyecare-demo">
       <svg className="eyecare-hills" viewBox="0 0 272 148" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 96 Q60 62 128 84 T272 76 V148 H0 Z" fill="#e3ecdf" />
-        <path d="M0 137 Q72 88 148 104 T272 100 V148 H0 Z" fill="#cfdfc9" />
+        <path d="M0 158 Q72 88 148 104 T272 100 V148 H0 Z" fill="#cfdfc9" />
         <circle cx="228" cy="34" r="13" fill="#f2cf92" />
       </svg>
       <span className="eyecare-ripple r1" />
@@ -1516,14 +1516,14 @@ function PinPad() {
     const next = (pin + k).slice(0, 4)
     setPin(next)
     if (next.length === 4) {
-      const ok = next === '1374'
+      const ok = next === '1234'
       setState(ok ? 'ok' : 'err')
       window.setTimeout(() => { setPin(''); setState('idle') }, ok ? 1400 : 700)
     }
   }
   return (
     <div className="ct-pin">
-      <p className="ct-pin-hint">{state === 'ok' ? '✓ 已解锁' : state === 'err' ? '密码不对，再试一次' : '输入大屏 PIN（试试 1374）'}</p>
+      <p className="ct-pin-hint">{state === 'ok' ? '✓ 已解锁' : state === 'err' ? '密码不对，再试一次' : '输入大屏 PIN（试试 1234）'}</p>
       <div className={`ct-pin-dots ${state}`}>
         {[0, 1, 2, 3].map((i) => (
           <i key={i} className={i < pin.length ? 'filled' : ''} />
@@ -2137,8 +2137,8 @@ function TextMarquee() {
 
 function StatsRow() {
   const stats = [
-    { v: 137, suffix: ' 个', label: '能点的组件' },
-    { v: 9, suffix: ' 类', label: '组件分类' },
+    { v: 158, suffix: ' 个', label: '能点的组件' },
+    { v: 10, suffix: ' 类', label: '组件分类' },
     { v: 100, suffix: '%', label: '带参数护栏' },
   ]
   const [vals, setVals] = useState([0, 0, 0])
@@ -2449,7 +2449,7 @@ function TiltCard() {
           <span>移动倾斜 · 点击翻面</span>
         </div>
         <div className="an-tilt-face back">
-          <strong>137 个</strong>
+          <strong>158 个</strong>
           <span>参数决定手感</span>
         </div>
       </div>
@@ -2702,7 +2702,7 @@ function OtpInput() {
     setVals(next)
     setErr(false)
     if (digits && i < 5) refs.current[i + 1]?.focus()
-    if (next.every(Boolean) && next.join('') !== '137456') {
+    if (next.every(Boolean) && next.join('') !== '123456') {
       setErr(true)
       setTimeout(() => { setVals(['', '', '', '', '', '']); refs.current[0]?.focus() }, 650)
     }
@@ -2718,7 +2718,7 @@ function OtpInput() {
           />
         ))}
       </div>
-      <span>{err ? '验证码不对，再试一次' : '试试输入 137456，或粘贴整串'}</span>
+      <span>{err ? '验证码不对，再试一次' : '试试输入 123456，或粘贴整串'}</span>
     </div>
   )
 }
@@ -2809,7 +2809,7 @@ function ReactionBar() {
   return (
     <div className="af-reactions">
       <button className={liked ? 'liked' : ''} onClick={() => setLiked((l) => !l)}>
-        {liked ? '♥' : '♡'} {liked ? 137 : 128}
+        {liked ? '♥' : '♡'} {liked ? 158 : 128}
       </button>
       <button>💬 24</button>
       <button>↻ 36</button>
@@ -3024,7 +3024,7 @@ function TestimonialWall() {
   )
 }
 function NumberTicker() {
-  const [val, setVal] = useState(137)
+  const [val, setVal] = useState(158)
   const digits = String(val).padStart(3, '0').split('')
   return (
     <div className="af-ticker-wrap">
@@ -3276,8 +3276,8 @@ function Bento() {
       </div>
       <div className="bento-col">
         <div className="bento-small">
-          <strong className="bento-num">137 个</strong>
-          <p>九个分类的组件，参数与 Prompt 齐全</p>
+          <strong className="bento-num">158 个</strong>
+          <p>十个分类的组件，参数与 Prompt 齐全</p>
         </div>
         <div className="bento-small">
           <strong>所见即改字</strong>
@@ -3608,6 +3608,239 @@ function MegaMenu() {
   )
 }
 
+function DampedDial() {
+  const [v, setV] = useState(42)
+  return (
+    <div className="mo-dial">
+      <strong>{v}</strong>
+      <div className="mo-ticks">
+        {Array.from({ length: 21 }).map((_, i) => (
+          <i key={i} className={i * 5 <= v ? 'on' : ''} style={{ height: i % 5 === 0 ? 26 : 15 }} />
+        ))}
+      </div>
+      <input type="range" min={0} max={100} step={5} value={v} onChange={(e) => setV(+e.target.value)} />
+    </div>
+  )
+}
+function StrikeCheck() {
+  const [done, setDone] = useState([true, false, false])
+  const labels = ['整理需求文档', '生成首页原型', '推到飞书']
+  return (
+    <div className="mo-list">
+      {labels.map((t, i) => (
+        <button key={t} className={done[i] ? 'done' : ''} onClick={() => setDone(done.map((d, j) => (j === i ? !d : d)))}>
+          <i>{done[i] ? '✓' : ''}</i><span>{t}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+function TicketPop() {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="mo-ticket-wrap">
+      <button className="demo-replay" onClick={() => setOpen(!open)}>{open ? '收起票券' : '领取优惠券'}</button>
+      <div className={`mo-ticket${open ? ' open' : ''}`}>
+        <div><strong>¥50</strong><small>满 199 可用</small></div>
+        <i />
+        <span>新人专享券<br /><small>有效期至 12 月 31 日</small></span>
+      </div>
+    </div>
+  )
+}
+function PullRefresh() {
+  const [state, setState] = useState(0)
+  const run = () => { setState(1); setTimeout(() => setState(2), 1100); setTimeout(() => setState(0), 2400) }
+  return (
+    <div className="mo-pull">
+      <div className={`mo-pull-head s${state}`}>{state === 1 ? '◌ 刷新中…' : state === 2 ? '✓ 已更新' : '↓ 下拉刷新（点我）'}</div>
+      <button className="mo-pull-body" onClick={run}>
+        <span>最新动态一</span><span>最新动态二</span><span>最新动态三</span>
+      </button>
+    </div>
+  )
+}
+function DynamicIsland() {
+  const [open, setOpen] = useState(false)
+  return (
+    <button className={`mo-island${open ? ' open' : ''}`} onClick={() => setOpen(!open)}>
+      {open ? <><i className="mo-island-cover" /><span>产品设计的一百个细节</span><em>❚❚</em></> : <><i className="mo-dot" /><span>播放中</span></>}
+    </button>
+  )
+}
+function BlurText() {
+  const [k, setK] = useState(0)
+  const words = '好看的组件 复制就能用'.split(' ')
+  return (
+    <div className="mo-center">
+      <h4 className="mo-blur" key={k}>
+        {words.map((w, i) => <span key={i} style={{ animationDelay: `${i * 160}ms` }}>{w}</span>)}
+      </h4>
+      <button className="demo-replay" onClick={() => setK(k + 1)}>重播</button>
+    </div>
+  )
+}
+function CardStack() {
+  const [idx, setIdx] = useState(0)
+  const cards = ['风格卡 A', '风格卡 B', '风格卡 C']
+  return (
+    <div className="mo-stack" onClick={() => setIdx((idx + 1) % 3)}>
+      {cards.map((c, i) => {
+        const depth = (i - idx + 3) % 3
+        return <div key={c} className="mo-stack-card" style={{ transform: `translateY(${depth * 10}px) scale(${1 - depth * 0.05})`, zIndex: 3 - depth, opacity: 1 - depth * 0.25 }}>{c}<small>点我换下一张</small></div>
+      })}
+    </div>
+  )
+}
+function CardFan() {
+  return (
+    <div className="mo-fan">
+      {['#f3e3d3', '#fdf0e7', '#eef4ee', '#eef2f7', '#f7f5f1'].map((c, i) => (
+        <i key={i} style={{ background: c, ['--r' as string]: `${(i - 2) * 7}deg`, ['--x' as string]: `${(i - 2) * 34}px` }} />
+      ))}
+    </div>
+  )
+}
+function Confetti() {
+  const [k, setK] = useState(0)
+  const pieces = Array.from({ length: 48 }).map((_, i) => ({
+    x: (Math.sin(i * 12.9898) * 43758.5453 % 1) * 260,
+    d: (i % 10) * 0.05,
+    c: ['#e85d1f', '#f0a35e', '#4c9a52', '#5b8db8', '#d6455a'][i % 5],
+    r: (i * 47) % 360,
+  }))
+  return (
+    <div className="mo-center mo-confetti-wrap">
+      {k > 0 && <div className="mo-confetti" key={k}>{pieces.map((p, i) => (
+        <i key={i} style={{ background: p.c, ['--x' as string]: `${p.x}px`, animationDelay: `${p.d}s`, transform: `rotate(${p.r}deg)` }} />
+      ))}</div>}
+      <button className="hc-main" onClick={() => setK(k + 1)}>达成目标 🎉</button>
+    </div>
+  )
+}
+function DockWave() {
+  const [hover, setHover] = useState(-1)
+  const icons = ['⬡', '▣', '▤', '✎', '⚙', '♡']
+  return (
+    <div className="mo-dockwave" onMouseLeave={() => setHover(-1)}>
+      {icons.map((ic, i) => {
+        const dist = Math.abs(i - hover)
+        const scale = hover < 0 ? 1 : dist === 0 ? 1.5 : dist === 1 ? 1.25 : dist === 2 ? 1.1 : 1
+        return <button key={i} style={{ transform: `scale(${scale})` }} onMouseEnter={() => setHover(i)}>{ic}</button>
+      })}
+    </div>
+  )
+}
+function GlowBorder() {
+  return (
+    <div className="mo-glow"><div><strong>AI 风格提炼</strong><p>网页和截图一键转成 DESIGN.md</p></div></div>
+  )
+}
+function CopyMorph() {
+  const [copied, setCopied] = useState(false)
+  return (
+    <button className="mo-copy" onClick={() => { setCopied(true); setTimeout(() => setCopied(false), 1600) }}>
+      <span className={copied ? 'ok' : ''}>{copied ? '✓' : '⧉'}</span>{copied ? '已复制' : '复制 Prompt'}
+    </button>
+  )
+}
+function BenefitCheck() {
+  const [k, setK] = useState(0)
+  const items = ['无限项目', '全部风格卡', '优先支持', '团队共享']
+  return (
+    <div className="mo-benefit">
+      <div key={k}>
+        {items.map((t, i) => <p key={t} style={{ animationDelay: `${i * 160}ms` }}><i>✓</i>{t}</p>)}
+      </div>
+      <button className="demo-replay" onClick={() => setK(k + 1)}>重播</button>
+    </div>
+  )
+}
+function BellBadge() {
+  const [n, setN] = useState(3)
+  const [k, setK] = useState(0)
+  return (
+    <button className="mo-bell" onClick={() => { setN(n + 1); setK(k + 1) }}>
+      <span key={k} className="mo-bell-icon">🔔</span>
+      <i key={`b${k}`}>{n}</i>
+      <small>点我来新通知</small>
+    </button>
+  )
+}
+function SwipeDelete() {
+  const [open, setOpen] = useState(false)
+  const [gone, setGone] = useState(false)
+  if (gone) return <button className="demo-replay" onClick={() => { setGone(false); setOpen(false) }}>恢复列表项</button>
+  return (
+    <div className="mo-swipe">
+      <button className={`mo-swipe-row${open ? ' open' : ''}`} onClick={() => setOpen(!open)}>
+        会员中心原型<small>{open ? '点删除 →' : '点我左滑'}</small>
+      </button>
+      <button className="mo-swipe-del" onClick={() => setGone(true)}>删除</button>
+    </div>
+  )
+}
+function Segmented() {
+  const [idx, setIdx] = useState(0)
+  const opts = ['日', '周', '月']
+  return (
+    <div className="mo-seg">
+      <i style={{ transform: `translateX(${idx * 100}%)` }} />
+      {opts.map((o, i) => <button key={o} className={idx === i ? 'on' : ''} onClick={() => setIdx(i)}>{o}</button>)}
+    </div>
+  )
+}
+function ShineText() {
+  return <h4 className="mo-shine">把<span>标准</span>写死给它执行</h4>
+}
+function PulseOnline() {
+  const [on, setOn] = useState(true)
+  return (
+    <button className="mo-online" onClick={() => setOn(!on)}>
+      <i className={on ? 'on' : ''} />{on ? '实时连接中 · 128 人在线' : '已离线（点我重连）'}
+    </button>
+  )
+}
+function VoiceOrb() {
+  const [listening, setListening] = useState(true)
+  return (
+    <div className="mo-center">
+      <button className={`mo-orb${listening ? ' on' : ''}`} onClick={() => setListening(!listening)} aria-label="语音" />
+      <p className="mo-orb-label">{listening ? '正在聆听…说点什么' : '点光球开始说话'}</p>
+    </div>
+  )
+}
+function HoldConfirm() {
+  const [holding, setHolding] = useState(false)
+  const [done, setDone] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const start = () => { setHolding(true); timer.current = setTimeout(() => { setDone(true); setHolding(false) }, 900) }
+  const end = () => { setHolding(false); if (timer.current) clearTimeout(timer.current) }
+  return (
+    <button
+      className={`mo-hold${holding ? ' holding' : ''}${done ? ' done' : ''}`}
+      onPointerDown={start} onPointerUp={end} onPointerLeave={end}
+      onClick={() => { if (done) setDone(false) }}
+    >
+      <i />
+      <span>{done ? '已确认 ✓（点我重置）' : '长按确认删除'}</span>
+    </button>
+  )
+}
+function ThemeToggle() {
+  const [dark, setDark] = useState(false)
+  return (
+    <div className={`mo-theme${dark ? ' dark' : ''}`}>
+      <div className="mo-theme-head">
+        <strong>{dark ? '暗夜聚焦' : '浅色经典'}</strong>
+        <button onClick={() => setDark(!dark)} aria-label="切换主题">{dark ? '☀' : '☾'}</button>
+      </div>
+      <p>切换时整卡颜色丝滑过渡，不闪白。</p>
+      <div className="mo-theme-bar"><i style={{ width: dark ? '82%' : '46%' }} /></div>
+    </div>
+  )
+}
+
 const DEMOS: Record<string, () => ReactNode> = {
   magnetic: () => <Magnetic />,
   switch: () => <ElasticSwitch />,
@@ -3750,6 +3983,27 @@ const DEMOS: Record<string, () => ReactNode> = {
   splitcompare: () => <SplitCompare />,
   pipeline: () => <Pipeline />,
   megamenu: () => <MegaMenu />,
+  dampeddial: () => <DampedDial />,
+  strikecheck: () => <StrikeCheck />,
+  ticketpop: () => <TicketPop />,
+  pullrefresh: () => <PullRefresh />,
+  dynamicisland: () => <DynamicIsland />,
+  blurtext: () => <BlurText />,
+  cardstack: () => <CardStack />,
+  cardfan: () => <CardFan />,
+  confetti: () => <Confetti />,
+  dockwave: () => <DockWave />,
+  glowborder: () => <GlowBorder />,
+  copymorph: () => <CopyMorph />,
+  benefitcheck: () => <BenefitCheck />,
+  bellbadge: () => <BellBadge />,
+  swipedelete: () => <SwipeDelete />,
+  segmented: () => <Segmented />,
+  shinetext: () => <ShineText />,
+  pulseonline: () => <PulseOnline />,
+  voiceorb: () => <VoiceOrb />,
+  holdconfirm: () => <HoldConfirm />,
+  themetoggle: () => <ThemeToggle />,
 }
 
 export function Demo({ id }: { id: string }) {
