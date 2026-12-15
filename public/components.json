@@ -1,0 +1,2295 @@
+{
+  "name": "Prompt UI",
+  "description": "好看的 UI 组件库：每个组件带实测参数与一键复制 Prompt，给 AI 编程工具执行。",
+  "site": "https://prompt-ui-phi.vercel.app",
+  "repo": "https://github.com/TimLiuDream/prompt-ui",
+  "usage": "按 scene/tags 匹配需求，取对应条目的 prompt 字段，把 {{占位符}} 换成实际文案/颜色后执行；params 是手感标准，不要自行改动。",
+  "total": 158,
+  "categories": [
+    {
+      "id": "button",
+      "name": "按钮",
+      "en": "Buttons",
+      "blurb": "磁吸、波纹、液态玻璃",
+      "count": 12
+    },
+    {
+      "id": "card",
+      "name": "卡片",
+      "en": "Cards",
+      "blurb": "支付成功、成就解锁、人物卡片等",
+      "count": 29
+    },
+    {
+      "id": "nav",
+      "name": "导航",
+      "en": "Navigation",
+      "blurb": "滑动标签页，指示器弹簧跟随",
+      "count": 11
+    },
+    {
+      "id": "form",
+      "name": "表单",
+      "en": "Forms",
+      "blurb": "心情选择器、校验抖动",
+      "count": 21
+    },
+    {
+      "id": "modal",
+      "name": "弹窗",
+      "en": "Modals",
+      "blurb": "弹簧弹窗、Toast、底部弹层",
+      "count": 13
+    },
+    {
+      "id": "loading",
+      "name": "加载",
+      "en": "Loading",
+      "blurb": "骨架屏、进度环、打字指示器",
+      "count": 4
+    },
+    {
+      "id": "ai",
+      "name": "AI",
+      "en": "AI",
+      "blurb": "Agent 轨迹、决策收件箱、思考中",
+      "count": 15
+    },
+    {
+      "id": "landing",
+      "name": "落地页",
+      "en": "Landing",
+      "blurb": "视差 Hero、定价表、大字页脚",
+      "count": 15
+    },
+    {
+      "id": "data",
+      "name": "数据",
+      "en": "Data",
+      "blurb": "图表、排行榜、资产净值",
+      "count": 17
+    },
+    {
+      "id": "motion",
+      "name": "动效",
+      "en": "Motion",
+      "blurb": "灵动岛、礼花、长按蓄力",
+      "count": 21
+    }
+  ],
+  "components": [
+    {
+      "id": "magnetic",
+      "category": "button",
+      "categoryName": "按钮",
+      "name": "磁吸按钮",
+      "en": "Magnetic Button",
+      "scene": "鼠标靠近时按钮被轻轻吸过去，离开弹回。适合落地页、作品集的主 CTA，桌面端专用。",
+      "params": "响应半径 110px，偏移强度 0.32（跟随鼠标距离的 32%），离开时弹簧回位约 450ms 带一点过冲。",
+      "prompt": "",
+      "tags": [
+        "落地页",
+        "桌面端",
+        "CTA"
+      ]
+    },
+    {
+      "id": "switch",
+      "category": "button",
+      "categoryName": "按钮",
+      "name": "弹性开关",
+      "en": "Elastic Switch",
+      "scene": "开关滑块滑动时被拉长，松手弹回圆形。设置页、开关类控件都适用。",
+      "params": "滑块按下时横向拉长到约 1.3 倍，轨道颜色 280ms 渐变到主题色，松手弹簧收尾。",
+      "prompt": "",
+      "tags": [
+        "设置页",
+        "控件"
+      ]
+    },
+    {
+      "id": "ripple",
+      "category": "button",
+      "categoryName": "按钮",
+      "name": "跟手波纹",
+      "en": "Ripple Button",
+      "scene": "波纹从手指或鼠标落点扩散，不是死板地从中心放大。移动端主按钮最常用。",
+      "params": "按下缩放 0.94 并下移 3px，波纹从落点扩散约 450ms 淡出，裁剪在圆角内。",
+      "prompt": "",
+      "tags": [
+        "移动端",
+        "主按钮"
+      ]
+    },
+    {
+      "id": "checkbox",
+      "category": "button",
+      "categoryName": "按钮",
+      "name": "复选框动画",
+      "en": "Animated Checkbox",
+      "scene": "勾选时对勾一笔描出来，文字同步划掉。待办、清单类界面。",
+      "params": "方框放大到 1.08 倍 并填充主题色，对勾描边约 300ms，文字变灰加删除线。",
+      "prompt": "",
+      "tags": [
+        "待办",
+        "清单"
+      ]
+    },
+    {
+      "id": "rebound",
+      "category": "button",
+      "categoryName": "按钮",
+      "name": "按压回弹",
+      "en": "Press Rebound",
+      "scene": "最基础也最万能：按下去陷进去，松手弹回来带一点过冲。任何主按钮都能加。",
+      "params": "按下缩放 0.93、阴影减弱，松手弹簧回弹约 500ms，过冲别超过 1.03 倍。",
+      "prompt": "",
+      "tags": [
+        "万能",
+        "主按钮"
+      ]
+    },
+    {
+      "id": "like",
+      "category": "button",
+      "categoryName": "按钮",
+      "name": "点赞反馈",
+      "en": "Like Burst",
+      "scene": "爱心跳一下、撒几个小点、数字滚动加一。社交、内容类产品。",
+      "params": "爱心放大到 1.35 倍 回弹，8 个小点向外散开，计数加一，只触发一次。",
+      "prompt": "",
+      "tags": [
+        "社交",
+        "内容"
+      ]
+    },
+    {
+      "id": "arrow",
+      "category": "button",
+      "categoryName": "按钮",
+      "name": "箭头推进",
+      "en": "Arrow Nudge",
+      "scene": "悬停时箭头往前挪一小步，暗示点我往下走。了解更多、查看详情类链接按钮。",
+      "params": "箭头右移 7px，220ms ease-out，文字位置不动，箭头别贴到按钮边缘。",
+      "prompt": "",
+      "tags": [
+        "链接按钮",
+        "悬停"
+      ]
+    },
+    {
+      "id": "loading-btn",
+      "category": "button",
+      "categoryName": "按钮",
+      "name": "加载进度",
+      "en": "Loading Button",
+      "scene": "点了之后按钮自己转圈，好了变对勾。提交、上传类按钮，防重复点击。",
+      "params": "转圈加「处理中」文案，按钮宽度锁死不跳动；没有真实进度就不显示百分比，完成后切成功态。",
+      "prompt": "",
+      "tags": [
+        "提交",
+        "防重复点击"
+      ]
+    },
+    {
+      "id": "success",
+      "category": "button",
+      "categoryName": "按钮",
+      "name": "成功确认",
+      "en": "Success Confirm",
+      "scene": "保存成功后按钮原地变绿打勾，不弹窗打扰。表单、设置保存。",
+      "params": "只在真实成功后触发，背景 200ms 过渡到绿色，尺寸位置不变，不撒粒子不放大。",
+      "prompt": "",
+      "tags": [
+        "表单",
+        "保存"
+      ]
+    },
+    {
+      "id": "glass",
+      "category": "button",
+      "categoryName": "按钮",
+      "name": "玻璃光泽",
+      "en": "Glass Shine",
+      "scene": "半透明玻璃按钮，悬停一道光扫过，按下陷下去。适合深色背景、活动页、AI 产品。",
+      "params": "按下缩放 0.94 下移 4px，光泽带 600ms 斜扫过按钮，文字始终居中可读。",
+      "prompt": "",
+      "tags": [
+        "深色背景",
+        "AI 产品"
+      ]
+    },
+    {
+      "id": "payment",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "支付成功",
+      "en": "Payment Success",
+      "scene": "对勾在圆圈里一笔描出来，周围撒一圈小点。支付、提交成功页的定番。",
+      "params": "圆圈描边 450ms，对勾延迟 150ms 后 300ms 描出，小点 10 个向外散开淡出，只播一次。",
+      "prompt": "",
+      "tags": [
+        "支付",
+        "成功页"
+      ]
+    },
+    {
+      "id": "counter",
+      "category": "data",
+      "categoryName": "数据",
+      "name": "数字滚动",
+      "en": "Number Counter",
+      "scene": "余额、数据从 0 滚到目标值，先快后慢收尾。仪表盘、钱包、数据卡片。",
+      "params": "时长约 1400ms，easeOutExpo 先快后慢，千分位和两位小数全程保持，数字等宽不抖动。",
+      "prompt": "",
+      "tags": [
+        "仪表盘",
+        "钱包"
+      ]
+    },
+    {
+      "id": "spotlight",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "光标聚光卡片",
+      "en": "Spotlight Card",
+      "scene": "鼠标移到哪，光就跟到哪，卡片像被手电照着。深色卡片、功能展示区。",
+      "params": "聚光半径约 220px，光晕跟随鼠标实时更新、离开淡出 300ms，文字始终在光晕之上可读。",
+      "prompt": "",
+      "tags": [
+        "深色卡片",
+        "光标交互"
+      ]
+    },
+    {
+      "id": "chart",
+      "category": "data",
+      "categoryName": "数据",
+      "name": "图表描线",
+      "en": "Chart Draw",
+      "scene": "折线一笔画出来，面积随后淡入。数据卡片、趋势图入场。",
+      "params": "折线描边约 1200ms ease-out，面积填充延迟 400ms 淡入，终点圆点最后弹出。",
+      "prompt": "",
+      "tags": [
+        "数据",
+        "趋势图"
+      ]
+    },
+    {
+      "id": "modal",
+      "category": "modal",
+      "categoryName": "弹窗",
+      "name": "弹簧弹窗",
+      "en": "Spring Modal",
+      "scene": "弹窗带一点过冲弹出来，背景同步模糊变暗。确认框、详情弹窗。",
+      "params": "入场缩放 0.92 → 1.02 → 1，约 380ms 弹簧曲线；背景模糊 8px 并压暗，250ms 淡入。",
+      "prompt": "",
+      "tags": [
+        "确认框",
+        "详情"
+      ]
+    },
+    {
+      "id": "toast",
+      "category": "modal",
+      "categoryName": "弹窗",
+      "name": "Toast 滑入",
+      "en": "Toast Slide",
+      "scene": "提示从底部滑上来，停一会儿自己滑走，带进度条告诉你还剩多久。",
+      "params": "滑入约 420ms 弹簧曲线，停留 2600ms，底部进度条同步缩短，滑出 300ms。",
+      "prompt": "",
+      "tags": [
+        "提示",
+        "反馈"
+      ]
+    },
+    {
+      "id": "skeleton",
+      "category": "loading",
+      "categoryName": "加载",
+      "name": "骨架屏",
+      "en": "Skeleton Shimmer",
+      "scene": "内容没到之前先占位，一道微光扫过去。列表、卡片加载。",
+      "params": "微光扫过一轮约 1600ms 循环，骨架形状和真实内容同尺寸，内容到达后 250ms 淡入替换。",
+      "prompt": "",
+      "tags": [
+        "列表",
+        "占位"
+      ]
+    },
+    {
+      "id": "ring",
+      "category": "loading",
+      "categoryName": "加载",
+      "name": "进度环",
+      "en": "Progress Ring",
+      "scene": "圆环顺时针长到目标百分比，中间数字同步滚动。目标完成度、上传进度。",
+      "params": "圆环描边约 1200ms ease-out 到目标值，中间百分比同步计数，端点圆头。",
+      "prompt": "",
+      "tags": [
+        "完成度",
+        "上传"
+      ]
+    },
+    {
+      "id": "liquid",
+      "category": "button",
+      "categoryName": "按钮",
+      "name": "液态玻璃按钮",
+      "en": "Liquid Glass Button",
+      "scene": "半透明玻璃透出背景颜色，边缘有高光，鼠标移动时光在表面流动。图片、视频、彩色背景上的按钮。",
+      "params": "背景模糊 14px + 饱和度 1.6，高光跟随鼠标，按下缩放 0.94 带果冻回弹约 450ms，按下 100ms 内必须有反馈。",
+      "prompt": "",
+      "tags": [
+        "玻璃质感",
+        "彩色背景"
+      ]
+    },
+    {
+      "id": "typing",
+      "category": "ai",
+      "categoryName": "AI",
+      "name": "打字指示器",
+      "en": "Typing Indicator",
+      "scene": "对方正在输入时，三个点轮流跳。聊天、AI 对话等待回复。",
+      "params": "三点直径 8px，依次延迟 0 / 150 / 300ms 跳动，周期约 1.2s，气泡和真实消息同款圆角。",
+      "prompt": "",
+      "tags": [
+        "聊天",
+        "AI 对话"
+      ]
+    },
+    {
+      "id": "sheet",
+      "category": "modal",
+      "categoryName": "弹窗",
+      "name": "底部弹层",
+      "en": "Bottom Sheet",
+      "scene": "从屏幕底部升起的面板，顶部一条小把手。移动端筛选、分享、详情。",
+      "params": "升起约 420ms 弹簧曲线，背景压暗淡入 250ms，顶部把手 36×4px，点背景或下滑关闭。",
+      "prompt": "",
+      "tags": [
+        "移动端",
+        "筛选分享"
+      ]
+    },
+    {
+      "id": "tabs",
+      "category": "nav",
+      "categoryName": "导航",
+      "name": "滑动标签页",
+      "en": "Sliding Tabs",
+      "scene": "选中态是一颗胶囊，切换时滑到新标签下面。分类切换、设置页、排行榜。",
+      "params": "胶囊滑动约 380ms 弹簧曲线（stiffness 400 / damping 15 的手感），文字颜色同步过渡 200ms。",
+      "prompt": "",
+      "tags": [
+        "分类切换",
+        "设置页"
+      ]
+    },
+    {
+      "id": "achievement",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "成就解锁",
+      "en": "Achievement Unlock",
+      "scene": "徽章弹性弹入，周围撒一圈彩带。打卡、学习、游戏成就。",
+      "params": "徽章缩放 0.8 → 1.2 → 1 弹簧弹入约 600ms，彩带 24 片散开下落，稀有成就才全屏庆祝。",
+      "prompt": "",
+      "tags": [
+        "打卡",
+        "游戏化"
+      ]
+    },
+    {
+      "id": "mood",
+      "category": "form",
+      "categoryName": "表单",
+      "name": "心情选择器",
+      "en": "Mood Picker",
+      "scene": "一排表情脸，选中那个放大变色。日记、反馈、状态打卡。",
+      "params": "选中缩放 1.25× 弹簧弹出约 350ms，未选灰度降低，标签文字同步切换，触控区至少 44px。",
+      "prompt": "",
+      "tags": [
+        "日记",
+        "反馈"
+      ]
+    },
+    {
+      "id": "character",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "人物卡片",
+      "en": "Profile Card",
+      "scene": "头像、名字、好感度、阶段徽章，未读时右上角红点呼吸。联系人、角色列表、好友墙。",
+      "params": "悬停上浮 4px 阴影加深约 250ms，未读红点 12px 呼吸脉冲，好感度与阶段徽章同行。",
+      "prompt": "",
+      "tags": [
+        "联系人",
+        "角色列表"
+      ]
+    },
+    {
+      "id": "shake",
+      "category": "form",
+      "categoryName": "表单",
+      "name": "校验抖动",
+      "en": "Shake Validation",
+      "scene": "输入不对时输入框左右抖两下，边框变红。登录、表单校验。",
+      "params": "抖动幅度 8px 衰减，约 400ms 抖完，边框变红同步，错误文案在下方淡入。",
+      "prompt": "",
+      "tags": [
+        "登录",
+        "表单校验"
+      ]
+    },
+    {
+      "id": "bubble",
+      "category": "ai",
+      "categoryName": "AI",
+      "name": "消息气泡入场",
+      "en": "Message Bubble",
+      "scene": "新消息从下方弹进来，生成中时有一道微光扫过。聊天、AI 流式回复。",
+      "params": "入场上移 12px + 淡入约 350ms 弹簧曲线，生成中微光扫过周期约 1.6s，完成后微光消失。",
+      "prompt": "",
+      "tags": [
+        "聊天",
+        "流式回复"
+      ]
+    },
+    {
+      "id": "points",
+      "category": "data",
+      "categoryName": "数据",
+      "name": "积分目标卡",
+      "en": "Points Goal Card",
+      "scene": "大数字积分 + 距离目标还差多少，进度条一目了然。积分系统、会员等级、攒钱目标。",
+      "params": "进度条填充约 900ms ease-out，最低显示 6% 不贴边；加分时数字滚动、+N 上飘淡出。",
+      "prompt": "",
+      "tags": [
+        "积分",
+        "会员"
+      ]
+    },
+    {
+      "id": "tabbar",
+      "category": "nav",
+      "categoryName": "导航",
+      "name": "底部标签栏",
+      "en": "Bottom Tab Bar",
+      "scene": "移动端底部导航，选中图标升起变色，未读有红点。App、小程序主导航。",
+      "params": "选中图标上移 4px 放大 1.12× 约 300ms 弹簧，标签文字同步变色，红点 8px。",
+      "prompt": "",
+      "tags": [
+        "移动端",
+        "App 导航"
+      ]
+    },
+    {
+      "id": "moodcal",
+      "category": "data",
+      "categoryName": "数据",
+      "name": "心情日历",
+      "en": "Mood Calendar",
+      "scene": "一个月的心情一格一脸，点哪天看哪天。日记、打卡、情绪记录。",
+      "params": "格子 7 列，有记录显示表情、无记录小圆点，今天描边高亮，选中放大 1.08×。",
+      "prompt": "",
+      "tags": [
+        "日记",
+        "打卡"
+      ]
+    },
+    {
+      "id": "donut",
+      "category": "data",
+      "categoryName": "数据",
+      "name": "环形占比图",
+      "en": "Donut Chart",
+      "scene": "几段弧拼成一个环，中间写总数，旁边图例。占比分布、数据概览。",
+      "params": "弧段依次生长约 900ms，环宽约直径的 1/9，悬停图例对应弧段加粗高亮。",
+      "prompt": "",
+      "tags": [
+        "数据",
+        "概览"
+      ]
+    },
+    {
+      "id": "streak",
+      "category": "data",
+      "categoryName": "数据",
+      "name": "连胜打卡",
+      "en": "Streak Tracker",
+      "scene": "火焰加天数，一周圆点打满，离下一个里程碑还差几天。习惯、学习、运动打卡。",
+      "params": "火焰呼吸缩放 1↔1.08 周期 1.6s，本周圆点依次点亮错开 60ms，里程碑进度条同步。",
+      "prompt": "",
+      "tags": [
+        "习惯",
+        "打卡"
+      ]
+    },
+    {
+      "id": "certificate",
+      "category": "modal",
+      "categoryName": "弹窗",
+      "name": "奖状证书",
+      "en": "Certificate",
+      "scene": "双线边框、居中标题、右下角印章盖下来。成就、结业、活动获奖。",
+      "params": "印章从 1.6× 缩到 1× 盖下约 350ms 带轻微旋转，落点有墨迹感，证书整体淡入上浮。",
+      "prompt": "",
+      "tags": [
+        "成就",
+        "获奖"
+      ]
+    },
+    {
+      "id": "weather",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "天气氛围卡",
+      "en": "Weather Scene",
+      "scene": "太阳转、云飘、雨落，天气状态一眼看懂。心情天气、首页氛围、儿童应用。",
+      "params": "太阳光芒旋转一圈 24s，云朵漂移 7s 往返，雨滴下落 0.9s 循环错开，切换状态交叉淡入。",
+      "prompt": "",
+      "tags": [
+        "氛围",
+        "儿童应用"
+      ]
+    },
+    {
+      "id": "eyecare",
+      "category": "modal",
+      "categoryName": "弹窗",
+      "name": "护眼休息屏",
+      "en": "Eye-care Break",
+      "scene": "呼吸圆一胀一缩，陪你看远处休息。护眼提醒、专注计时、冥想。",
+      "params": "呼吸圆缩放 0.92↔1.3，吸气 4s 呼气 4s，文案同步「吸气/呼气」，倒计时结束自动关闭。",
+      "prompt": "",
+      "tags": [
+        "护眼",
+        "专注"
+      ]
+    },
+    {
+      "id": "lightbox",
+      "category": "modal",
+      "categoryName": "弹窗",
+      "name": "图片查看器",
+      "en": "Lightbox Viewer",
+      "scene": "自动轮播大图，底部内嵌分段进度条，悬停暂停。画廊、素材库、作品集。",
+      "params": "每张停留 3.2s 自动切换，进度条与停留时长同步填满；切换滑动约 320ms，悬停暂停，序号 n / 总数等宽数字。",
+      "prompt": "",
+      "tags": [
+        "画廊",
+        "素材库"
+      ]
+    },
+    {
+      "id": "select",
+      "category": "form",
+      "categoryName": "表单",
+      "name": "自定义下拉",
+      "en": "Custom Select",
+      "scene": "比原生下拉好看，选中打勾，箭头旋转。筛选、设置、表单。",
+      "params": "菜单展开缩放 0.96→1 + 淡入约 220ms，箭头旋转 180°，选中项右侧对勾，支持上下键选择。",
+      "prompt": "",
+      "tags": [
+        "筛选",
+        "设置"
+      ]
+    },
+    {
+      "id": "dropzone",
+      "category": "form",
+      "categoryName": "表单",
+      "name": "拖拽上传区",
+      "en": "Dropzone Upload",
+      "scene": "虚线框，拖进来变色，粘贴也能传。素材上传、附件、头像。",
+      "params": "拖入时边框变实线高亮 + 背景微染约 200ms，文件以小卡片列出带进度，支持拖拽/点击/粘贴三种方式。",
+      "prompt": "",
+      "tags": [
+        "上传",
+        "素材"
+      ]
+    },
+    {
+      "id": "mask",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "涂抹标记",
+      "en": "Mask Brush",
+      "scene": "在图片上涂出要处理的地方，半透明笔触。局部重绘、抠图、标注。",
+      "params": "笔触半透明橙色覆盖，粗细可调，单击也留印记，支持一键清除；坐标按图片比例归一化存储。",
+      "prompt": "",
+      "tags": [
+        "局部重绘",
+        "标注"
+      ]
+    },
+    {
+      "id": "gallery",
+      "category": "loading",
+      "categoryName": "加载",
+      "name": "生成画廊",
+      "en": "Generating Gallery",
+      "scene": "AI 生成时格子微光呼吸，好了依次揭晓。生图、批量任务、结果列表。",
+      "params": "生成中格子微光扫过周期约 1.6s，完成时依次淡入放大错开 120ms，失败格子给出重试。",
+      "prompt": "",
+      "tags": [
+        "AI 生图",
+        "任务列表"
+      ]
+    },
+    {
+      "id": "changelog",
+      "category": "nav",
+      "categoryName": "导航",
+      "name": "更新日志时间线",
+      "en": "Changelog Timeline",
+      "scene": "竖线串起版本节点，新版本带红点。更新日志、版本历史、动态流。",
+      "params": "节点圆点 10px，最新节点实心高亮 + 红点未读，条目依次淡入错开 60ms。",
+      "prompt": "",
+      "tags": [
+        "版本历史",
+        "动态"
+      ]
+    },
+    {
+      "id": "pricing",
+      "category": "form",
+      "categoryName": "表单",
+      "name": "规格价格选择",
+      "en": "Spec Pricing",
+      "scene": "尺寸乘画质，价格实时算。生图规格、套餐、定制选项。",
+      "params": "选项卡片选中描边高亮约 200ms，总价数字滚动过渡约 400ms，单价构成写清。",
+      "prompt": "",
+      "tags": [
+        "定价",
+        "套餐"
+      ]
+    },
+    {
+      "id": "contextmenu",
+      "category": "nav",
+      "categoryName": "导航",
+      "name": "右键菜单",
+      "en": "Context Menu",
+      "scene": "右键图片弹出操作菜单，贴着光标。画廊、文件列表、画布。",
+      "params": "菜单缩放 0.95→1 + 淡入约 180ms 以光标为原点，危险操作红色置底，点外部或 Esc 关闭。",
+      "prompt": "",
+      "tags": [
+        "画廊",
+        "文件列表"
+      ]
+    },
+    {
+      "id": "platform",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "多平台排版预览",
+      "en": "Platform Preview",
+      "scene": "同一份内容切公众号/小红书/推特，排版规则各变各的。内容工具、编辑器。",
+      "params": "切换淡入约 250ms，各平台规则独立：小红书标题加 ✨、列表 emoji 编号，推特序号段落合并。",
+      "prompt": "",
+      "tags": [
+        "编辑器",
+        "内容工具"
+      ]
+    },
+    {
+      "id": "templatepick",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "模板选择器",
+      "en": "Template Picker",
+      "scene": "点色卡换整篇文章的配色字体，预览实时变。排版工具、主题设置。",
+      "params": "色卡选中描边约 200ms，预览配色过渡约 300ms，样式由 CSS 变量驱动一键全换。",
+      "prompt": "",
+      "tags": [
+        "排版",
+        "主题"
+      ]
+    },
+    {
+      "id": "headingstyle",
+      "category": "form",
+      "categoryName": "表单",
+      "name": "标题样式选择",
+      "en": "Heading Style Picker",
+      "scene": "八种标题装饰点选即预览：左竖线、方框、双线。排版、文档工具。",
+      "params": "样式切换约 200ms，预览标题实时套用；每套模板分别记忆所选样式。",
+      "prompt": "",
+      "tags": [
+        "排版",
+        "文档"
+      ]
+    },
+    {
+      "id": "splitdrag",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "分栏拖拽",
+      "en": "Split Resizer",
+      "scene": "拖中间把手调编辑/预览比例，双击复位。编辑器、双栏工具。",
+      "params": "比例钳制 25%–75%，把手 hover 变橙，拖动时禁用文本选中，双击回 50%。",
+      "prompt": "",
+      "tags": [
+        "编辑器",
+        "布局"
+      ]
+    },
+    {
+      "id": "findreplace",
+      "category": "form",
+      "categoryName": "表单",
+      "name": "查找替换",
+      "en": "Find & Replace",
+      "scene": "输入关键词高亮全部匹配，上一个/下一个定位。编辑器、文档工具。",
+      "params": "匹配高亮即时，当前项深色突出，计数 当前/总数；替换后自动跳到下一个。",
+      "prompt": "",
+      "tags": [
+        "编辑器",
+        "文档"
+      ]
+    },
+    {
+      "id": "stream",
+      "category": "ai",
+      "categoryName": "AI",
+      "name": "流式输出",
+      "en": "Stream Output",
+      "scene": "AI 回答逐字蹦出来，带闪烁光标，可随时停止。AI 对话、生成工具。",
+      "params": "逐字追加不重排整段，光标闪烁 1s 周期；停止按钮即时中断并保留已生成内容。",
+      "prompt": "",
+      "tags": [
+        "AI",
+        "生成"
+      ]
+    },
+    {
+      "id": "titlecards",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "标题候选卡",
+      "en": "Title Candidates",
+      "scene": "AI 一次给几个标题，点一张就应用。AI 写作、起名工具。",
+      "params": "候选卡依次入场间隔约 60ms，选中描边+对勾约 200ms，再点可换。",
+      "prompt": "",
+      "tags": [
+        "AI",
+        "写作"
+      ]
+    },
+    {
+      "id": "tablegrid",
+      "category": "form",
+      "categoryName": "表单",
+      "name": "表格网格选择",
+      "en": "Table Grid Picker",
+      "scene": "鼠标扫过网格选行列数，像 Word 插表格。编辑器、富文本工具栏。",
+      "params": "hover 矩形高亮即时，底部实时显示 列×行，点击确认插入。",
+      "prompt": "",
+      "tags": [
+        "编辑器",
+        "工具栏"
+      ]
+    },
+    {
+      "id": "timetable",
+      "category": "data",
+      "categoryName": "数据",
+      "name": "课表网格",
+      "en": "Timetable Grid",
+      "scene": "一周课表，今天整列高亮，当前节次打点。学校、排班、课程表。",
+      "params": "今日列暖底高亮，当前节次橙点呼吸；格子 hover 上浮 2px 约 200ms。",
+      "prompt": "",
+      "tags": [
+        "学校",
+        "排班"
+      ]
+    },
+    {
+      "id": "leaderboard",
+      "category": "data",
+      "categoryName": "数据",
+      "name": "积分排行榜",
+      "en": "Leaderboard",
+      "scene": "前三名领奖台，后面列表跟上，分数变化有动静。积分、竞赛、活动。",
+      "params": "领奖台高低错落入场约 500ms，名次变化时行平滑换位约 400ms。",
+      "prompt": "",
+      "tags": [
+        "积分",
+        "竞赛"
+      ]
+    },
+    {
+      "id": "pinpad",
+      "category": "form",
+      "categoryName": "表单",
+      "name": "PIN 码输入",
+      "en": "PIN Pad",
+      "scene": "大屏解锁输四位码，圆点逐个填满，错了抖一下。投屏、门禁、支付。",
+      "params": "圆点填入缩放 1.3 倍回弹约 200ms，输错整排抖动约 400ms 后清空。",
+      "prompt": "",
+      "tags": [
+        "解锁",
+        "投屏"
+      ]
+    },
+    {
+      "id": "datepicker",
+      "category": "form",
+      "categoryName": "表单",
+      "name": "日期选择器",
+      "en": "Date Picker",
+      "scene": "点开月历选日子，今天有标记，选中是实心圆。表单、排期、预约。",
+      "params": "月历弹出缩放 0.96→1 约 220ms，选中日实心圆，翻月滑动约 250ms。",
+      "prompt": "",
+      "tags": [
+        "表单",
+        "排期"
+      ]
+    },
+    {
+      "id": "bigclock",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "大屏时钟",
+      "en": "Display Clock",
+      "scene": "投屏大字时钟加下一节课倒计时，远看也清楚。教室大屏、看板。",
+      "params": "秒数等宽数字不跳动，倒计时最后 60s 变橙提醒；整屏防烧屏微移。",
+      "prompt": "",
+      "tags": [
+        "大屏",
+        "看板"
+      ]
+    },
+    {
+      "id": "emptystate",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "空状态",
+      "en": "Empty State",
+      "scene": "没数据时不白屏：一句人话加一个能点的按钮。列表、搜索、收件箱。",
+      "params": "插图轻浮动周期 4s，文案说清为什么空+下一步做什么，按钮是唯一主操作。",
+      "prompt": "",
+      "tags": [
+        "列表",
+        "搜索"
+      ]
+    },
+    {
+      "id": "datatable",
+      "category": "data",
+      "categoryName": "数据",
+      "name": "数据表格",
+      "en": "Data Table",
+      "scene": "点表头排序，状态是小药丸，行 hover 有底色。后台、名单、成绩。",
+      "params": "排序箭头旋转约 200ms，行重排平滑过渡，状态药丸颜色只分三档。",
+      "prompt": "",
+      "tags": [
+        "后台",
+        "名单"
+      ]
+    },
+    {
+      "id": "tasklist",
+      "category": "form",
+      "categoryName": "表单",
+      "name": "任务清单",
+      "en": "Task List",
+      "scene": "勾掉一项划线淡出，紧急的带红标。待办、作业、清单。",
+      "params": "勾选划线动画约 300ms，完成项下沉到底部，进度条随完成数增长。",
+      "prompt": "",
+      "tags": [
+        "待办",
+        "清单"
+      ]
+    },
+    {
+      "id": "networth",
+      "category": "data",
+      "categoryName": "数据",
+      "name": "资产净值卡",
+      "en": "Net Worth Card",
+      "scene": "大数字滚动到净值，旁边涨跌小药丸和迷你走势。财务看板、资产总览。",
+      "params": "数字滚动约 1200ms easeOut，涨跌药丸绿涨红跌，走势线描线约 900ms。",
+      "prompt": "",
+      "tags": [
+        "财务",
+        "看板"
+      ]
+    },
+    {
+      "id": "cashflow",
+      "category": "data",
+      "categoryName": "数据",
+      "name": "现金流柱状图",
+      "en": "Cashflow Bars",
+      "scene": "每月收入支出成对柱子，hover 看具体数。记账、经营报表。",
+      "params": "柱子生长入场约 600ms 依次延迟，hover 柱体变深并浮出金额。",
+      "prompt": "",
+      "tags": [
+        "记账",
+        "报表"
+      ]
+    },
+    {
+      "id": "countdown",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "重要日子倒计时",
+      "en": "Countdown Card",
+      "scene": "生日纪念日还剩几天，大数字加进度。家庭、活动、截止日。",
+      "params": "剩余天数大数字，进度条按周期填充，7 天内变橙提醒，当天撒花。",
+      "prompt": "",
+      "tags": [
+        "家庭",
+        "提醒"
+      ]
+    },
+    {
+      "id": "riskgauge",
+      "category": "data",
+      "categoryName": "数据",
+      "name": "风险评分仪表",
+      "en": "Risk Gauge",
+      "scene": "半圆仪表指针扫到分数，四维小条展开。风控、健康度、评分。",
+      "params": "指针摆动入场约 900ms 带过冲，分档颜色绿/黄/红，四维条依次填充。",
+      "prompt": "",
+      "tags": [
+        "风控",
+        "评分"
+      ]
+    },
+    {
+      "id": "sidebarnav",
+      "category": "nav",
+      "categoryName": "导航",
+      "name": "侧边栏导航",
+      "en": "Sidebar Nav",
+      "scene": "分组可折叠，选中项药丸背景滑过去。后台、工作台、文档站。",
+      "params": "选中背景滑动约 300ms，分组折叠高度动画约 280ms，徽标数字右对齐。",
+      "prompt": "",
+      "tags": [
+        "后台",
+        "工作台"
+      ]
+    },
+    {
+      "id": "cmdk",
+      "category": "modal",
+      "categoryName": "弹窗",
+      "name": "命令搜索面板",
+      "en": "Command Palette",
+      "scene": "⌘K 唤起，输入即搜，上下键选回车跳。工作台、文档、效率工具。",
+      "params": "面板缩放 0.97→1 约 200ms，结果即时过滤高亮匹配字，键盘全程可达。",
+      "prompt": "",
+      "tags": [
+        "搜索",
+        "效率"
+      ]
+    },
+    {
+      "id": "serverstatus",
+      "category": "data",
+      "categoryName": "数据",
+      "name": "服务器状态",
+      "en": "Server Status",
+      "scene": "CPU 内存小条实时跳动，进程绿点一排。运维面板、监控。",
+      "params": "指标每 2s 平滑更新不跳变，超 80% 变橙、超 95% 变红，离线灰点。",
+      "prompt": "",
+      "tags": [
+        "运维",
+        "监控"
+      ]
+    },
+    {
+      "id": "kanban",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "项目看板",
+      "en": "Kanban Board",
+      "scene": "三列状态，点卡片上的箭头推进到下一列。项目管理、流水线。",
+      "params": "卡片移动滑动约 350ms，列头计数实时变，拖拽时目标列高亮。",
+      "prompt": "",
+      "tags": [
+        "项目",
+        "流水线"
+      ]
+    },
+    {
+      "id": "parallax",
+      "category": "landing",
+      "categoryName": "落地页",
+      "name": "视差 Hero",
+      "en": "Parallax Hero",
+      "scene": "鼠标移动，前后景以不同速度漂移，标题立体起来。落地页首屏。",
+      "params": "三层深度位移比约 1:2:4，跟随 lerp 平滑约 120ms，离开缓慢回正。",
+      "prompt": "",
+      "tags": [
+        "落地页",
+        "首屏"
+      ]
+    },
+    {
+      "id": "reveallines",
+      "category": "landing",
+      "categoryName": "落地页",
+      "name": "逐行显现标题",
+      "en": "Line Reveal",
+      "scene": "大标题一行行从遮罩里升起来，像电影字幕。落地页、宣言区。",
+      "params": "每行上移 110%→0 约 700ms，行间延迟 90ms，缓动先快后慢。",
+      "prompt": "",
+      "tags": [
+        "落地页",
+        "标题"
+      ]
+    },
+    {
+      "id": "pricingtable",
+      "category": "landing",
+      "categoryName": "落地页",
+      "name": "定价表切换",
+      "en": "Pricing Toggle",
+      "scene": "月付/年付一拨，价格滚动变化，推荐档突出。定价页、订阅。",
+      "params": "开关滑动约 280ms，价格数字滚动约 500ms，年付省多少写在开关旁。",
+      "prompt": "",
+      "tags": [
+        "定价",
+        "订阅"
+      ]
+    },
+    {
+      "id": "bigfooter",
+      "category": "landing",
+      "categoryName": "落地页",
+      "name": "大字页脚",
+      "en": "Big Wordmark Footer",
+      "scene": "页脚铺满品牌大字，鼠标扫过字母逐个变色。品牌站、落地页收尾。",
+      "params": "大字占满整行字距收紧，hover 字母上浮 4px 变橙约 200ms 依次延迟。",
+      "prompt": "",
+      "tags": [
+        "页脚",
+        "品牌"
+      ]
+    },
+    {
+      "id": "textmarquee",
+      "category": "landing",
+      "categoryName": "落地页",
+      "name": "文字跑马灯",
+      "en": "Text Marquee",
+      "scene": "一排描边大字横向滚动，实心空心交替。落地页分隔带、品牌墙。",
+      "params": "匀速滚动约 40px/s，hover 暂停，边缘渐隐遮罩，两端无缝循环。",
+      "prompt": "",
+      "tags": [
+        "落地页",
+        "品牌"
+      ]
+    },
+    {
+      "id": "statsrow",
+      "category": "landing",
+      "categoryName": "落地页",
+      "name": "数据大字排",
+      "en": "Stats Row",
+      "scene": "三个大数字滚到终值，下面小字说明。落地页信任区、年报。",
+      "params": "数字滚动约 1400ms easeOutExpo，进入视口触发一次，后缀不参与滚动。",
+      "prompt": "",
+      "tags": [
+        "落地页",
+        "信任区"
+      ]
+    },
+    {
+      "id": "fillbutton",
+      "category": "button",
+      "categoryName": "按钮",
+      "name": "描边填充按钮",
+      "en": "Fill Sweep Button",
+      "scene": "hover 时颜色从左扫进来填满，文字反色。高转化 CTA、落地页。",
+      "params": "填充扫入约 350ms，文字颜色同步过渡，按下缩放 0.97。",
+      "prompt": "",
+      "tags": [
+        "CTA",
+        "落地页"
+      ]
+    },
+    {
+      "id": "imagezoom",
+      "category": "landing",
+      "categoryName": "落地页",
+      "name": "图片缩放卡",
+      "en": "Image Zoom Card",
+      "scene": "hover 图片缓放大，标题从底部升起。作品集、案例墙、商品卡。",
+      "params": "图片放大 1→1.08 约 600ms，标题上移淡入约 350ms，容器裁切圆角。",
+      "prompt": "",
+      "tags": [
+        "作品集",
+        "案例"
+      ]
+    },
+    {
+      "id": "scrollstory",
+      "category": "landing",
+      "categoryName": "落地页",
+      "name": "粘性滚动叙事",
+      "en": "Sticky Scroll Story",
+      "scene": "左边步骤滚动激活，右边面板钉住、内容上下浮动切换。产品介绍、功能讲解。",
+      "params": "面板 sticky 钉住，激活步卡片展开约 500ms，面板内容上浮 34px 淡入约 550ms。",
+      "prompt": "",
+      "tags": [
+        "落地页",
+        "产品介绍"
+      ]
+    },
+    {
+      "id": "flip",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "布局平滑换位",
+      "en": "Layout FLIP",
+      "scene": "列表排序、筛选、增删时元素滑到新位置，而不是瞬间跳变。",
+      "params": "换位约 450ms 弹簧曲线，缩放补偿防拉伸；新元素淡入上浮 12px。",
+      "prompt": "",
+      "tags": [
+        "Motion",
+        "列表"
+      ]
+    },
+    {
+      "id": "stagger",
+      "category": "loading",
+      "categoryName": "加载",
+      "name": "交错波浪入场",
+      "en": "Stagger Wave",
+      "scene": "网格/卡片墙入场，从左上到右下像波浪一样依次浮现。",
+      "params": "每格延迟 45ms 按距离递增，单格上浮 16px 淡入约 500ms。",
+      "prompt": "",
+      "tags": [
+        "Anime.js",
+        "入场"
+      ]
+    },
+    {
+      "id": "lottie",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "矢量动画播放器",
+      "en": "Vector Player",
+      "scene": "Lottie 式矢量动画：可播放、暂停、拖进度、调速，文件比 GIF 小得多。",
+      "params": "进度条拖拽实时定位，倍速 0.5/1/2×，循环无缝；离屏自动暂停。",
+      "prompt": "",
+      "tags": [
+        "Lottie",
+        "播放器"
+      ]
+    },
+    {
+      "id": "canvasdrag",
+      "category": "form",
+      "categoryName": "表单",
+      "name": "画布拖拽吸附",
+      "en": "Canvas Drag Snap",
+      "scene": "Konva 式画布：拖图形自由摆放，靠近网格线自动吸附对齐。",
+      "params": "吸附阈值 8px，吸附时辅助线亮起；拖动跟手无延迟，松手 150ms 落定。",
+      "prompt": "",
+      "tags": [
+        "Konva",
+        "画布"
+      ]
+    },
+    {
+      "id": "springfollow",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "弹簧跟随数值",
+      "en": "Spring Follow",
+      "scene": "ola 式平滑插值：数值/位置不跳变，用弹簧物理追赶目标。",
+      "params": "刚度约 120、阻尼约 14，追赶带轻微过冲；目标突变也不抖。",
+      "prompt": "",
+      "tags": [
+        "ola",
+        "物理"
+      ]
+    },
+    {
+      "id": "diagram",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "图解描线讲解",
+      "en": "Diagram Draw",
+      "scene": "Manim 式讲解动画：图形和标注按讲述顺序一笔一笔描出来。",
+      "params": "每段描线约 700ms，标注在描完后 200ms 淡入；可重播。",
+      "prompt": "",
+      "tags": [
+        "Manim",
+        "讲解"
+      ]
+    },
+    {
+      "id": "tilt3d",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "3D 倾斜翻转卡",
+      "en": "3D Tilt Card",
+      "scene": "Lume 式 3D：卡片随鼠标倾斜带景深，点击翻面看背面。",
+      "params": "倾斜上限 12°，跟随带 120ms 平滑；翻面约 600ms，背面不镜像。",
+      "prompt": "",
+      "tags": [
+        "3D",
+        "卡片"
+      ]
+    },
+    {
+      "id": "agenttrace",
+      "category": "ai",
+      "categoryName": "AI",
+      "name": "Agent 运行轨迹",
+      "en": "Agent Trace",
+      "scene": "affectUI 式：AI 每一步工具调用、耗时、状态排成可展开的轨迹。",
+      "params": "新步骤滑入约 300ms，运行中呼吸点，展开详情约 250ms；失败标红可重试。",
+      "prompt": "",
+      "tags": [
+        "AI",
+        "轨迹"
+      ]
+    },
+    {
+      "id": "avatarstack",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "头像堆叠",
+      "en": "Avatar Stack",
+      "scene": "多人协作头像叠排，悬停展开，超出折叠成 +N。",
+      "params": "重叠 10px，悬停间距展开约 250ms，+N 徽标同尺寸。",
+      "prompt": "做一个头像堆叠组件：头像依次重叠 10px 排列，悬停时平滑展开间距约 250ms 并显示姓名气泡，超过 5 个折叠为 +N 徽标。每个头像带白色描边区分层级。",
+      "tags": [
+        "协作",
+        "头像"
+      ]
+    },
+    {
+      "id": "breadcrumb",
+      "category": "nav",
+      "categoryName": "导航",
+      "name": "面包屑导航",
+      "en": "Breadcrumb",
+      "scene": "页面层级路径，可点回上级，当前页加粗不可点。",
+      "params": "分隔符淡色，悬停下划线 150ms；过长中间折叠为 …。",
+      "prompt": "做一个面包屑导航：层级用淡色分隔符连接，上级可点击悬停出下划线，当前页加粗不可点。层级超过 4 级时中间折叠为省略号，点击展开。",
+      "tags": [
+        "导航",
+        "层级"
+      ]
+    },
+    {
+      "id": "codeblock",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "代码块",
+      "en": "Code Block",
+      "scene": "带语言标签、行号和一键复制的代码展示。",
+      "params": "复制反馈 1.6s 变对勾；长行横向滚动不换行。",
+      "prompt": "做一个代码块组件：深色底、顶部语言标签和复制按钮、左侧行号，代码等宽字体不换行可横滚。点复制后按钮变对勾 1.6 秒再恢复，复制失败要明确提示。",
+      "tags": [
+        "代码",
+        "复制"
+      ]
+    },
+    {
+      "id": "colorpicker",
+      "category": "form",
+      "categoryName": "表单",
+      "name": "颜色选择器",
+      "en": "Color Picker",
+      "scene": "色块按钮点开选色卡，选中即回填色值。",
+      "params": "弹卡上浮 8px 淡入约 200ms，选中色环标记，色值实时显示。",
+      "prompt": "做一个颜色选择器：色块按钮显示当前色和色值，点击弹出选色卡上浮 8px 淡入约 200ms，色板网格点选即回填并关闭，当前色带选中环。点外部或 Esc 关闭。",
+      "tags": [
+        "表单",
+        "颜色"
+      ]
+    },
+    {
+      "id": "commentthread",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "评论串",
+      "en": "Comment Thread",
+      "scene": "主评论带回复缩进，可点赞、回复展开输入框。",
+      "params": "回复缩进 36px 带连接线，点赞数跳动 300ms，输入框展开约 250ms。",
+      "prompt": "做一个评论串组件：主评论含头像、昵称、时间和正文，回复缩进 36px 并带竖连接线。点赞爱心填充且数字跳动，点回复在下方展开输入框约 250ms。",
+      "tags": [
+        "社交",
+        "评论"
+      ]
+    },
+    {
+      "id": "decisioninbox",
+      "category": "ai",
+      "categoryName": "AI",
+      "name": "决策收件箱",
+      "en": "Decision Inbox",
+      "scene": "待拍板事项排队，每条两个快捷答案，选完滑走。",
+      "params": "卡片选完向侧滑出约 350ms，进度点同步，全部处理完出完成态。",
+      "prompt": "做一个决策收件箱：待决策事项一张张排队，每条给两个快捷选项按钮，选完卡片向选择方向滑出约 350ms 并露出下一张，顶部进度同步。全部处理完显示完成状态和撤销入口。",
+      "tags": [
+        "AI",
+        "决策"
+      ]
+    },
+    {
+      "id": "emaildraft",
+      "category": "ai",
+      "categoryName": "AI",
+      "name": "邮件草稿确认",
+      "en": "Email Draft",
+      "scene": "AI 写的邮件先给人审：可编辑、发送、丢弃。",
+      "params": "编辑区自适应高度，发送后变已发送态 300ms，丢弃需二次确认。",
+      "prompt": "做一个邮件草稿确认卡：展示收件人、主题和正文，正文可直接编辑，底部发送/丢弃按钮。发送后整卡变已发送状态，丢弃先二次确认，编辑未保存时离开要提醒。",
+      "tags": [
+        "AI",
+        "邮件"
+      ]
+    },
+    {
+      "id": "filtermenu",
+      "category": "form",
+      "categoryName": "表单",
+      "name": "筛选菜单",
+      "en": "Filter Menu",
+      "scene": "分组复选筛选，已选条件变可移除的标签。",
+      "params": "标签增删约 200ms，分组可折叠，清除全部一键重置。",
+      "prompt": "做一个筛选菜单：按分组列复选条件，分组可折叠，已选条件在顶部变成可点叉移除的标签，增删约 200ms。带清除全部，筛选结果数实时更新。",
+      "tags": [
+        "筛选",
+        "表单"
+      ]
+    },
+    {
+      "id": "hovercard",
+      "category": "modal",
+      "categoryName": "弹窗",
+      "name": "悬停预览卡",
+      "en": "Hover Card",
+      "scene": "悬停人名/链接弹出预览卡，移开消失。",
+      "params": "延迟 350ms 出现防误触，淡入上浮 6px 约 200ms。",
+      "prompt": "做一个悬停预览卡：鼠标停在人名或链接上 350ms 后弹出预览卡，淡入并上浮 6px 约 200ms，移开即消失。卡内可交互时鼠标移入卡片不消失，触屏改为点击。",
+      "tags": [
+        "悬停",
+        "预览"
+      ]
+    },
+    {
+      "id": "notifstack",
+      "category": "modal",
+      "categoryName": "弹窗",
+      "name": "通知堆叠",
+      "en": "Notification Stack",
+      "scene": "多条通知叠成一摞，点开扇形展开逐条处理。",
+      "params": "堆叠错位 8px 缩放递减，展开约 400ms 弹簧，单条可划掉。",
+      "prompt": "做一个通知堆叠组件：多条通知卡叠放，错位 8px 且逐层缩小，点击扇形展开约 400ms 带弹簧感。每条可单独关闭，全部关完显示空状态。",
+      "tags": [
+        "通知",
+        "堆叠"
+      ]
+    },
+    {
+      "id": "otp",
+      "category": "form",
+      "categoryName": "表单",
+      "name": "验证码输入",
+      "en": "OTP Input",
+      "scene": "六格验证码，自动跳格、粘贴整串、输错抖动。",
+      "params": "跳格即时，填满自动提交；错误抖动 400ms 并清空重填。",
+      "prompt": "做一个六格验证码输入：输一位自动跳下一格，退格回上一格，粘贴整串自动分发到各格，填满自动提交。输错整组抖动约 400ms 变红并清空，数字键盘唤起。",
+      "tags": [
+        "表单",
+        "验证"
+      ]
+    },
+    {
+      "id": "pagination",
+      "category": "nav",
+      "categoryName": "导航",
+      "name": "分页器",
+      "en": "Pagination",
+      "scene": "长列表分页，当前页高亮，页码多时省略。",
+      "params": "切换约 200ms，省略号逻辑：首尾常驻、当前页左右各留一页。",
+      "prompt": "做一个分页器：上一页/下一页加页码，当前页实心高亮，切换约 200ms。页数多时用省略号折叠，首尾页常驻，当前页左右各保留一页。禁用态不可点。",
+      "tags": [
+        "导航",
+        "列表"
+      ]
+    },
+    {
+      "id": "profilemenu",
+      "category": "modal",
+      "categoryName": "弹窗",
+      "name": "账户菜单",
+      "en": "Profile Menu",
+      "scene": "头像点开账户卡：用户信息、资料完善进度、菜单项。",
+      "params": "弹卡上浮 8px 淡入约 200ms，进度条生长约 600ms。",
+      "prompt": "做一个账户菜单：点击头像弹出账户卡，含头像、昵称、邮箱、资料完善进度条和菜单项，弹卡上浮 8px 淡入约 200ms，进度条生长约 600ms。点外部关闭，退出登录标红放最后。",
+      "tags": [
+        "账户",
+        "菜单"
+      ]
+    },
+    {
+      "id": "progresstracker",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "上手进度清单",
+      "en": "Progress Tracker",
+      "scene": "新手任务清单，完成打勾描出，进度条同步涨。",
+      "params": "对勾描线约 350ms，进度条约 500ms 平滑，全部完成出庆祝态。",
+      "prompt": "做一个上手进度清单：任务逐条列出，完成的对勾描线画出约 350ms 并划掉文字，顶部进度条约 500ms 平滑增长。全部完成显示庆祝状态，未完成项可点击跳转。",
+      "tags": [
+        "新手",
+        "进度"
+      ]
+    },
+    {
+      "id": "rating",
+      "category": "form",
+      "categoryName": "表单",
+      "name": "星级评分",
+      "en": "Rating",
+      "scene": "五星评分，悬停预览、点击落定，带文字反馈。",
+      "params": "星星放大 1.2× 约 200ms 逐个点亮，落定后显示对应文案。",
+      "prompt": "做一个五星评分：悬停时星星逐个点亮并放大 1.2 倍约 200ms，移开恢复已选值，点击落定并显示对应评价文案。支持半星时点击左半边，键盘左右键可调。",
+      "tags": [
+        "表单",
+        "评分"
+      ]
+    },
+    {
+      "id": "reactionbar",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "互动条",
+      "en": "Reaction Bar",
+      "scene": "点赞、评论、转发、分享收进一个胶囊条。",
+      "params": "点赞粒子迸发，数字滚动 300ms，各按钮按压缩放 0.92。",
+      "prompt": "做一个互动条：点赞、评论、转发、分享四个动作收进一个胶囊条，点赞爱心填充加粒子迸发、数字滚动更新，按压时按钮缩放 0.92。已点状态保持，分享点后变已复制。",
+      "tags": [
+        "社交",
+        "互动"
+      ]
+    },
+    {
+      "id": "smartrec",
+      "category": "ai",
+      "categoryName": "AI",
+      "name": "智能推荐卡",
+      "en": "Smart Recommendation",
+      "scene": "AI 建议带置信度，可换备选，采纳后可撤销。",
+      "params": "置信度条约 700ms 生长，换备选内容淡入 250ms，撤销窗口 5s。",
+      "prompt": "做一个智能推荐卡：展示 AI 建议和置信度条，置信度约 700ms 生长到目标值，可切换备选方案内容淡入。采纳后显示已采纳并给 5 秒撤销窗口，过期撤销消失。",
+      "tags": [
+        "AI",
+        "推荐"
+      ]
+    },
+    {
+      "id": "taginput",
+      "category": "form",
+      "categoryName": "表单",
+      "name": "标签输入",
+      "en": "Tag Input",
+      "scene": "回车生成标签，退格删最后一个，重复不添加。",
+      "params": "标签生成缩放弹入约 200ms，删除淡出收缩，重复时抖动提示。",
+      "prompt": "做一个标签输入框：输入后回车或逗号生成标签，标签缩放弹入约 200ms，点叉删除，空输入时退格删最后一个。重复标签不添加并轻抖提示，标签数有上限。",
+      "tags": [
+        "表单",
+        "标签"
+      ]
+    },
+    {
+      "id": "thinking",
+      "category": "ai",
+      "categoryName": "AI",
+      "name": "思考中指示",
+      "en": "Thinking Loader",
+      "scene": "AI 思考中的小胶囊：呼吸点加轮换状态文案。",
+      "params": "三点呼吸错峰 150ms，文案每 1.8s 淡入轮换，结束平滑收起。",
+      "prompt": "做一个 AI 思考中指示胶囊：三个点错峰 150ms 呼吸，旁边状态文案每 1.8 秒淡入轮换（思考中、查资料、组织语言）。回答开始输出时胶囊平滑收起，不跳布局。",
+      "tags": [
+        "AI",
+        "加载"
+      ]
+    },
+    {
+      "id": "timepicker",
+      "category": "form",
+      "categoryName": "表单",
+      "name": "时间选择器",
+      "en": "Time Picker",
+      "scene": "时分两列滚动选择，选中行高亮吸附。",
+      "params": "滚动吸附对齐，选中行放大加粗，确认后回填 HH:MM。",
+      "prompt": "做一个时间选择器：小时和分钟两列上下滚动，滚动结束吸附对齐到整行，选中行放大加粗居中高亮。确认后回填 HH:MM 格式，取消不改原值。",
+      "tags": [
+        "表单",
+        "时间"
+      ]
+    },
+    {
+      "id": "tipspanel",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "技巧面板",
+      "en": "Tips Panel",
+      "scene": "短技巧网格，每条一个动作按钮，可逐条关闭。",
+      "params": "卡片交错入场 60ms，关闭后其余平滑补位约 350ms。",
+      "prompt": "做一个技巧面板：短技巧排成网格，每条一句话加一个动作按钮，入场交错延迟 60ms。单条可关闭，关闭后其余卡片平滑补位约 350ms，全部关闭显示空状态。",
+      "tags": [
+        "技巧",
+        "网格"
+      ]
+    },
+    {
+      "id": "tooltip",
+      "category": "modal",
+      "categoryName": "弹窗",
+      "name": "工具提示",
+      "en": "Tooltip",
+      "scene": "悬停小黑标，延迟出现、快速消失，带小箭头。",
+      "params": "延迟 400ms 淡入上浮 4px 约 150ms，移开即消失。",
+      "prompt": "做一个工具提示：悬停控件 400ms 后出现深色小标签，淡入并上浮 4px 约 150ms，带指向控件的小箭头，移开立即消失。靠近屏幕边缘自动翻转方向，触屏长按触发。",
+      "tags": [
+        "悬停",
+        "提示"
+      ]
+    },
+    {
+      "id": "treeview",
+      "category": "nav",
+      "categoryName": "导航",
+      "name": "树形目录",
+      "en": "Tree View",
+      "scene": "文件夹层级展开收起，选中高亮，缩进带引导线。",
+      "params": "展开高度动画约 280ms，箭头旋转 90°，选中行背景滑入。",
+      "prompt": "做一个树形目录：文件夹可展开收起，展开带高度动画约 280ms、箭头旋转 90 度，子级缩进并带引导线。选中行高亮，文件和文件夹图标区分，深层嵌套不溢出。",
+      "tags": [
+        "导航",
+        "目录"
+      ]
+    },
+    {
+      "id": "changesummary",
+      "category": "ai",
+      "categoryName": "AI",
+      "name": "变更摘要",
+      "en": "Change Summary",
+      "scene": "上次以来什么变了：增删改分组列出，数字徽标。",
+      "params": "分组交错入场 70ms，新增绿、删除红、修改橙徽标区分。",
+      "prompt": "做一个变更摘要卡：按新增、修改、删除分组列出自上次以来的变化，每组带数量徽标，新增绿、修改橙、删除红区分，分组交错入场延迟 70ms。点条目跳到对应位置。",
+      "tags": [
+        "AI",
+        "摘要"
+      ]
+    },
+    {
+      "id": "logomarquee",
+      "category": "landing",
+      "categoryName": "落地页",
+      "name": "Logo 跑马灯",
+      "en": "Logo Marquee",
+      "scene": "合作品牌无限滚动条，两端渐隐，悬停暂停。",
+      "params": "一圈约 30s 匀速，灰度低透明，悬停恢复彩色并暂停。",
+      "prompt": "做一个 Logo 跑马灯：品牌名排成一排无限匀速滚动，一圈约 30 秒，两端渐隐遮罩。默认灰度低透明，悬停整条暂停且被悬停的 Logo 恢复彩色。内容复制两份实现无缝循环。",
+      "tags": [
+        "落地页",
+        "品牌"
+      ]
+    },
+    {
+      "id": "testimonial",
+      "category": "landing",
+      "categoryName": "落地页",
+      "name": "评价墙",
+      "en": "Testimonial Wall",
+      "scene": "用户评价瀑布流卡片墙，带头像、星级和出处。",
+      "params": "三列错落，入场交错 80ms，悬停浮起 4px。",
+      "prompt": "做一个评价墙：评价卡片三列错落排布，每张含头像、昵称、星级和一句话评价，入场交错延迟 80ms，悬停浮起 4px。移动端变单列，评价长短不一形成瀑布感。",
+      "tags": [
+        "落地页",
+        "评价"
+      ]
+    },
+    {
+      "id": "ticker",
+      "category": "data",
+      "categoryName": "数据",
+      "name": "数字里程表",
+      "en": "Number Ticker",
+      "scene": "数字像里程表一样逐位滚动到目标值。",
+      "params": "每位滚动约 900ms 错峰 80ms，等宽数字不抖动。",
+      "prompt": "做一个数字里程表：数字变化时每一位像里程表滚轮一样滚动到新值，单 位约 900ms、逐位错峰 80ms。等宽数字防抖动，千分位分隔符固定不滚。",
+      "tags": [
+        "数字",
+        "动效"
+      ]
+    },
+    {
+      "id": "textreveal",
+      "category": "landing",
+      "categoryName": "落地页",
+      "name": "逐词显现",
+      "en": "Text Reveal",
+      "scene": "一句话逐词淡入上浮，重点词最后点亮。",
+      "params": "每词延迟 90ms，上浮 10px 淡入约 450ms，重点词变主题色。",
+      "prompt": "做一个逐词显现文本：一句话拆成词依次淡入并上浮 10px，每词延迟 90ms、单词约 450ms，重点词最后变主题色点亮。只播一次，prefers-reduced-motion 时直接显示全文。",
+      "tags": [
+        "文字",
+        "入场"
+      ]
+    },
+    {
+      "id": "gridbg",
+      "category": "landing",
+      "categoryName": "落地页",
+      "name": "网格背景",
+      "en": "Grid Background",
+      "scene": "细线网格缓慢漂移，边缘渐隐，衬托内容。",
+      "params": "网格 44px，漂移一圈约 24s，径向遮罩边缘消失。",
+      "prompt": "做一个网格背景：44px 细线网格铺满区块，缓慢匀速漂移一圈约 24 秒，径向遮罩让边缘渐隐。线条极淡不抢内容，内容层在网格之上，移动端可静态。",
+      "tags": [
+        "背景",
+        "落地页"
+      ]
+    },
+    {
+      "id": "kbd",
+      "category": "form",
+      "categoryName": "表单",
+      "name": "快捷键徽标",
+      "en": "Kbd",
+      "scene": "键盘按键小徽标，组合键用加号连接。",
+      "params": "底边加厚 2px 模拟键帽，按下时下沉 1px。",
+      "prompt": "做一个快捷键徽标：按键名装进小徽标，底边加厚 2px 模拟键帽立体感，组合键用加号连接。真实按下对应键时徽标下沉 1px 并变色，松开恢复。",
+      "tags": [
+        "键盘",
+        "徽标"
+      ]
+    },
+    {
+      "id": "numberinput",
+      "category": "form",
+      "categoryName": "表单",
+      "name": "数字步进器",
+      "en": "Number Input",
+      "scene": "减号、数字、加号，步进带边界和长按连加。",
+      "params": "步进数字跳动 200ms，到边界按钮禁用，长按 400ms 后连加。",
+      "prompt": "做一个数字步进器：减号按钮、居中数字、加号按钮，步进时数字跳动约 200ms。到上下限对应按钮禁用变淡，长按 400ms 后开始连加且加速。支持直接输入并校验范围。",
+      "tags": [
+        "表单",
+        "数字"
+      ]
+    },
+    {
+      "id": "msgactions",
+      "category": "ai",
+      "categoryName": "AI",
+      "name": "消息操作条",
+      "en": "Message Actions",
+      "scene": "AI 回答下方安静的操作条：复制、点赞、重新生成。",
+      "params": "默认半透明，悬停消息时全显约 200ms，复制后变对勾。",
+      "prompt": "做一个 AI 消息操作条：回答下方一排小图标按钮（复制、点赞、点踩、重新生成），默认半透明，悬停消息时约 200ms 全显。复制后变对勾反馈，点赞点踩互斥。",
+      "tags": [
+        "AI",
+        "消息"
+      ]
+    },
+    {
+      "id": "beforeafter",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "改版前后对比卡",
+      "en": "Before / After Card",
+      "scene": "案例页、功能说明与 AI 改写结果展示：默认看优化后，点一下看优化前，感受反差。",
+      "params": "默认展示优化后，分段开关切换约 240ms 淡入；对比容器固定高度，切换不跳动；左右箭头循环切换案例。",
+      "prompt": "做一个改版前后对比卡：标题行右侧放「优化前 / 优化后」分段开关，默认选中优化后。点击切换时内容约 240ms 淡入淡出，对比容器固定高度（按较长一版预留），切换时页面不跳动。卡片两侧有左右箭头循环切换多个案例，切换时标题和内容一起更新、开关状态保持。优化前文案故意冗长啰嗦，优化后一句话说清，反差要一眼可见。",
+      "tags": [
+        "卡片",
+        "对比",
+        "案例"
+      ]
+    },
+    {
+      "id": "changelogcard",
+      "category": "data",
+      "categoryName": "数据",
+      "name": "版本更新日志卡",
+      "en": "Changelog Card",
+      "scene": "产品更新页与官网日志：日期、版本号、标题和重点条目一卡说清。",
+      "params": "版本号用等宽字体徽章，日期 tabular-nums 垂直对齐；每条只写用户有感知的变化，最多列 3 到 5 条重点。",
+      "prompt": "做一个版本更新日志卡：左侧日期列（等宽数字、垂直对齐），右侧版本号徽章（等宽字体、浅色底）+ 更新标题，下面 3 到 5 条重点用圆点列表。每条只写用户能感知到的变化，不堆砌技术提交记录，不写长篇流水账。卡片白底细边框，条目间留白均匀。",
+      "tags": [
+        "数据",
+        "日志",
+        "版本"
+      ]
+    },
+    {
+      "id": "dock",
+      "category": "nav",
+      "categoryName": "导航",
+      "name": "悬浮灵动工具坞",
+      "en": "Floating Dock",
+      "scene": "编辑器与预览页的上下文操作条：需要时浮现，不常驻遮挡内容。",
+      "params": "按钮控制在 3 到 5 个，最右侧放唯一主操作；底部留 20 到 24px 安全边距，柔和阴影拉开层次，浮现约 280ms 上移淡入。",
+      "prompt": "做一个悬浮灵动工具坞：胶囊形工具条悬浮在内容底部居中，距底 20 到 24px，柔和大阴影。里面 3 到 5 个按钮，最右侧是唯一主操作（实色），其余为文字按钮，选中态浅灰底。仅在需要上下文操作时以约 280ms 上移淡入浮现，不常驻遮挡内容。",
+      "tags": [
+        "导航",
+        "工具栏",
+        "悬浮"
+      ]
+    },
+    {
+      "id": "contextchips",
+      "category": "ai",
+      "categoryName": "AI",
+      "name": "上下文引用胶囊条",
+      "en": "Context Chips",
+      "scene": "AI 输入框上方显性展示引用了哪些文件，减少「AI 到底看没看这份文件」的猜疑。",
+      "params": "每个胶囊带类型色点 + 文件名 + × 移除；超过 4 个自动换行，不挤压输入框高度；添加入口用虚线胶囊。",
+      "prompt": "做一个上下文引用胶囊条：AI 输入框上方一排胶囊，每个胶囊含类型色点、文件名和 × 移除按钮，末尾是虚线描边的「+ 添加上下文」入口。超过 4 个胶囊自动换行，容器高度随行数增长但不挤压输入框。移除胶囊时约 200ms 缩小淡出，其余胶囊平滑补位。",
+      "tags": [
+        "AI",
+        "输入",
+        "引用"
+      ]
+    },
+    {
+      "id": "thinkingfold",
+      "category": "ai",
+      "categoryName": "AI",
+      "name": "AI 思考链折叠卡",
+      "en": "Thinking Fold Card",
+      "scene": "AI 回答前的思考过程：生成时展开看进展，完成后收起只留摘要。",
+      "params": "完成后默认收起，只保留「已思考 X 秒」摘要行；生成中实时展开最后一步；思考内容用弱化次级字色，与正式回答拉开层级；展开收起约 300ms 高度动画。",
+      "prompt": "做一个 AI 思考链折叠卡：顶部摘要行（状态色点 + 「已完成深度思考 · 用时 X 秒」+ 右侧展开/收起），下方编号步骤列表。生成过程中实时展开并滚动到最后一步，完成后默认收起只留摘要行。思考内容用弱化次级字色和较小字号，与最终正式回答拉开层级。展开收起用约 300ms 高度动画，不跳动。",
+      "tags": [
+        "AI",
+        "思考",
+        "折叠"
+      ]
+    },
+    {
+      "id": "filterbar",
+      "category": "nav",
+      "categoryName": "导航",
+      "name": "筛选工具栏",
+      "en": "Filter Toolbar",
+      "scene": "列表页顶部：状态筛选、搜索和新建一排搞定。",
+      "params": "状态筛选项 4 到 5 个以内，超过改下拉框；所有控件高度对齐同一基准线（30 到 34px）；主操作放最右侧，整条只有一个主色按钮。",
+      "prompt": "做一个筛选工具栏：左侧分段筛选（全部带计数 + 3 到 4 个状态项，选中态白底投影），右侧搜索框 + 唯一主色「新建」按钮。所有控件高度统一 30 到 34px 对齐同一基准线。筛选项超过 5 个时改用下拉框，不要硬挤。切换筛选时列表内容淡入更新，计数同步。",
+      "tags": [
+        "导航",
+        "筛选",
+        "工具栏"
+      ]
+    },
+    {
+      "id": "bento",
+      "category": "landing",
+      "categoryName": "落地页",
+      "name": "Bento 特性网格",
+      "en": "Bento Feature Grid",
+      "scene": "落地页特性区：左侧大卡放核心卖点，右侧小卡放数据和轻量亮点。",
+      "params": "每张卡只讲一件事，标题不超过 8 个字；统一圆角和 1px 描边，靠留白和大小比例做节奏；悬停轻微上浮约 200ms。",
+      "prompt": "做一个 Bento 特性网格：左侧大卡放核心卖点（小标签 + 大标题 + 一句说明 + 一个细节块），右侧上下两张小卡分别放数据亮点和轻量功能。每张卡只讲一件事，标题不超过 8 个字。统一圆角与 1px 描边，浅灰底，靠留白和大小比例做节奏，不用渐变堆砌。悬停时卡片约 200ms 轻微上浮。",
+      "tags": [
+        "落地页",
+        "网格",
+        "特性"
+      ]
+    },
+    {
+      "id": "pricingcards",
+      "category": "landing",
+      "categoryName": "落地页",
+      "name": "定价卡",
+      "en": "Pricing Cards",
+      "scene": "落地页定价区：三档并排，推荐档一眼突出。",
+      "params": "推荐档用主色描边 + 角标突出，其余档保持中性；每档 3 到 5 条权益按重要性排序；价格数字最大，单位和周期缩小变灰。",
+      "prompt": "做一组三档定价卡：每档含档位名、大号价格（单位和周期缩小变灰）、3 到 5 条权益（按重要性排序）和行动按钮。推荐档用主色 2px 描边 + 顶部角标（如「最受欢迎」）+ 实色按钮突出，其余档中性描边 + 描边按钮。三卡等高对齐，悬停轻微上浮。",
+      "tags": [
+        "落地页",
+        "定价",
+        "卡片"
+      ]
+    },
+    {
+      "id": "kpicards",
+      "category": "data",
+      "categoryName": "数据",
+      "name": "数据指标卡",
+      "en": "KPI Cards",
+      "scene": "数据看板顶部：关键指标一排扫完，涨跌一眼分清。",
+      "params": "指标名在上、数值最大、趋势在下；趋势同时用颜色和箭头表达，不只靠颜色；注明对比周期（环比/同比/较昨日）。",
+      "prompt": "做一排数据指标卡：每张卡指标名在上（小字灰）、数值最大（等宽数字）、趋势在下。趋势同时用颜色和上下箭头表达涨跌，不只靠颜色；持平用灰字。注明对比周期，如「环比」「较昨日」。卡片白底细边框，数值变化时数字滚动更新。",
+      "tags": [
+        "数据",
+        "指标",
+        "看板"
+      ]
+    },
+    {
+      "id": "undobar",
+      "category": "modal",
+      "categoryName": "弹窗",
+      "name": "可撤销提示条",
+      "en": "Undo Toast",
+      "scene": "删除等常规操作后：先执行再给撤销，不用弹窗打断。",
+      "params": "常规删除优先走废纸篓 + 撤销，减少确认弹窗打断；撤销按钮主色高亮一眼可点；明确写出操作对象名称；停留约 5 秒。",
+      "prompt": "做一个可撤销提示条：操作完成后底部居中浮现胶囊提示（状态色点 + 「已移到废纸篓『对象名称』」+ 主色高亮的撤销按钮），约 5 秒后淡出。明确写出操作对象名称，让用户知道撤销的是什么。常规删除优先走废纸篓配撤销，减少确认弹窗打断；只有不可逆操作才用确认弹窗。",
+      "tags": [
+        "弹窗",
+        "撤销",
+        "提示"
+      ]
+    },
+    {
+      "id": "agentsteps",
+      "category": "ai",
+      "categoryName": "AI",
+      "name": "Agent 执行步骤",
+      "en": "Agent Steps",
+      "scene": "Agent 干活过程透明化：每步在做什么、做到哪了、哪步需要你点头。",
+      "params": "每一步写清对象和数量；已完成/进行中/待执行三态视觉分明；对外发送、删除、付款等操作必须停下来等确认；随时可暂停或取消。",
+      "prompt": "做一个 Agent 执行步骤卡：标题写当前任务，步骤列表每步写清对象和数量（如「读取 CRM 中本周的 126 条订单」）。已完成打勾、进行中转圈加「进行中」标注、待执行灰显，三态视觉分明。涉及对外发送、删除、付款的步骤必须停下来，底部出现确认条（说明影响范围 + 先预览 + 确认按钮），随时可以暂停或取消。",
+      "tags": [
+        "AI",
+        "Agent",
+        "步骤"
+      ]
+    },
+    {
+      "id": "airesult",
+      "category": "ai",
+      "categoryName": "AI",
+      "name": "AI 结果卡",
+      "en": "AI Result Card",
+      "scene": "AI 分析结论的呈现：结论先行、依据可查、反馈可给。",
+      "params": "结论先行，数字和依据放在同一段；引用来源可点击指向原始数据；必须有重新生成、复制和反馈操作；底部提示内容由 AI 生成。",
+      "prompt": "做一个 AI 结果卡：顶部标识（图标 + 「AI 助手 · 用时 X 秒」），正文结论先行，数字和依据放在同一段。引用来源做成可点击小标签（如「[1] 季度经营报表」）指向原始数据。底部操作行含重新生成、复制、有用/没用反馈，右侧小字提示「内容由 AI 生成，请核对关键数据」。",
+      "tags": [
+        "AI",
+        "结果",
+        "引用"
+      ]
+    },
+    {
+      "id": "aiinput",
+      "category": "ai",
+      "categoryName": "AI",
+      "name": "AI 输入框",
+      "en": "AI Prompt Input",
+      "scene": "AI 产品的主输入区：描述需求、加附件、选模型、一键发送。",
+      "params": "占位文案给具体例子不写空话；附件和已加文件在框内左下；模型选择和发送按钮在右下，发送为唯一实色；框下放 3 个示例胶囊降低冷启动。",
+      "prompt": "做一个 AI 输入框：大圆角容器内多行输入，占位文案给具体例子（如「描述你想要的页面，比如：一个会员中心，展示等级、积分和权益」）。左下是添加附件按钮和已加文件标签，右下是模型选择 + 实色圆形发送按钮（上箭头）。框下方一排示例胶囊，点击填入输入框。聚焦时边框变主色并带柔和光晕，Enter 发送、Shift+Enter 换行。",
+      "tags": [
+        "AI",
+        "输入",
+        "附件"
+      ]
+    },
+    {
+      "id": "uploadqueue",
+      "category": "form",
+      "categoryName": "表单",
+      "name": "文件拖放上传队列",
+      "en": "Upload Queue",
+      "scene": "拖放区 + 文件队列：每个文件进度、失败、重试一目了然。",
+      "params": "虚线拖放区支持拖入与粘贴；队列行含缩略图、文件名、百分比 + 进度条；失败行红字写明原因并给重试按钮，不整批重来。",
+      "prompt": "做一个文件拖放上传队列：上方虚线拖放区（图标 + 「拖入文件」+ 「也可以直接粘贴」小字），拖入时边框变主色、底色微亮。下方文件队列每行含缩略图、文件名、百分比和细进度条；上传失败的行红字写明原因（如「上传失败，网络中断」）并给重试按钮，只重试该文件不整批重来。进度条动画平滑，不跳变。",
+      "tags": [
+        "表单",
+        "上传",
+        "队列"
+      ]
+    },
+    {
+      "id": "orderconfirm",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "订单确认卡",
+      "en": "Order Confirm Card",
+      "scene": "支付前最后一屏：买什么、优惠多少、合计多少、怎么付，一卡看清。",
+      "params": "商品行含图标、名称、权益小字和原价；优惠行绿色负数；虚线分隔后合计加粗；支付方式行可更换；确认按钮写明金额。",
+      "prompt": "做一个订单确认卡：商品行（图标、名称、权益小字、原价右对齐），虚线分隔，优惠行（名称 + 绿色负数金额），合计行加粗放大。下方支付方式行（渠道图标 + 名称 + 右侧「更换」），底部全宽实色按钮写明金额（如「确认支付 ¥49」）。金额全部等宽数字右对齐，优惠和合计的账要一眼对得上。",
+      "tags": [
+        "卡片",
+        "订单",
+        "支付"
+      ]
+    },
+    {
+      "id": "herocta",
+      "category": "landing",
+      "categoryName": "落地页",
+      "name": "首屏 CTA",
+      "en": "Hero CTA",
+      "scene": "落地页首屏：大标题、副标题、双按钮、信任小字，四件套。",
+      "params": "标题一句话说清结果，副标题补路径；主按钮实色、次按钮描边；按钮下放一行信任小字（无需注册/本地运行/数据不上传）消除顾虑。",
+      "prompt": "做一个首屏 CTA 区：居中大标题一句话说清结果（如「十分钟画出能点的原型」），副标题补实现路径。双按钮并排：主按钮实色写动作（如「免费开始创建」），次按钮描边写低承诺入口（如「看 2 分钟演示」）。按钮下方一行信任小字消除顾虑（如「无需注册 · 本地运行 · 数据不上传」）。入场时标题逐行显现，按钮延迟浮现。",
+      "tags": [
+        "落地页",
+        "首屏",
+        "CTA"
+      ]
+    },
+    {
+      "id": "miniplayer",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "迷你播放器",
+      "en": "Mini Player",
+      "scene": "播客与音频的悬浮播放条：封面、标题、控制、进度一排搞定。",
+      "params": "深色胶囊悬浮，封面圆角小图 + 标题/期数两行；暂停与下一首靠右；底部细进度线贴边走，不占额外高度。",
+      "prompt": "做一个迷你播放器：深色胶囊条悬浮底部，左侧圆角封面小图，中间标题 + 期数/作者两行小字，右侧暂停和下一首按钮。进度用贴在胶囊底边的细线表示，不占额外高度。点击暂停切换为播放图标，进度线平滑推进，可拖动定位。",
+      "tags": [
+        "卡片",
+        "播放器",
+        "音频"
+      ]
+    },
+    {
+      "id": "onboarding",
+      "category": "modal",
+      "categoryName": "弹窗",
+      "name": "引导页轮播",
+      "en": "Onboarding Carousel",
+      "scene": "App 首次打开的三页引导：图、标题、说明、进度点、下一步。",
+      "params": "每页一个卖点，图大字少；右上跳过常驻；进度点当前页拉长；主按钮文案随页变化，末页变「开始使用」；支持滑动切换。",
+      "prompt": "做一个引导页轮播：手机框内每页含大图区、标题和两行说明，每页只讲一个卖点。右上常驻「跳过」，底部进度点（当前页拉长成胶囊），全宽主按钮文案随页变化（下一步 → 开始使用）。支持左右滑动和点按钮切换，页面横向滑动约 320ms，图与文字轻微视差。",
+      "tags": [
+        "弹窗",
+        "引导",
+        "轮播"
+      ]
+    },
+    {
+      "id": "splitcompare",
+      "category": "card",
+      "categoryName": "卡片",
+      "name": "分屏拉杆对比器",
+      "en": "Split Compare Slider",
+      "scene": "改版前后、浅色深色同框对比：拖动拉杆自己看分界。",
+      "params": "左右两版同框裁切，中间圆形拉杆可拖；两侧角标写明版本；拉杆跟手无延迟，松手停在原位；支持触摸。",
+      "prompt": "做一个分屏拉杆对比器：同一容器内左右两版设计同框，右版按拉杆位置裁切显示。中间竖线 + 圆形拉杆手柄（左右箭头图标），拖动跟手无延迟，松手停在原位。两侧顶部角标写明版本（如「改版前 · 浅色经典」「改版后 · 暗夜聚焦」）。支持鼠标和触摸拖动，拉杆范围不超出容器。",
+      "tags": [
+        "卡片",
+        "对比",
+        "拖动"
+      ]
+    },
+    {
+      "id": "pipeline",
+      "category": "data",
+      "categoryName": "数据",
+      "name": "多阶段流水线时间轴",
+      "en": "Pipeline Timeline",
+      "scene": "发布/构建流水线：哪阶段完了、哪阶段在跑、日志在哪看。",
+      "params": "头部写流水线名 + 版本号，右上状态徽章（进行中 2/3）；完成打勾带耗时，进行中高亮成卡并展开等宽日志，待执行灰显。",
+      "prompt": "做一个多阶段流水线时间轴：头部写流水线名和版本号（等宽），右上状态徽章如「进行中 2/3」。阶段列表：已完成绿色打勾 + 右侧耗时，进行中高亮成白卡并展开等宽字体日志行，待执行灰显写「待执行」。新日志逐行追加并自动滚到底，阶段完成时徽章计数同步更新。",
+      "tags": [
+        "数据",
+        "流水线",
+        "日志"
+      ]
+    },
+    {
+      "id": "megamenu",
+      "category": "nav",
+      "categoryName": "导航",
+      "name": "悬浮导航展开菜单",
+      "en": "Mega Menu Nav",
+      "scene": "官网顶栏：悬停展开大菜单，左功能列表右新品卡。",
+      "params": "导航胶囊悬浮，展开面板左列表右预览；列表项图标 + 标题 + 一句说明，悬停高亮带箭头；右侧放新品/更新卡；展开约 240ms 淡入下移。",
+      "prompt": "做一个悬浮导航展开菜单：顶栏胶囊悬浮（Logo、菜单项、搜索快捷键、主按钮），悬停或点击「产品」展开大面板：左侧功能列表（图标 + 标题 + 一句说明，悬停浅灰高亮并出现右箭头），右侧新品预览卡（NEW 徽章 + 缩略图 + 标题 + 查看更新链接）。展开约 240ms 淡入下移，移出面板自动收起。",
+      "tags": [
+        "导航",
+        "菜单",
+        "官网"
+      ]
+    },
+    {
+      "id": "dampeddial",
+      "category": "motion",
+      "categoryName": "动效",
+      "name": "阻尼刻度拨盘滑块",
+      "en": "Damped Dial Slider",
+      "scene": "音量、亮度、金额等连续调节，要有物理阻尼感。",
+      "params": "刻度吸附带阻尼，松手回弹约 380ms；当前值大号等宽显示，刻度线逐格高亮。",
+      "prompt": "做一个阻尼刻度拨盘滑块动效：刻度吸附带阻尼，松手回弹约 380ms；当前值大号等宽显示，刻度线逐格高亮。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "id": "strikecheck",
+      "category": "motion",
+      "categoryName": "动效",
+      "name": "步骤勾选删除线",
+      "en": "Strike Check Steps",
+      "scene": "任务清单勾选完成时的满足感反馈。",
+      "params": "勾选后删除线从左划过约 320ms，文字变灰，圆圈变实色打勾；取消勾选反向收回。",
+      "prompt": "做一个步骤勾选删除线动效：勾选后删除线从左划过约 320ms，文字变灰，圆圈变实色打勾；取消勾选反向收回。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "id": "ticketpop",
+      "category": "motion",
+      "categoryName": "动效",
+      "name": "滑动票券弹出",
+      "en": "Ticket Slide Pop",
+      "scene": "领券、票据、优惠码发放时刻。",
+      "params": "票券从卡片下方滑出上弹约 480ms，齿孔虚线分隔，金额数字滚动到位。",
+      "prompt": "做一个滑动票券弹出动效：票券从卡片下方滑出上弹约 480ms，齿孔虚线分隔，金额数字滚动到位。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "id": "pullrefresh",
+      "category": "motion",
+      "categoryName": "动效",
+      "name": "下拉弹性刷新",
+      "en": "Pull to Refresh",
+      "scene": "移动端列表下拉刷新。",
+      "params": "下拉超过 64px 触发，橡皮筋阻尼，松手回弹；刷新中转圈，完成后提示条浮现。",
+      "prompt": "做一个下拉弹性刷新动效：下拉超过 64px 触发，橡皮筋阻尼，松手回弹；刷新中转圈，完成后提示条浮现。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "id": "dynamicisland",
+      "category": "motion",
+      "categoryName": "动效",
+      "name": "灵动岛展开",
+      "en": "Dynamic Island",
+      "scene": "状态变化的胶囊通知：播放、计时、来电。",
+      "params": "胶囊宽度弹性展开约 420ms 弹簧，内容淡入；收起时先淡出内容再缩回。",
+      "prompt": "做一个灵动岛展开动效：胶囊宽度弹性展开约 420ms 弹簧，内容淡入；收起时先淡出内容再缩回。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "id": "blurtext",
+      "category": "motion",
+      "categoryName": "动效",
+      "name": "文字模糊浮现",
+      "en": "Blur Text Reveal",
+      "scene": "标题入场：从模糊到清晰逐词浮现。",
+      "params": "每词 blur 8px→0 + 上移 10px，逐词延迟 60ms，总时长控制在 1 秒内。",
+      "prompt": "做一个文字模糊浮现动效：每词 blur 8px→0 + 上移 10px，逐词延迟 60ms，总时长控制在 1 秒内。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "id": "cardstack",
+      "category": "motion",
+      "categoryName": "动效",
+      "name": "可拖拽层叠卡片组",
+      "en": "Draggable Card Stack",
+      "scene": "卡片堆叠浏览：拖走顶卡看下一张。",
+      "params": "顶卡可拖拽，拖过 90px 飞出并露出下一张；未过阈值弹簧回位；底层卡缩放 0.95/0.9。",
+      "prompt": "做一个可拖拽层叠卡片组动效：顶卡可拖拽，拖过 90px 飞出并露出下一张；未过阈值弹簧回位；底层卡缩放 0.95/0.9。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "id": "cardfan",
+      "category": "motion",
+      "categoryName": "动效",
+      "name": "卡片扇形展开",
+      "en": "Card Fan Spread",
+      "scene": "多卡并排预览，悬停扇形展开。",
+      "params": "默认叠放微旋转，悬停时以底部为轴扇形展开约 380ms，每张间隔 7°。",
+      "prompt": "做一个卡片扇形展开动效：默认叠放微旋转，悬停时以底部为轴扇形展开约 380ms，每张间隔 7°。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "id": "confetti",
+      "category": "motion",
+      "categoryName": "动效",
+      "name": "礼花粒子庆祝",
+      "en": "Confetti Burst",
+      "scene": "达成、支付成功、解锁时刻的庆祝。",
+      "params": "点击触发 60 片粒子爆开，随机旋转下落约 1.4s；只在真成功时放，不滥用。",
+      "prompt": "做一个礼花粒子庆祝动效：点击触发 60 片粒子爆开，随机旋转下落约 1.4s；只在真成功时放，不滥用。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "id": "dockwave",
+      "category": "motion",
+      "categoryName": "动效",
+      "name": "磁吸图标波浪放大",
+      "en": "Dock Wave Icons",
+      "scene": "工具栏图标悬停波浪放大，如 macOS Dock。",
+      "params": "悬停图标放大 1.5 倍，相邻 1.25 倍，再邻 1.1 倍，过渡约 180ms。",
+      "prompt": "做一个磁吸图标波浪放大动效：悬停图标放大 1.5 倍，相邻 1.25 倍，再邻 1.1 倍，过渡约 180ms。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "id": "glowborder",
+      "category": "motion",
+      "categoryName": "动效",
+      "name": "流光渐变描边",
+      "en": "Glow Border",
+      "scene": "强调卡片、AI 入口的流光边框。",
+      "params": "描边渐变旋转流动 3s 一圈，光晕柔和不刺眼；内容区保持纯色可读。",
+      "prompt": "做一个流光渐变描边动效：描边渐变旋转流动 3s 一圈，光晕柔和不刺眼；内容区保持纯色可读。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "id": "copymorph",
+      "category": "motion",
+      "categoryName": "动效",
+      "name": "复制成功图标变形",
+      "en": "Copy Morph Icon",
+      "scene": "复制按钮的图标变形反馈。",
+      "params": "点击后复制图标变形为对勾约 260ms，1.6s 后变回；不弹 Toast 打断。",
+      "prompt": "做一个复制成功图标变形动效：点击后复制图标变形为对勾约 260ms，1.6s 后变回；不弹 Toast 打断。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "id": "benefitcheck",
+      "category": "motion",
+      "categoryName": "动效",
+      "name": "权益清单逐项打勾",
+      "en": "Benefit Checklist",
+      "scene": "付费权益、开通成功的逐项确认。",
+      "params": "条目逐项出现，每项延迟 140ms，对勾描线约 300ms，全部完成轻微放大。",
+      "prompt": "做一个权益清单逐项打勾动效：条目逐项出现，每项延迟 140ms，对勾描线约 300ms，全部完成轻微放大。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "id": "bellbadge",
+      "category": "motion",
+      "categoryName": "动效",
+      "name": "通知铃铛角标弹跳",
+      "en": "Bell Badge Bounce",
+      "scene": "新通知到达时铃铛与角标的提醒。",
+      "params": "铃铛摇摆约 600ms，角标数字弹跳放大 1.3 倍回落；只提醒一次不持续晃。",
+      "prompt": "做一个通知铃铛角标弹跳动效：铃铛摇摆约 600ms，角标数字弹跳放大 1.3 倍回落；只提醒一次不持续晃。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "id": "swipedelete",
+      "category": "motion",
+      "categoryName": "动效",
+      "name": "左滑删除",
+      "en": "Swipe to Delete",
+      "scene": "移动端列表项左滑露出删除。",
+      "params": "左滑跟手露出红色删除区，滑过 72px 松手吸附展开；点删除行高收起约 300ms。",
+      "prompt": "做一个左滑删除动效：左滑跟手露出红色删除区，滑过 72px 松手吸附展开；点删除行高收起约 300ms。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "id": "segmented",
+      "category": "motion",
+      "categoryName": "动效",
+      "name": "分段滑块切换",
+      "en": "Segmented Control",
+      "scene": "二选一/三选一的模式切换。",
+      "params": "选中滑块弹簧滑动约 340ms，文字颜色同步过渡；选项不超过 4 个。",
+      "prompt": "做一个分段滑块切换动效：选中滑块弹簧滑动约 340ms，文字颜色同步过渡；选项不超过 4 个。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "id": "shinetext",
+      "category": "motion",
+      "categoryName": "动效",
+      "name": "高光文字扫过",
+      "en": "Shine Text Sweep",
+      "scene": "标题关键词的高光扫过强调。",
+      "params": "高光带斜向扫过约 900ms，每 3.5s 一次；只扫关键词，不整段闪。",
+      "prompt": "做一个高光文字扫过动效：高光带斜向扫过约 900ms，每 3.5s 一次；只扫关键词，不整段闪。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "id": "pulseonline",
+      "category": "motion",
+      "categoryName": "动效",
+      "name": "实时在线脉冲指示",
+      "en": "Online Pulse",
+      "scene": "在线状态、实时连接指示。",
+      "params": "绿点外扩脉冲环约 1.8s 一圈，透明度渐隐；离线变灰停脉冲。",
+      "prompt": "做一个实时在线脉冲指示动效：绿点外扩脉冲环约 1.8s 一圈，透明度渐隐；离线变灰停脉冲。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "id": "voiceorb",
+      "category": "motion",
+      "categoryName": "动效",
+      "name": "AI 语音聆听光球",
+      "en": "Voice Orb",
+      "scene": "AI 语音输入的聆听状态可视化。",
+      "params": "光球随音量呼吸缩放，渐变流动；聆听时波纹外扩，静默时收小。",
+      "prompt": "做一个AI 语音聆听光球动效：光球随音量呼吸缩放，渐变流动；聆听时波纹外扩，静默时收小。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "id": "holdconfirm",
+      "category": "motion",
+      "categoryName": "动效",
+      "name": "长按蓄力确认",
+      "en": "Hold to Confirm",
+      "scene": "危险或重要操作的长按确认，防误触。",
+      "params": "长按 900ms 进度环蓄满触发，松手进度快速回退；蓄力中按钮微缩。",
+      "prompt": "做一个长按蓄力确认动效：长按 900ms 进度环蓄满触发，松手进度快速回退；蓄力中按钮微缩。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。",
+      "tags": [
+        "动效"
+      ]
+    },
+    {
+      "id": "themetoggle",
+      "category": "motion",
+      "categoryName": "动效",
+      "name": "昼夜主题丝滑切换",
+      "en": "Theme Toggle",
+      "scene": "深浅色主题切换的过渡。",
+      "params": "切换时全卡颜色过渡约 450ms，太阳/月亮图标旋转变形；不闪白。",
+      "prompt": "做一个昼夜主题丝滑切换动效：切换时全卡颜色过渡约 450ms，太阳/月亮图标旋转变形；不闪白。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。",
+      "tags": [
+        "动效"
+      ]
+    }
+  ]
+}

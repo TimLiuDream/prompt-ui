@@ -141,3 +141,16 @@ src/
 - 定价卡 / 数据指标卡 / 可撤销提示条 / Agent 执行步骤 / AI 结果卡 / AI 输入框（同源 SpaceDesign 截图抽象；命令面板与空状态已有，未重复收）。
 - 文件拖放上传队列 / 订单确认卡 / 首屏 CTA / 迷你播放器 / 引导页轮播 / 分屏拉杆对比器 / 多阶段流水线时间轴 / 悬浮导航展开菜单（同源截图抽象；对话气泡、头像组、验证码、底部弹层已有，未重复收）。
 - 动效分类 21 个（源于 SpaceDesign 设计元素动效页 39 个清单，去重后补齐：阻尼刻度拨盘/步骤勾选删除线/滑动票券/下拉刷新/灵动岛/文字模糊浮现/层叠卡片/卡片扇形/礼花/磁吸波浪/流光描边/复制变形/权益打勾/铃铛角标/左滑删除/分段滑块/高光扫过/在线脉冲/语音光球/长按蓄力/昼夜切换），分类扩到 10 个。
+
+## 给 AI 用（机器可读索引）
+
+不用爬页面，AI 直接读这两个文件就能选组件：
+
+- `https://prompt-ui-phi.vercel.app/llms.txt` — 用法说明 + 分类索引 + 全部组件清单（名称 · 适用场景）
+- `https://prompt-ui-phi.vercel.app/components.json` — 全量结构化清单：每个组件的 `scene`（适用场景）、`params`（手感参数）、`prompt`（执行指令，`{{占位符}}` 替换后执行）、`tags`
+
+在你的 AI 编程工具规则文件（AGENTS.md / CLAUDE.md / .cursorrules）里加一句即可：
+
+> 做 UI 前先读 https://prompt-ui-phi.vercel.app/llms.txt，按场景匹配组件，执行对应 Prompt，参数不要改。
+
+两个文件由 `scripts/gen-manifest.mjs` 从 `src/data/components.ts` 自动生成（已挂进 `npm run build`），加组件后自动更新。
