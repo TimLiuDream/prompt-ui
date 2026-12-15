@@ -1,4 +1,4 @@
-export type CategoryId = 'button' | 'card' | 'nav' | 'form' | 'modal' | 'loading'
+export type CategoryId = 'button' | 'card' | 'nav' | 'form' | 'modal' | 'loading' | 'ai' | 'landing' | 'data'
 
 export interface Category {
   id: CategoryId
@@ -9,12 +9,15 @@ export interface Category {
 }
 
 export const CATEGORIES: Category[] = [
-  { id: 'button', name: '按钮', en: 'Buttons', blurb: '磁吸、波纹、液态玻璃等 11 个' },
+  { id: 'button', name: '按钮', en: 'Buttons', blurb: '磁吸、波纹、液态玻璃' },
   { id: 'card', name: '卡片', en: 'Cards', blurb: '支付成功、成就解锁、人物卡片等' },
   { id: 'nav', name: '导航', en: 'Navigation', blurb: '滑动标签页，指示器弹簧跟随' },
   { id: 'form', name: '表单', en: 'Forms', blurb: '心情选择器、校验抖动' },
   { id: 'modal', name: '弹窗', en: 'Modals', blurb: '弹簧弹窗、Toast、底部弹层' },
   { id: 'loading', name: '加载', en: 'Loading', blurb: '骨架屏、进度环、打字指示器' },
+  { id: 'ai', name: 'AI', en: 'AI', blurb: 'Agent 轨迹、决策收件箱、思考中' },
+  { id: 'landing', name: '落地页', en: 'Landing', blurb: '视差 Hero、定价表、大字页脚' },
+  { id: 'data', name: '数据', en: 'Data', blurb: '图表、排行榜、资产净值' },
 ]
 
 export interface ComponentItem {
@@ -165,7 +168,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'counter',
-    cat: 'card',
+    cat: 'data',
     name: '数字滚动',
     en: 'Number Counter',
     scene: '余额、数据从 0 滚到目标值，先快后慢收尾。仪表盘、钱包、数据卡片。',
@@ -189,7 +192,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'chart',
-    cat: 'card',
+    cat: 'data',
     name: '图表描线',
     en: 'Chart Draw',
     scene: '折线一笔画出来，面积随后淡入。数据卡片、趋势图入场。',
@@ -261,7 +264,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'typing',
-    cat: 'loading',
+    cat: 'ai',
     name: '打字指示器',
     en: 'Typing Indicator',
     scene: '对方正在输入时，三个点轮流跳。聊天、AI 对话等待回复。',
@@ -345,7 +348,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'bubble',
-    cat: 'card',
+    cat: 'ai',
     name: '消息气泡入场',
     en: 'Message Bubble',
     scene: '新消息从下方弹进来，生成中时有一道微光扫过。聊天、AI 流式回复。',
@@ -357,7 +360,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'points',
-    cat: 'card',
+    cat: 'data',
     name: '积分目标卡',
     en: 'Points Goal Card',
     scene: '大数字积分 + 距离目标还差多少，进度条一目了然。积分系统、会员等级、攒钱目标。',
@@ -381,7 +384,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'moodcal',
-    cat: 'card',
+    cat: 'data',
     name: '心情日历',
     en: 'Mood Calendar',
     scene: '一个月的心情一格一脸，点哪天看哪天。日记、打卡、情绪记录。',
@@ -393,7 +396,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'donut',
-    cat: 'card',
+    cat: 'data',
     name: '环形占比图',
     en: 'Donut Chart',
     scene: '几段弧拼成一个环，中间写总数，旁边图例。占比分布、数据概览。',
@@ -405,7 +408,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'streak',
-    cat: 'card',
+    cat: 'data',
     name: '连胜打卡',
     en: 'Streak Tracker',
     scene: '火焰加天数，一周圆点打满，离下一个里程碑还差几天。习惯、学习、运动打卡。',
@@ -609,7 +612,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'stream',
-    cat: 'loading',
+    cat: 'ai',
     name: '流式输出',
     en: 'Stream Output',
     scene: 'AI 回答逐字蹦出来，带闪烁光标，可随时停止。AI 对话、生成工具。',
@@ -645,7 +648,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'timetable',
-    cat: 'card',
+    cat: 'data',
     name: '课表网格',
     en: 'Timetable Grid',
     scene: '一周课表，今天整列高亮，当前节次打点。学校、排班、课程表。',
@@ -657,7 +660,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'leaderboard',
-    cat: 'card',
+    cat: 'data',
     name: '积分排行榜',
     en: 'Leaderboard',
     scene: '前三名领奖台，后面列表跟上，分数变化有动静。积分、竞赛、活动。',
@@ -717,7 +720,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'datatable',
-    cat: 'card',
+    cat: 'data',
     name: '数据表格',
     en: 'Data Table',
     scene: '点表头排序，状态是小药丸，行 hover 有底色。后台、名单、成绩。',
@@ -741,7 +744,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'networth',
-    cat: 'card',
+    cat: 'data',
     name: '资产净值卡',
     en: 'Net Worth Card',
     scene: '大数字滚动到净值，旁边涨跌小药丸和迷你走势。财务看板、资产总览。',
@@ -753,7 +756,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'cashflow',
-    cat: 'card',
+    cat: 'data',
     name: '现金流柱状图',
     en: 'Cashflow Bars',
     scene: '每月收入支出成对柱子，hover 看具体数。记账、经营报表。',
@@ -777,7 +780,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'riskgauge',
-    cat: 'card',
+    cat: 'data',
     name: '风险评分仪表',
     en: 'Risk Gauge',
     scene: '半圆仪表指针扫到分数，四维小条展开。风控、健康度、评分。',
@@ -813,7 +816,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'serverstatus',
-    cat: 'card',
+    cat: 'data',
     name: '服务器状态',
     en: 'Server Status',
     scene: 'CPU 内存小条实时跳动，进程绿点一排。运维面板、监控。',
@@ -837,7 +840,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'parallax',
-    cat: 'card',
+    cat: 'landing',
     name: '视差 Hero',
     en: 'Parallax Hero',
     scene: '鼠标移动，前后景以不同速度漂移，标题立体起来。落地页首屏。',
@@ -849,7 +852,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'reveallines',
-    cat: 'card',
+    cat: 'landing',
     name: '逐行显现标题',
     en: 'Line Reveal',
     scene: '大标题一行行从遮罩里升起来，像电影字幕。落地页、宣言区。',
@@ -861,7 +864,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'pricingtable',
-    cat: 'card',
+    cat: 'landing',
     name: '定价表切换',
     en: 'Pricing Toggle',
     scene: '月付/年付一拨，价格滚动变化，推荐档突出。定价页、订阅。',
@@ -873,7 +876,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'bigfooter',
-    cat: 'nav',
+    cat: 'landing',
     name: '大字页脚',
     en: 'Big Wordmark Footer',
     scene: '页脚铺满品牌大字，鼠标扫过字母逐个变色。品牌站、落地页收尾。',
@@ -885,7 +888,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'textmarquee',
-    cat: 'nav',
+    cat: 'landing',
     name: '文字跑马灯',
     en: 'Text Marquee',
     scene: '一排描边大字横向滚动，实心空心交替。落地页分隔带、品牌墙。',
@@ -897,7 +900,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'statsrow',
-    cat: 'card',
+    cat: 'landing',
     name: '数据大字排',
     en: 'Stats Row',
     scene: '三个大数字滚到终值，下面小字说明。落地页信任区、年报。',
@@ -921,7 +924,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'imagezoom',
-    cat: 'card',
+    cat: 'landing',
     name: '图片缩放卡',
     en: 'Image Zoom Card',
     scene: 'hover 图片缓放大，标题从底部升起。作品集、案例墙、商品卡。',
@@ -933,7 +936,7 @@ export const ITEMS: ComponentItem[] = [
   },
   {
     id: 'scrollstory',
-    cat: 'nav',
+    cat: 'landing',
     name: '粘性滚动叙事',
     en: 'Sticky Scroll Story',
     scene: '左边步骤滚动激活，右边面板钉住、内容上下浮动切换。产品介绍、功能讲解。',
@@ -942,5 +945,293 @@ export const ITEMS: ComponentItem[] = [
       '做一个粘性滚动叙事区：左侧步骤列表随页面滚动，滚到视口中线附近的步骤自动激活——卡片变白浮起、说明文字展开，其余步骤半透明；右侧面板 sticky 钉住不动，内容随激活步切换并从下方 34px 上浮淡入约 550ms，底部进度点同步。移动端面板钉在顶部、步骤在下方滚动。',
     tags: ['落地页', '产品介绍'],
     accent: '#e85d1f',
+  },
+  {
+    id: 'flip',
+    cat: 'card',
+    name: '布局平滑换位',
+    en: 'Layout FLIP',
+    scene: '列表排序、筛选、增删时元素滑到新位置，而不是瞬间跳变。',
+    params: '换位约 **450ms** 弹簧曲线，缩放补偿防拉伸；新元素淡入上浮 **12px**。',
+    prompt:
+      '做一个布局平滑换位列表：排序或筛选后，每个元素从旧位置平滑滑到新位置约 450ms 带弹簧感，尺寸变化用缩放补偿不拉伸内容；新出现的元素淡入并上浮 12px，消失的先淡出再移除。动画期间不阻塞点击。',
+    tags: ['Motion', '列表'],
+    accent: '#e85d1f',
+  },
+  {
+    id: 'stagger',
+    cat: 'loading',
+    name: '交错波浪入场',
+    en: 'Stagger Wave',
+    scene: '网格/卡片墙入场，从左上到右下像波浪一样依次浮现。',
+    params: '每格延迟 **45ms** 按距离递增，单格上浮 **16px** 淡入约 **500ms**。',
+    prompt:
+      '做一个交错波浪入场网格：卡片按到左上角的距离依次延迟 45ms 入场，每张从下方 16px 上浮淡入约 500ms，形成波浪。只播一次，滚动回顶部不重播；prefers-reduced-motion 时直接显示。',
+    tags: ['Anime.js', '入场'],
+    accent: '#e85d1f',
+  },
+  {
+    id: 'lottie',
+    cat: 'card',
+    name: '矢量动画播放器',
+    en: 'Vector Player',
+    scene: 'Lottie 式矢量动画：可播放、暂停、拖进度、调速，文件比 GIF 小得多。',
+    params: '进度条拖拽实时定位，倍速 **0.5/1/2×**，循环无缝；离屏自动暂停。',
+    prompt:
+      '做一个矢量动画播放器：动画用 SVG 路径变形实现，带播放/暂停、进度条拖拽定位、0.5/1/2 倍速切换，循环播放无跳帧。滚出屏幕自动暂停省电，进度条位置与动画帧严格同步。',
+    tags: ['Lottie', '播放器'],
+    accent: '#e85d1f',
+  },
+  {
+    id: 'canvasdrag',
+    cat: 'form',
+    name: '画布拖拽吸附',
+    en: 'Canvas Drag Snap',
+    scene: 'Konva 式画布：拖图形自由摆放，靠近网格线自动吸附对齐。',
+    params: '吸附阈值 **8px**，吸附时辅助线亮起；拖动跟手无延迟，松手 **150ms** 落定。',
+    prompt:
+      '做一个画布拖拽吸附区：图形可自由拖动，靠近网格线 8px 内自动吸附并亮起对齐辅助线，松手 150ms 内落定。拖动时图形略放大带阴影，超出画布边界自动弹回。',
+    tags: ['Konva', '画布'],
+    accent: '#e85d1f',
+  },
+  {
+    id: 'springfollow',
+    cat: 'card',
+    name: '弹簧跟随数值',
+    en: 'Spring Follow',
+    scene: 'ola 式平滑插值：数值/位置不跳变，用弹簧物理追赶目标。',
+    params: '刚度约 **120**、阻尼约 **14**，追赶带轻微过冲；目标突变也不抖。',
+    prompt:
+      '做一个弹簧跟随数值组件：目标值变化时，显示值用弹簧物理平滑追赶，刚度约 120、阻尼约 14，带轻微过冲后落定。连续快速改目标不抖动不重置，落定后停帧省电。',
+    tags: ['ola', '物理'],
+    accent: '#e85d1f',
+  },
+  {
+    id: 'diagram',
+    cat: 'card',
+    name: '图解描线讲解',
+    en: 'Diagram Draw',
+    scene: 'Manim 式讲解动画：图形和标注按讲述顺序一笔一笔描出来。',
+    params: '每段描线约 **700ms**，标注在描完后 **200ms** 淡入；可重播。',
+    prompt:
+      '做一个图解描线讲解组件：SVG 图形按顺序逐段描线出现，每段约 700ms，文字标注在对应段描完 200ms 后淡入。提供重播按钮；描线用 stroke-dashoffset，线条粗细和颜色全程一致。',
+    tags: ['Manim', '讲解'],
+    accent: '#e85d1f',
+  },
+  {
+    id: 'tilt3d',
+    cat: 'card',
+    name: '3D 倾斜翻转卡',
+    en: '3D Tilt Card',
+    scene: 'Lume 式 3D：卡片随鼠标倾斜带景深，点击翻面看背面。',
+    params: '倾斜上限 **12°**，跟随带 **120ms** 平滑；翻面约 **600ms**，背面不镜像。',
+    prompt:
+      '做一个 3D 倾斜翻转卡：鼠标移动时卡片按位置倾斜，最大 12 度，带 120ms 平滑跟随和移动高光；点击翻面约 600ms，背面内容正常不镜像。鼠标离开平滑回正。',
+    tags: ['3D', '卡片'],
+    accent: '#e85d1f',
+  },
+  {
+    id: 'agenttrace',
+    cat: 'ai',
+    name: 'Agent 运行轨迹',
+    en: 'Agent Trace',
+    scene: 'affectUI 式：AI 每一步工具调用、耗时、状态排成可展开的轨迹。',
+    params: '新步骤滑入约 **300ms**，运行中呼吸点，展开详情约 **250ms**；失败标红可重试。',
+    prompt:
+      '做一个 Agent 运行轨迹组件：每步工具调用一行，含名称、耗时和状态点，运行中呼吸动画，完成打勾，失败标红带重试。点击展开看参数和结果，展开约 250ms；新步骤从下方滑入并自动滚到底。',
+    tags: ['AI', '轨迹'],
+    accent: '#e85d1f',
+  },
+  {
+    id: 'avatarstack', cat: 'card', name: '头像堆叠', en: 'Avatar Stack',
+    scene: '多人协作头像叠排，悬停展开，超出折叠成 +N。', params: '重叠 **10px**，悬停间距展开约 **250ms**，+N 徽标同尺寸。',
+    prompt: '做一个头像堆叠组件：头像依次重叠 10px 排列，悬停时平滑展开间距约 250ms 并显示姓名气泡，超过 5 个折叠为 +N 徽标。每个头像带白色描边区分层级。',
+    tags: ['协作', '头像'], accent: '#e85d1f',
+  },
+  {
+    id: 'breadcrumb', cat: 'nav', name: '面包屑导航', en: 'Breadcrumb',
+    scene: '页面层级路径，可点回上级，当前页加粗不可点。', params: '分隔符淡色，悬停下划线 **150ms**；过长中间折叠为 …。',
+    prompt: '做一个面包屑导航：层级用淡色分隔符连接，上级可点击悬停出下划线，当前页加粗不可点。层级超过 4 级时中间折叠为省略号，点击展开。',
+    tags: ['导航', '层级'], accent: '#e85d1f',
+  },
+  {
+    id: 'codeblock', cat: 'card', name: '代码块', en: 'Code Block',
+    scene: '带语言标签、行号和一键复制的代码展示。', params: '复制反馈 **1.6s** 变对勾；长行横向滚动不换行。',
+    prompt: '做一个代码块组件：深色底、顶部语言标签和复制按钮、左侧行号，代码等宽字体不换行可横滚。点复制后按钮变对勾 1.6 秒再恢复，复制失败要明确提示。',
+    tags: ['代码', '复制'], accent: '#e85d1f',
+  },
+  {
+    id: 'colorpicker', cat: 'form', name: '颜色选择器', en: 'Color Picker',
+    scene: '色块按钮点开选色卡，选中即回填色值。', params: '弹卡上浮 **8px** 淡入约 **200ms**，选中色环标记，色值实时显示。',
+    prompt: '做一个颜色选择器：色块按钮显示当前色和色值，点击弹出选色卡上浮 8px 淡入约 200ms，色板网格点选即回填并关闭，当前色带选中环。点外部或 Esc 关闭。',
+    tags: ['表单', '颜色'], accent: '#e85d1f',
+  },
+  {
+    id: 'commentthread', cat: 'card', name: '评论串', en: 'Comment Thread',
+    scene: '主评论带回复缩进，可点赞、回复展开输入框。', params: '回复缩进 **36px** 带连接线，点赞数跳动 **300ms**，输入框展开约 **250ms**。',
+    prompt: '做一个评论串组件：主评论含头像、昵称、时间和正文，回复缩进 36px 并带竖连接线。点赞爱心填充且数字跳动，点回复在下方展开输入框约 250ms。',
+    tags: ['社交', '评论'], accent: '#e85d1f',
+  },
+  {
+    id: 'decisioninbox', cat: 'ai', name: '决策收件箱', en: 'Decision Inbox',
+    scene: '待拍板事项排队，每条两个快捷答案，选完滑走。', params: '卡片选完向侧滑出约 **350ms**，进度点同步，全部处理完出完成态。',
+    prompt: '做一个决策收件箱：待决策事项一张张排队，每条给两个快捷选项按钮，选完卡片向选择方向滑出约 350ms 并露出下一张，顶部进度同步。全部处理完显示完成状态和撤销入口。',
+    tags: ['AI', '决策'], accent: '#e85d1f',
+  },
+  {
+    id: 'emaildraft', cat: 'ai', name: '邮件草稿确认', en: 'Email Draft',
+    scene: 'AI 写的邮件先给人审：可编辑、发送、丢弃。', params: '编辑区自适应高度，发送后变已发送态 **300ms**，丢弃需二次确认。',
+    prompt: '做一个邮件草稿确认卡：展示收件人、主题和正文，正文可直接编辑，底部发送/丢弃按钮。发送后整卡变已发送状态，丢弃先二次确认，编辑未保存时离开要提醒。',
+    tags: ['AI', '邮件'], accent: '#e85d1f',
+  },
+  {
+    id: 'filtermenu', cat: 'form', name: '筛选菜单', en: 'Filter Menu',
+    scene: '分组复选筛选，已选条件变可移除的标签。', params: '标签增删约 **200ms**，分组可折叠，清除全部一键重置。',
+    prompt: '做一个筛选菜单：按分组列复选条件，分组可折叠，已选条件在顶部变成可点叉移除的标签，增删约 200ms。带清除全部，筛选结果数实时更新。',
+    tags: ['筛选', '表单'], accent: '#e85d1f',
+  },
+  {
+    id: 'hovercard', cat: 'modal', name: '悬停预览卡', en: 'Hover Card',
+    scene: '悬停人名/链接弹出预览卡，移开消失。', params: '延迟 **350ms** 出现防误触，淡入上浮 **6px** 约 **200ms**。',
+    prompt: '做一个悬停预览卡：鼠标停在人名或链接上 350ms 后弹出预览卡，淡入并上浮 6px 约 200ms，移开即消失。卡内可交互时鼠标移入卡片不消失，触屏改为点击。',
+    tags: ['悬停', '预览'], accent: '#e85d1f',
+  },
+  {
+    id: 'notifstack', cat: 'modal', name: '通知堆叠', en: 'Notification Stack',
+    scene: '多条通知叠成一摞，点开扇形展开逐条处理。', params: '堆叠错位 **8px** 缩放递减，展开约 **400ms** 弹簧，单条可划掉。',
+    prompt: '做一个通知堆叠组件：多条通知卡叠放，错位 8px 且逐层缩小，点击扇形展开约 400ms 带弹簧感。每条可单独关闭，全部关完显示空状态。',
+    tags: ['通知', '堆叠'], accent: '#e85d1f',
+  },
+  {
+    id: 'otp', cat: 'form', name: '验证码输入', en: 'OTP Input',
+    scene: '六格验证码，自动跳格、粘贴整串、输错抖动。', params: '跳格即时，填满自动提交；错误抖动 **400ms** 并清空重填。',
+    prompt: '做一个六格验证码输入：输一位自动跳下一格，退格回上一格，粘贴整串自动分发到各格，填满自动提交。输错整组抖动约 400ms 变红并清空，数字键盘唤起。',
+    tags: ['表单', '验证'], accent: '#e85d1f',
+  },
+  {
+    id: 'pagination', cat: 'nav', name: '分页器', en: 'Pagination',
+    scene: '长列表分页，当前页高亮，页码多时省略。', params: '切换约 **200ms**，省略号逻辑：首尾常驻、当前页左右各留一页。',
+    prompt: '做一个分页器：上一页/下一页加页码，当前页实心高亮，切换约 200ms。页数多时用省略号折叠，首尾页常驻，当前页左右各保留一页。禁用态不可点。',
+    tags: ['导航', '列表'], accent: '#e85d1f',
+  },
+  {
+    id: 'profilemenu', cat: 'modal', name: '账户菜单', en: 'Profile Menu',
+    scene: '头像点开账户卡：用户信息、资料完善进度、菜单项。', params: '弹卡上浮 **8px** 淡入约 **200ms**，进度条生长约 **600ms**。',
+    prompt: '做一个账户菜单：点击头像弹出账户卡，含头像、昵称、邮箱、资料完善进度条和菜单项，弹卡上浮 8px 淡入约 200ms，进度条生长约 600ms。点外部关闭，退出登录标红放最后。',
+    tags: ['账户', '菜单'], accent: '#e85d1f',
+  },
+  {
+    id: 'progresstracker', cat: 'card', name: '上手进度清单', en: 'Progress Tracker',
+    scene: '新手任务清单，完成打勾描出，进度条同步涨。', params: '对勾描线约 **350ms**，进度条约 **500ms** 平滑，全部完成出庆祝态。',
+    prompt: '做一个上手进度清单：任务逐条列出，完成的对勾描线画出约 350ms 并划掉文字，顶部进度条约 500ms 平滑增长。全部完成显示庆祝状态，未完成项可点击跳转。',
+    tags: ['新手', '进度'], accent: '#e85d1f',
+  },
+  {
+    id: 'rating', cat: 'form', name: '星级评分', en: 'Rating',
+    scene: '五星评分，悬停预览、点击落定，带文字反馈。', params: '星星放大 **1.2×** 约 **200ms** 逐个点亮，落定后显示对应文案。',
+    prompt: '做一个五星评分：悬停时星星逐个点亮并放大 1.2 倍约 200ms，移开恢复已选值，点击落定并显示对应评价文案。支持半星时点击左半边，键盘左右键可调。',
+    tags: ['表单', '评分'], accent: '#e85d1f',
+  },
+  {
+    id: 'reactionbar', cat: 'card', name: '互动条', en: 'Reaction Bar',
+    scene: '点赞、评论、转发、分享收进一个胶囊条。', params: '点赞粒子迸发，数字滚动 **300ms**，各按钮按压缩放 **0.92**。',
+    prompt: '做一个互动条：点赞、评论、转发、分享四个动作收进一个胶囊条，点赞爱心填充加粒子迸发、数字滚动更新，按压时按钮缩放 0.92。已点状态保持，分享点后变已复制。',
+    tags: ['社交', '互动'], accent: '#e85d1f',
+  },
+  {
+    id: 'smartrec', cat: 'ai', name: '智能推荐卡', en: 'Smart Recommendation',
+    scene: 'AI 建议带置信度，可换备选，采纳后可撤销。', params: '置信度条约 **700ms** 生长，换备选内容淡入 **250ms**，撤销窗口 **5s**。',
+    prompt: '做一个智能推荐卡：展示 AI 建议和置信度条，置信度约 700ms 生长到目标值，可切换备选方案内容淡入。采纳后显示已采纳并给 5 秒撤销窗口，过期撤销消失。',
+    tags: ['AI', '推荐'], accent: '#e85d1f',
+  },
+  {
+    id: 'taginput', cat: 'form', name: '标签输入', en: 'Tag Input',
+    scene: '回车生成标签，退格删最后一个，重复不添加。', params: '标签生成缩放弹入约 **200ms**，删除淡出收缩，重复时抖动提示。',
+    prompt: '做一个标签输入框：输入后回车或逗号生成标签，标签缩放弹入约 200ms，点叉删除，空输入时退格删最后一个。重复标签不添加并轻抖提示，标签数有上限。',
+    tags: ['表单', '标签'], accent: '#e85d1f',
+  },
+  {
+    id: 'thinking', cat: 'ai', name: '思考中指示', en: 'Thinking Loader',
+    scene: 'AI 思考中的小胶囊：呼吸点加轮换状态文案。', params: '三点呼吸错峰 **150ms**，文案每 **1.8s** 淡入轮换，结束平滑收起。',
+    prompt: '做一个 AI 思考中指示胶囊：三个点错峰 150ms 呼吸，旁边状态文案每 1.8 秒淡入轮换（思考中、查资料、组织语言）。回答开始输出时胶囊平滑收起，不跳布局。',
+    tags: ['AI', '加载'], accent: '#e85d1f',
+  },
+  {
+    id: 'timepicker', cat: 'form', name: '时间选择器', en: 'Time Picker',
+    scene: '时分两列滚动选择，选中行高亮吸附。', params: '滚动吸附对齐，选中行放大加粗，确认后回填 **HH:MM**。',
+    prompt: '做一个时间选择器：小时和分钟两列上下滚动，滚动结束吸附对齐到整行，选中行放大加粗居中高亮。确认后回填 HH:MM 格式，取消不改原值。',
+    tags: ['表单', '时间'], accent: '#e85d1f',
+  },
+  {
+    id: 'tipspanel', cat: 'card', name: '技巧面板', en: 'Tips Panel',
+    scene: '短技巧网格，每条一个动作按钮，可逐条关闭。', params: '卡片交错入场 **60ms**，关闭后其余平滑补位约 **350ms**。',
+    prompt: '做一个技巧面板：短技巧排成网格，每条一句话加一个动作按钮，入场交错延迟 60ms。单条可关闭，关闭后其余卡片平滑补位约 350ms，全部关闭显示空状态。',
+    tags: ['技巧', '网格'], accent: '#e85d1f',
+  },
+  {
+    id: 'tooltip', cat: 'modal', name: '工具提示', en: 'Tooltip',
+    scene: '悬停小黑标，延迟出现、快速消失，带小箭头。', params: '延迟 **400ms** 淡入上浮 **4px** 约 **150ms**，移开即消失。',
+    prompt: '做一个工具提示：悬停控件 400ms 后出现深色小标签，淡入并上浮 4px 约 150ms，带指向控件的小箭头，移开立即消失。靠近屏幕边缘自动翻转方向，触屏长按触发。',
+    tags: ['悬停', '提示'], accent: '#e85d1f',
+  },
+  {
+    id: 'treeview', cat: 'nav', name: '树形目录', en: 'Tree View',
+    scene: '文件夹层级展开收起，选中高亮，缩进带引导线。', params: '展开高度动画约 **280ms**，箭头旋转 **90°**，选中行背景滑入。',
+    prompt: '做一个树形目录：文件夹可展开收起，展开带高度动画约 280ms、箭头旋转 90 度，子级缩进并带引导线。选中行高亮，文件和文件夹图标区分，深层嵌套不溢出。',
+    tags: ['导航', '目录'], accent: '#e85d1f',
+  },
+  {
+    id: 'changesummary', cat: 'ai', name: '变更摘要', en: 'Change Summary',
+    scene: '上次以来什么变了：增删改分组列出，数字徽标。', params: '分组交错入场 **70ms**，新增绿、删除红、修改橙徽标区分。',
+    prompt: '做一个变更摘要卡：按新增、修改、删除分组列出自上次以来的变化，每组带数量徽标，新增绿、修改橙、删除红区分，分组交错入场延迟 70ms。点条目跳到对应位置。',
+    tags: ['AI', '摘要'], accent: '#e85d1f',
+  },
+  {
+    id: 'logomarquee', cat: 'landing', name: 'Logo 跑马灯', en: 'Logo Marquee',
+    scene: '合作品牌无限滚动条，两端渐隐，悬停暂停。', params: '一圈约 **30s** 匀速，灰度低透明，悬停恢复彩色并暂停。',
+    prompt: '做一个 Logo 跑马灯：品牌名排成一排无限匀速滚动，一圈约 30 秒，两端渐隐遮罩。默认灰度低透明，悬停整条暂停且被悬停的 Logo 恢复彩色。内容复制两份实现无缝循环。',
+    tags: ['落地页', '品牌'], accent: '#e85d1f',
+  },
+  {
+    id: 'testimonial', cat: 'landing', name: '评价墙', en: 'Testimonial Wall',
+    scene: '用户评价瀑布流卡片墙，带头像、星级和出处。', params: '三列错落，入场交错 **80ms**，悬停浮起 **4px**。',
+    prompt: '做一个评价墙：评价卡片三列错落排布，每张含头像、昵称、星级和一句话评价，入场交错延迟 80ms，悬停浮起 4px。移动端变单列，评价长短不一形成瀑布感。',
+    tags: ['落地页', '评价'], accent: '#e85d1f',
+  },
+  {
+    id: 'ticker', cat: 'data', name: '数字里程表', en: 'Number Ticker',
+    scene: '数字像里程表一样逐位滚动到目标值。', params: '每位滚动约 **900ms** 错峰 **80ms**，等宽数字不抖动。',
+    prompt: '做一个数字里程表：数字变化时每一位像里程表滚轮一样滚动到新值，单 位约 900ms、逐位错峰 80ms。等宽数字防抖动，千分位分隔符固定不滚。',
+    tags: ['数字', '动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'textreveal', cat: 'landing', name: '逐词显现', en: 'Text Reveal',
+    scene: '一句话逐词淡入上浮，重点词最后点亮。', params: '每词延迟 **90ms**，上浮 **10px** 淡入约 **450ms**，重点词变主题色。',
+    prompt: '做一个逐词显现文本：一句话拆成词依次淡入并上浮 10px，每词延迟 90ms、单词约 450ms，重点词最后变主题色点亮。只播一次，prefers-reduced-motion 时直接显示全文。',
+    tags: ['文字', '入场'], accent: '#e85d1f',
+  },
+  {
+    id: 'gridbg', cat: 'landing', name: '网格背景', en: 'Grid Background',
+    scene: '细线网格缓慢漂移，边缘渐隐，衬托内容。', params: '网格 **44px**，漂移一圈约 **24s**，径向遮罩边缘消失。',
+    prompt: '做一个网格背景：44px 细线网格铺满区块，缓慢匀速漂移一圈约 24 秒，径向遮罩让边缘渐隐。线条极淡不抢内容，内容层在网格之上，移动端可静态。',
+    tags: ['背景', '落地页'], accent: '#e85d1f',
+  },
+  {
+    id: 'kbd', cat: 'form', name: '快捷键徽标', en: 'Kbd',
+    scene: '键盘按键小徽标，组合键用加号连接。', params: '底边加厚 **2px** 模拟键帽，按下时下沉 **1px**。',
+    prompt: '做一个快捷键徽标：按键名装进小徽标，底边加厚 2px 模拟键帽立体感，组合键用加号连接。真实按下对应键时徽标下沉 1px 并变色，松开恢复。',
+    tags: ['键盘', '徽标'], accent: '#e85d1f',
+  },
+  {
+    id: 'numberinput', cat: 'form', name: '数字步进器', en: 'Number Input',
+    scene: '减号、数字、加号，步进带边界和长按连加。', params: '步进数字跳动 **200ms**，到边界按钮禁用，长按 **400ms** 后连加。',
+    prompt: '做一个数字步进器：减号按钮、居中数字、加号按钮，步进时数字跳动约 200ms。到上下限对应按钮禁用变淡，长按 400ms 后开始连加且加速。支持直接输入并校验范围。',
+    tags: ['表单', '数字'], accent: '#e85d1f',
+  },
+  {
+    id: 'msgactions', cat: 'ai', name: '消息操作条', en: 'Message Actions',
+    scene: 'AI 回答下方安静的操作条：复制、点赞、重新生成。', params: '默认半透明，悬停消息时全显约 **200ms**，复制后变对勾。',
+    prompt: '做一个 AI 消息操作条：回答下方一排小图标按钮（复制、点赞、点踩、重新生成），默认半透明，悬停消息时约 200ms 全显。复制后变对勾反馈，点赞点踩互斥。',
+    tags: ['AI', '消息'], accent: '#e85d1f',
   },
 ]

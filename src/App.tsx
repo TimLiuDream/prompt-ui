@@ -68,7 +68,18 @@ function CompCard({ item }: { item: ComponentItem }) {
   }
 
   return (
-    <article className="comp-card">
+    <article
+      className="comp-card"
+      onMouseMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect()
+        e.currentTarget.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 7}deg`)
+        e.currentTarget.style.setProperty('--rx', `${((e.clientY - r.top) / r.height - 0.5) * -7}deg`)
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.setProperty('--ry', '0deg')
+        e.currentTarget.style.setProperty('--rx', '0deg')
+      }}
+    >
       <div className="comp-stage">
         <Demo id={item.id} />
       </div>
@@ -112,7 +123,7 @@ function Nav({ page }: { page: 'home' | 'library' }) {
 function HeroStats() {
   const stats = [
     { v: ITEMS.length, suffix: ' 个', label: '能直接点的组件' },
-    { v: 6, suffix: ' 类', label: '分类全解锁' },
+    { v: 9, suffix: ' 类', label: '组件分类' },
     { v: 100, suffix: '%', label: '带参数与护栏' },
   ]
   const [vals, setVals] = useState([0, 0, 0])
@@ -489,7 +500,7 @@ export default function App() {
           <div className="hero-inner">
             <p className="hero-eyebrow hero-anim">
               <i />
-              按钮 / 卡片 / 导航 / 表单 / 弹窗 / 加载
+              按钮 / 卡片 / AI / 落地页 / 数据 / 表单
             </p>
             <h1 className="hero-title">
               <span className="hero-mask">
@@ -612,7 +623,7 @@ export default function App() {
         <section id="roadmap" className="section narrow">
           <Reveal>
             <h2 className="section-title">下一批</h2>
-            <p className="section-sub">六个分类已全解锁，下一批从这些候选里挑。</p>
+            <p className="section-sub">九个分类，下一批从这些候选里挑。</p>
           </Reveal>
           <div className="road-list">
             {[

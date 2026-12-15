@@ -2137,8 +2137,8 @@ function TextMarquee() {
 
 function StatsRow() {
   const stats = [
-    { v: 76, suffix: ' 个', label: '能点的组件' },
-    { v: 6, suffix: ' 类', label: '全解锁分类' },
+    { v: 116, suffix: ' 个', label: '能点的组件' },
+    { v: 9, suffix: ' 类', label: '组件分类' },
     { v: 100, suffix: '%', label: '带参数护栏' },
   ]
   const [vals, setVals] = useState([0, 0, 0])
@@ -2238,6 +2238,895 @@ function ScrollStory() {
   )
 }
 
+function FlipList() {
+  const base = [
+    { n: '磁吸按钮', v: 92 },
+    { n: '弹性开关', v: 87 },
+    { n: '液态玻璃', v: 95 },
+    { n: '项目看板', v: 78 },
+  ]
+  const [asc, setAsc] = useState(false)
+  const items = [...base].sort((a, b) => (asc ? a.v - b.v : b.v - a.v))
+  return (
+    <div className="an-flip">
+      {items.map((it) => (
+        <div key={it.n} className="an-flip-row" style={{ transform: `translateY(${items.indexOf(it) * 52}px)` }}>
+          <span>{it.n}</span>
+          <em>{it.v}</em>
+        </div>
+      ))}
+      <button className="demo-replay" onClick={() => setAsc((a) => !a)}>
+        {asc ? '按热度 ↓' : '按热度 ↑'}
+      </button>
+    </div>
+  )
+}
+
+function StaggerGrid() {
+  const [run, setRun] = useState(0)
+  const cells = Array.from({ length: 24 }, (_, i) => i)
+  return (
+    <div className="an-stagger-wrap">
+      <div className="an-stagger" key={run}>
+        {cells.map((i) => {
+          const col = i % 6
+          const row = Math.floor(i / 6)
+          return (
+            <i
+              key={i}
+              style={{ animationDelay: `${(col + row) * 45}ms` }}
+              className={i % 7 === 3 ? 'hot' : ''}
+            />
+          )
+        })}
+      </div>
+      <button className="demo-replay" onClick={() => setRun((r) => r + 1)}>重播</button>
+    </div>
+  )
+}
+
+function VectorPlayer() {
+  const [playing, setPlaying] = useState(true)
+  const [speed, setSpeed] = useState(1)
+  const [prog, setProg] = useState(0)
+  useEffect(() => {
+    if (!playing) return
+    let raf = 0
+    let last = performance.now()
+    const tick = (now: number) => {
+      const dt = (now - last) / 1000
+      last = now
+      setProg((p) => (p + (dt * speed) / 3) % 1)
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [playing, speed])
+  const bounce = Math.abs(Math.sin(prog * Math.PI * 2))
+  return (
+    <div className="an-player">
+      <div className="an-player-stage">
+        <svg viewBox="0 0 200 110">
+          <ellipse cx="100" cy="96" rx={26 - bounce * 8} ry="5" fill="rgba(60,50,35,0.16)" />
+          <circle cx="100" cy={78 - bounce * 44} r={20 - bounce * 2} fill="#e85d1f" />
+          <circle cx="93" cy={71 - bounce * 44} r="4" fill="#fff" opacity="0.85" />
+        </svg>
+      </div>
+      <div className="an-player-bar">
+        <button onClick={() => setPlaying((p) => !p)}>{playing ? '❚❚' : '▶'}</button>
+        <input
+          type="range" min={0} max={1000} value={Math.round(prog * 1000)}
+          onChange={(e) => { setPlaying(false); setProg(Number(e.target.value) / 1000) }}
+        />
+        {[0.5, 1, 2].map((sp) => (
+          <button key={sp} className={speed === sp ? 'active' : ''} onClick={() => setSpeed(sp)}>
+            {sp}×
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function CanvasDrag() {
+  const ref = useRef<HTMLDivElement>(null)
+  const [pos, setPos] = useState({ x: 36, y: 30 })
+  const [snap, setSnap] = useState(false)
+  const drag = useRef<{ dx: number; dy: number } | null>(null)
+  const GRID = 44
+  const move = (e: React.PointerEvent) => {
+    if (!drag.current || !ref.current) return
+    const r = ref.current.getBoundingClientRect()
+    let x = e.clientX - r.left - drag.current.dx
+    let y = e.clientY - r.top - drag.current.dy
+    const sx = Math.round(x / GRID) * GRID
+    const sy = Math.round(y / GRID) * GRID
+    const hit = Math.abs(x - sx) < 9 || Math.abs(y - sy) < 9
+    if (Math.abs(x - sx) < 9) x = sx
+    if (Math.abs(y - sy) < 9) y = sy
+    setSnap(hit)
+    setPos({
+      x: Math.max(0, Math.min(r.width - 54, x)),
+      y: Math.max(0, Math.min(r.height - 54, y)),
+    })
+  }
+  return (
+    <div
+      className="an-canvas"
+      ref={ref}
+      onPointerMove={move}
+      onPointerUp={() => { drag.current = null; setSnap(false) }}
+    >
+      <div
+        className={`an-canvas-shape${snap ? ' snap' : ''}`}
+        style={{ left: pos.x, top: pos.y }}
+        onPointerDown={(e) => {
+          const r = (e.currentTarget as HTMLDivElement).getBoundingClientRect()
+          drag.current = { dx: e.clientX - r.left, dy: e.clientY - r.top }
+          ;(e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId)
+        }}
+      >
+        拖我
+      </div>
+      <span className="an-canvas-hint">靠近网格线自动吸附</span>
+    </div>
+  )
+}
+
+function SpringFollow() {
+  const [target, setTarget] = useState(50)
+  const [val, setVal] = useState(50)
+  const state = useRef({ x: 50, v: 0 })
+  useEffect(() => {
+    let raf = 0
+    const tick = () => {
+      const s = state.current
+      const k = 120
+      const c = 14
+      const dt = 1 / 60
+      const f = -k * (s.x - target) - c * s.v
+      s.v += f * dt
+      s.x += s.v * dt
+      setVal(s.x)
+      if (Math.abs(s.x - target) > 0.05 || Math.abs(s.v) > 0.05) raf = requestAnimationFrame(tick)
+      else setVal(target)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [target])
+  return (
+    <div className="an-spring">
+      <strong>{Math.round(val)}</strong>
+      <div className="an-spring-track">
+        <i style={{ left: `${Math.max(0, Math.min(100, val))}%` }} />
+        <b style={{ left: `${target}%` }} />
+      </div>
+      <input type="range" min={0} max={100} value={target} onChange={(e) => setTarget(Number(e.target.value))} />
+      <span>拖滑杆，圆点用弹簧追赶（会过冲）</span>
+    </div>
+  )
+}
+
+function DiagramDraw() {
+  const [run, setRun] = useState(0)
+  return (
+    <div className="an-diagram-wrap">
+      <svg className="an-diagram" key={run} viewBox="0 0 260 150">
+        <path className="d1" d="M30 120 L130 30 L230 120 Z" fill="none" stroke="#1a1815" strokeWidth="2.5" strokeLinejoin="round" />
+        <path className="d2" d="M130 30 L130 120" fill="none" stroke="#e85d1f" strokeWidth="2.5" strokeDasharray="5 5" />
+        <circle className="d3" cx="130" cy="30" r="5" fill="#e85d1f" />
+        <text className="d4" x="130" y="18" textAnchor="middle">顶点</text>
+        <text className="d5" x="146" y="82">高</text>
+        <text className="d6" x="130" y="142" textAnchor="middle">底边</text>
+      </svg>
+      <button className="demo-replay" onClick={() => setRun((r) => r + 1)}>重播讲解</button>
+    </div>
+  )
+}
+
+function TiltCard() {
+  const [tilt, setTilt] = useState({ x: 0, y: 0 })
+  const [flipped, setFlipped] = useState(false)
+  return (
+    <div
+      className="an-tilt-wrap"
+      onMouseMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect()
+        setTilt({
+          x: ((e.clientY - r.top) / r.height - 0.5) * -24,
+          y: ((e.clientX - r.left) / r.width - 0.5) * 24,
+        })
+      }}
+      onMouseLeave={() => setTilt({ x: 0, y: 0 })}
+      onClick={() => setFlipped((f) => !f)}
+    >
+      <div
+        className="an-tilt"
+        style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y + (flipped ? 180 : 0)}deg)` }}
+      >
+        <div className="an-tilt-face front">
+          <strong>Prompt UI</strong>
+          <span>移动倾斜 · 点击翻面</span>
+        </div>
+        <div className="an-tilt-face back">
+          <strong>116 个</strong>
+          <span>参数决定手感</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function AgentTrace() {
+  const steps = [
+    { name: '读取仓库结构', time: '0.4s', state: 'done', detail: 'src/ 下 5 个文件' },
+    { name: '搜索组件用法', time: '1.2s', state: 'done', detail: '命中 12 处引用' },
+    { name: '生成新组件', time: '进行中', state: 'running', detail: '正在写 Demos.tsx…' },
+    { name: '跑构建验收', time: '等待', state: 'wait', detail: 'npm run build' },
+  ]
+  const [open, setOpen] = useState(2)
+  return (
+    <div className="an-trace">
+      {steps.map((st, i) => (
+        <div key={st.name} className={`an-trace-row ${st.state}`}>
+          <button onClick={() => setOpen(open === i ? -1 : i)}>
+            <i className="an-trace-dot" />
+            <span>{st.name}</span>
+            <em>{st.time}</em>
+          </button>
+          {open === i && <p>{st.detail}</p>}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function AvatarStack() {
+  const people = [
+    { n: 'Tim', c: '#e8b48c' }, { n: '张老师', c: '#a8c69a' }, { n: 'Ran', c: '#9db8c9' },
+    { n: '雪糕', c: '#d9a7b8' }, { n: 'Scot', c: '#c9b896' },
+  ]
+  return (
+    <div className="af-avatars">
+      {people.map((pp) => (
+        <span key={pp.n} title={pp.n} style={{ background: pp.c }}>{pp.n[0]}</span>
+      ))}
+      <span className="more">+3</span>
+    </div>
+  )
+}
+function Breadcrumb() {
+  const [cur, setCur] = useState(2)
+  const path = ['首页', '组件库', '卡片', '头像堆叠']
+  return (
+    <nav className="af-crumb">
+      {path.map((p, i) => (
+        <span key={p}>
+          {i > 0 && <i>/</i>}
+          <button className={i === cur ? 'cur' : ''} onClick={() => setCur(i)}>{p}</button>
+        </span>
+      ))}
+    </nav>
+  )
+}
+function CodeBlock() {
+  const [done, setDone] = useState(false)
+  const code = 'const spring = { stiffness: 120,\n  damping: 14 }\nanimate(spring)'
+  return (
+    <div className="af-code">
+      <div className="af-code-head">
+        <span>TypeScript</span>
+        <button onClick={() => { setDone(true); setTimeout(() => setDone(false), 1600) }}>
+          {done ? '✓ 已复制' : '复制'}
+        </button>
+      </div>
+      <pre>{code.split('\n').map((l, i) => <div key={i}><em>{i + 1}</em>{l}</div>)}</pre>
+    </div>
+  )
+}
+function ColorPicker() {
+  const colors = ['#e85d1f', '#7fae7a', '#5b8db8', '#c9a227', '#b85b7a', '#1a1815', '#8a7f70', '#e8b48c']
+  const [cur, setCur] = useState(colors[0])
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="af-color">
+      <button className="af-color-btn" onClick={() => setOpen((o) => !o)}>
+        <i style={{ background: cur }} />{cur}
+      </button>
+      {open && (
+        <div className="af-color-pop">
+          {colors.map((c) => (
+            <button key={c} className={c === cur ? 'sel' : ''} style={{ background: c }}
+              onClick={() => { setCur(c); setOpen(false) }} />
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+function CommentThread() {
+  const [liked, setLiked] = useState(false)
+  const [reply, setReply] = useState(false)
+  return (
+    <div className="af-comment">
+      <div className="af-comment-main">
+        <span className="af-ava" style={{ background: '#a8c69a' }}>张</span>
+        <div>
+          <strong>张老师</strong><em>2 小时前</em>
+          <p>这个参数调得真好，复制过去一次就对了。</p>
+          <div className="af-comment-acts">
+            <button className={liked ? 'liked' : ''} onClick={() => setLiked((l) => !l)}>
+              {liked ? '♥' : '♡'} {liked ? 13 : 12}
+            </button>
+            <button onClick={() => setReply((r) => !r)}>回复</button>
+          </div>
+        </div>
+      </div>
+      <div className="af-comment-reply">
+        <span className="af-ava" style={{ background: '#e8b48c' }}>T</span>
+        <div><strong>Tim</strong><p>护栏写死，AI 就不乱猜了。</p></div>
+      </div>
+      {reply && <input className="af-comment-input" placeholder="写下你的回复…" autoFocus />}
+    </div>
+  )
+}
+function DecisionInbox() {
+  const items = [
+    { q: '发布帖今晚发吗？', a: '今晚发', b: '明早发' },
+    { q: '新组件先上哪批？', a: 'AI 批', b: '表单批' },
+    { q: '录屏还是长截图？', a: '录屏', b: '长截图' },
+  ]
+  const [idx, setIdx] = useState(0)
+  const [dir, setDir] = useState(0)
+  const pick = (d: number) => {
+    setDir(d)
+    setTimeout(() => { setIdx((i) => i + 1); setDir(0) }, 320)
+  }
+  if (idx >= items.length)
+    return (
+      <div className="af-decision done">
+        <strong>✓ 全部拍板</strong>
+        <button onClick={() => setIdx(0)}>重新来</button>
+      </div>
+    )
+  return (
+    <div className="af-decision">
+      <div className="af-decision-dots">
+        {items.map((_, i) => <i key={i} className={i <= idx ? 'on' : ''} />)}
+      </div>
+      <div className="af-decision-card" style={{ transform: `translateX(${dir * 120}%) rotate(${dir * 6}deg)`, opacity: dir ? 0 : 1 }}>
+        <p>{items[idx].q}</p>
+        <div>
+          <button onClick={() => pick(-1)}>{items[idx].a}</button>
+          <button className="primary" onClick={() => pick(1)}>{items[idx].b}</button>
+        </div>
+      </div>
+    </div>
+  )
+}
+function EmailDraft() {
+  const [state, setState] = useState<'draft' | 'sent'>('draft')
+  if (state === 'sent')
+    return (
+      <div className="af-email sent">
+        <strong>✓ 已发送</strong>
+        <button onClick={() => setState('draft')}>再写一封</button>
+      </div>
+    )
+  return (
+    <div className="af-email">
+      <p className="af-email-meta">收件人：雪糕战神 · 主题：AS 赠金怎么接</p>
+      <textarea defaultValue="雪糕，Ultra 的 AI Studio 赠金我这边能领了。确认一下接法：是我把 key 录进你的台子，还是绑你的结算账号？" rows={3} />
+      <div className="af-email-acts">
+        <button className="ghost">丢弃</button>
+        <button className="primary" onClick={() => setState('sent')}>确认发送</button>
+      </div>
+    </div>
+  )
+}
+function FilterMenu() {
+  const groups = [
+    { name: '分类', opts: ['按钮', '卡片', '弹窗'] },
+    { name: '难度', opts: ['入门', '进阶'] },
+  ]
+  const [sel, setSel] = useState<string[]>(['卡片'])
+  const toggle = (o: string) =>
+    setSel((s) => (s.includes(o) ? s.filter((x) => x !== o) : [...s, o]))
+  return (
+    <div className="af-filter">
+      <div className="af-filter-chips">
+        {sel.length === 0 && <span className="af-filter-none">未筛选</span>}
+        {sel.map((o) => (
+          <button key={o} onClick={() => toggle(o)}>{o} ✕</button>
+        ))}
+        {sel.length > 0 && <button className="clear" onClick={() => setSel([])}>清除全部</button>}
+      </div>
+      {groups.map((g) => (
+        <div key={g.name} className="af-filter-group">
+          <strong>{g.name}</strong>
+          {g.opts.map((o) => (
+            <label key={o}>
+              <input type="checkbox" checked={sel.includes(o)} onChange={() => toggle(o)} />{o}
+            </label>
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
+function HoverCard() {
+  return (
+    <p className="af-hovercard-text">
+      这批组件参考了{' '}
+      <span className="af-hovercard-trigger">
+        affectUI
+        <span className="af-hovercard">
+          <strong>affectUI</strong>
+          <span>给 Agent 界面准备的组件库，工具调用、轨迹、决策收件箱都在里面。</span>
+          <em>50+ 组件 · MIT</em>
+        </span>
+      </span>{' '}
+      的功能清单，全部按本站语言重做。
+    </p>
+  )
+}
+function NotifStack() {
+  const [open, setOpen] = useState(false)
+  const notes = ['量序额度开了，还剩 444', '发布帖草稿已备好', '绘本第 18 篇等发布']
+  return (
+    <div className={`af-notifs${open ? ' open' : ''}`} onClick={() => setOpen((o) => !o)}>
+      {notes.map((n, i) => (
+        <div key={n} className="af-notif" style={{ zIndex: notes.length - i }}>
+          <i />{n}
+        </div>
+      ))}
+      <span>{open ? '点击收起' : '点击展开'}</span>
+    </div>
+  )
+}
+function OtpInput() {
+  const [vals, setVals] = useState(['', '', '', '', '', ''])
+  const [err, setErr] = useState(false)
+  const refs = useRef<(HTMLInputElement | null)[]>([])
+  const set = (i: number, v: string) => {
+    const digits = v.replace(/\D/g, '')
+    if (digits.length > 1) {
+      const next = [...vals]
+      digits.slice(0, 6).split('').forEach((d, j) => { next[j] = d })
+      setVals(next)
+      refs.current[Math.min(5, digits.length)]?.focus()
+      return
+    }
+    const next = [...vals]
+    next[i] = digits
+    setVals(next)
+    setErr(false)
+    if (digits && i < 5) refs.current[i + 1]?.focus()
+    if (next.every(Boolean) && next.join('') !== '123456') {
+      setErr(true)
+      setTimeout(() => { setVals(['', '', '', '', '', '']); refs.current[0]?.focus() }, 650)
+    }
+  }
+  return (
+    <div className="af-otp-wrap">
+      <div className={`af-otp${err ? ' err' : ''}`}>
+        {vals.map((v, i) => (
+          <input
+            key={i} ref={(el) => { refs.current[i] = el }} value={v} inputMode="numeric"
+            onChange={(e) => set(i, e.target.value)}
+            onKeyDown={(e) => { if (e.key === 'Backspace' && !vals[i] && i > 0) refs.current[i - 1]?.focus() }}
+          />
+        ))}
+      </div>
+      <span>{err ? '验证码不对，再试一次' : '试试输入 123456，或粘贴整串'}</span>
+    </div>
+  )
+}
+function Pagination() {
+  const [page, setPage] = useState(4)
+  const total = 12
+  const pages: (number | string)[] = [1, '…', page - 1, page, page + 1, '…', total]
+    .filter((p, i, a) => typeof p !== 'number' || (p >= 1 && p <= total && a.indexOf(p) === i))
+  return (
+    <nav className="af-pages">
+      <button disabled={page === 1} onClick={() => setPage(page - 1)}>‹</button>
+      {pages.map((p, i) =>
+        typeof p === 'number' ? (
+          <button key={i} className={p === page ? 'cur' : ''} onClick={() => setPage(p)}>{p}</button>
+        ) : (
+          <span key={i}>…</span>
+        ),
+      )}
+      <button disabled={page === total} onClick={() => setPage(page + 1)}>›</button>
+    </nav>
+  )
+}
+
+function ProfileMenu() {
+  const [open, setOpen] = useState(true)
+  return (
+    <div className="af-profile">
+      <button className="af-profile-ava" onClick={() => setOpen((o) => !o)}>T</button>
+      {open && (
+        <div className="af-profile-card">
+          <div className="af-profile-head">
+            <span className="af-ava" style={{ background: '#e8b48c' }}>T</span>
+            <div><strong>Tim</strong><em>timliu92 · Pro</em></div>
+          </div>
+          <div className="af-profile-prog">
+            <span>资料完善 80%</span>
+            <i><b style={{ width: '80%' }} /></i>
+          </div>
+          {['我的组件', '收藏夹', '设置'].map((m) => (
+            <button key={m} className="af-profile-item">{m}<span>›</span></button>
+          ))}
+          <button className="af-profile-item danger">退出登录</button>
+        </div>
+      )}
+    </div>
+  )
+}
+function ProgressTracker() {
+  const tasks = ['创建第一个组件', '复制一条 Prompt', '分享给朋友', '发布到社区']
+  const [done, setDone] = useState([true, true, false, false])
+  const pct = Math.round((done.filter(Boolean).length / tasks.length) * 100)
+  return (
+    <div className="af-tracker">
+      <div className="af-tracker-head">
+        <strong>上手进度</strong><em>{pct}%</em>
+      </div>
+      <div className="af-tracker-bar"><i style={{ width: `${pct}%` }} /></div>
+      {tasks.map((t, i) => (
+        <button key={t} className={done[i] ? 'done' : ''} onClick={() =>
+          setDone((d) => d.map((v, j) => (j === i ? !v : v)))}>
+          <span className="af-tracker-check">{done[i] && '✓'}</span>{t}
+        </button>
+      ))}
+      {pct === 100 && <p className="af-tracker-celebrate">🎉 全部完成，你出师了</p>}
+    </div>
+  )
+}
+function Rating() {
+  const [val, setVal] = useState(4)
+  const [hover, setHover] = useState(0)
+  const words = ['', '不太行', '一般', '还不错', '很好用', '神器']
+  const show = hover || val
+  return (
+    <div className="af-rating">
+      <div onMouseLeave={() => setHover(0)}>
+        {[1, 2, 3, 4, 5].map((n) => (
+          <button key={n} className={n <= show ? 'on' : ''}
+            onMouseEnter={() => setHover(n)} onClick={() => setVal(n)}>★</button>
+        ))}
+      </div>
+      <span>{words[show]}</span>
+    </div>
+  )
+}
+function ReactionBar() {
+  const [liked, setLiked] = useState(false)
+  const [shared, setShared] = useState(false)
+  return (
+    <div className="af-reactions">
+      <button className={liked ? 'liked' : ''} onClick={() => setLiked((l) => !l)}>
+        {liked ? '♥' : '♡'} {liked ? 129 : 128}
+      </button>
+      <button>💬 24</button>
+      <button>↻ 36</button>
+      <button onClick={() => { setShared(true); setTimeout(() => setShared(false), 1600) }}>
+        {shared ? '✓ 已复制' : '↗ 分享'}
+      </button>
+    </div>
+  )
+}
+function SmartRec() {
+  const opts = [
+    { text: '今晚 21:00 发发布帖，配「怎么用」滚动录屏', conf: 86 },
+    { text: '明早 8:00 发，配长截图', conf: 64 },
+  ]
+  const [idx, setIdx] = useState(0)
+  const [state, setState] = useState<'idle' | 'accepted'>('idle')
+  if (state === 'accepted')
+    return (
+      <div className="af-rec accepted">
+        <strong>✓ 已采纳</strong>
+        <button onClick={() => setState('idle')}>撤销</button>
+      </div>
+    )
+  return (
+    <div className="af-rec" key={idx}>
+      <span className="af-rec-tag">AI 建议</span>
+      <p>{opts[idx].text}</p>
+      <div className="af-rec-conf">
+        <span>置信度 {opts[idx].conf}%</span>
+        <i><b style={{ width: `${opts[idx].conf}%` }} /></i>
+      </div>
+      <div className="af-rec-acts">
+        <button onClick={() => setIdx((idx + 1) % opts.length)}>换一个</button>
+        <button className="primary" onClick={() => setState('accepted')}>采纳</button>
+      </div>
+    </div>
+  )
+}
+function TagInput() {
+  const [tags, setTags] = useState(['按钮', '动效'])
+  const [text, setText] = useState('')
+  const [shake, setShake] = useState(false)
+  const add = () => {
+    const v = text.trim()
+    if (!v) return
+    if (tags.includes(v)) {
+      setShake(true)
+      setTimeout(() => setShake(false), 400)
+      return
+    }
+    setTags([...tags, v])
+    setText('')
+  }
+  return (
+    <div className={`af-tags${shake ? ' shake' : ''}`}>
+      {tags.map((t) => (
+        <span key={t}>{t}<button onClick={() => setTags(tags.filter((x) => x !== t))}>✕</button></span>
+      ))}
+      <input
+        value={text} placeholder="输入后回车"
+        onChange={(e) => setText(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); add() }
+          if (e.key === 'Backspace' && !text) setTags(tags.slice(0, -1))
+        }}
+      />
+    </div>
+  )
+}
+function ThinkingLoader() {
+  const words = ['思考中', '查资料中', '组织语言中', '马上就好']
+  const [i, setI] = useState(0)
+  useEffect(() => {
+    const t = setInterval(() => setI((v) => (v + 1) % words.length), 1800)
+    return () => clearInterval(t)
+  }, [])
+  return (
+    <div className="af-thinking">
+      <span className="af-thinking-dots"><i /><i /><i /></span>
+      <span key={i} className="af-thinking-word">{words[i]}…</span>
+    </div>
+  )
+}
+function TimePicker() {
+  const [h, setH] = useState(21)
+  const [m, setM] = useState(0)
+  const col = (val: number, set: (n: number) => void, max: number, step = 1) => (
+    <div className="af-time-col">
+      <button onClick={() => set((val - step + max) % max)}>▲</button>
+      <strong>{String(val).padStart(2, '0')}</strong>
+      <button onClick={() => set((val + step) % max)}>▼</button>
+    </div>
+  )
+  return (
+    <div className="af-time">
+      {col(h, setH, 24)}
+      <span className="af-time-colon">:</span>
+      {col(m, setM, 60, 5)}
+      <em>{String(h).padStart(2, '0')}:{String(m).padStart(2, '0')}</em>
+    </div>
+  )
+}
+function TipsPanel() {
+  const tips = [
+    { t: '参数写死，AI 不猜手感', a: '看示例' },
+    { t: '护栏防翻车：失败别假装成功', a: '去设置' },
+    { t: '反馈要快，100ms 内有反应', a: '测一下' },
+    { t: '每批组件就是一篇集合帖', a: '写草稿' },
+  ]
+  const [gone, setGone] = useState<number[]>([])
+  const left = tips.filter((_, i) => !gone.includes(i))
+  if (!left.length) return <p className="af-tips-empty">技巧都看完了 ✓</p>
+  return (
+    <div className="af-tips">
+      {tips.map((tip, i) =>
+        gone.includes(i) ? null : (
+          <div key={tip.t} className="af-tip" style={{ animationDelay: `${i * 60}ms` }}>
+            <button className="af-tip-x" onClick={() => setGone([...gone, i])}>✕</button>
+            <p>{tip.t}</p>
+            <button className="af-tip-act">{tip.a} →</button>
+          </div>
+        ),
+      )}
+    </div>
+  )
+}
+function TooltipDemo() {
+  return (
+    <div className="af-tooltips">
+      {['复制 Prompt', '收藏', '分享'].map((t) => (
+        <span key={t} className="af-tooltip-wrap">
+          <button>{t === '复制 Prompt' ? '⧉' : t === '收藏' ? '☆' : '↗'}</button>
+          <span className="af-tooltip">{t}</span>
+        </span>
+      ))}
+    </div>
+  )
+}
+function TreeView() {
+  const [open, setOpen] = useState({ src: true, comp: true, docs: false })
+  const [sel, setSel] = useState('Demos.tsx')
+  const row = (label: string, depth: number, isDir = false, key?: keyof typeof open) => (
+    <button
+      key={label}
+      className={`af-tree-row${sel === label ? ' sel' : ''}`}
+      style={{ paddingLeft: 12 + depth * 20 }}
+      onClick={() => (isDir && key ? setOpen({ ...open, [key]: !open[key] }) : setSel(label))}
+    >
+      <span className="af-tree-arrow">{isDir ? (key && open[key] ? '▾' : '▸') : ''}</span>
+      {isDir ? '📁' : '📄'} {label}
+    </button>
+  )
+  return (
+    <div className="af-tree">
+      {row('src', 0, true, 'src')}
+      {open.src && row('App.tsx', 1)}
+      {open.src && row('components', 1, true, 'comp')}
+      {open.src && open.comp && row('Demos.tsx', 2)}
+      {open.src && open.comp && row('styles.css', 2)}
+      {row('docs', 0, true, 'docs')}
+      {open.docs && row('design-principles.md', 1)}
+      {row('README.md', 0)}
+    </div>
+  )
+}
+function ChangeSummary() {
+  const groups = [
+    { name: '新增', cls: 'add', items: ['粘性滚动叙事', 'Agent 运行轨迹'] },
+    { name: '修改', cls: 'mod', items: ['跑马灯精选 24 个'] },
+    { name: '删除', cls: 'del', items: ['首页文字跑马灯分隔带'] },
+  ]
+  return (
+    <div className="af-changes">
+      <strong>上次以来变了什么</strong>
+      {groups.map((g, i) => (
+        <div key={g.name} className="af-change-group" style={{ animationDelay: `${i * 70}ms` }}>
+          <span className={`af-change-badge ${g.cls}`}>{g.name} {g.items.length}</span>
+          {g.items.map((it) => <p key={it}>{it}</p>)}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function LogoMarquee() {
+  const logos = ['Claude Code', 'Codex', 'Cursor', 'Vercel', 'GitHub', 'Figma', 'Notion', 'Linear']
+  return (
+    <div className="af-logos">
+      <div className="af-logos-track">
+        {[...logos, ...logos].map((l, i) => <span key={i}>{l}</span>)}
+      </div>
+    </div>
+  )
+}
+function TestimonialWall() {
+  const quotes = [
+    { n: '阿哲', t: '复制 Prompt 过去，开关一次就弹对了。', s: 5 },
+    { n: 'Mia', t: '参数写死之后，AI 再也不乱猜手感。', s: 5 },
+    { n: '老陈', t: '护栏那句失败别假装成功，救了我两次。', s: 4 },
+    { n: '小鹿', t: '组件能在线点，挑起来特别快。', s: 5 },
+  ]
+  return (
+    <div className="af-quotes">
+      {quotes.map((q, i) => (
+        <div key={q.n} className="af-quote" style={{ animationDelay: `${i * 80}ms` }}>
+          <div className="af-quote-stars">{'★'.repeat(q.s)}{'☆'.repeat(5 - q.s)}</div>
+          <p>{q.t}</p>
+          <strong>{q.n}</strong>
+        </div>
+      ))}
+    </div>
+  )
+}
+function NumberTicker() {
+  const [val, setVal] = useState(116)
+  const digits = String(val).padStart(3, '0').split('')
+  return (
+    <div className="af-ticker-wrap">
+      <div className="af-ticker">
+        {digits.map((dgt, i) => (
+          <span key={i} className="af-ticker-digit">
+            <span style={{ transform: `translateY(-${Number(dgt) * 10}%)` }}>
+              {[0,1,2,3,4,5,6,7,8,9].map((n) => <i key={n}>{n}</i>)}
+            </span>
+          </span>
+        ))}
+        <em>个组件</em>
+      </div>
+      <button className="demo-replay" onClick={() => setVal((v) => v + 8)}>再加一批 +8</button>
+    </div>
+  )
+}
+function TextReveal() {
+  const [run, setRun] = useState(0)
+  const words = ['好看的', '组件，', '复制', 'Prompt', '就能用。']
+  return (
+    <div className="af-textreveal-wrap">
+      <p className="af-textreveal" key={run}>
+        {words.map((w, i) => (
+          <span key={i} className={i === 3 ? 'hot' : ''} style={{ animationDelay: `${i * 90}ms` }}>{w}</span>
+        ))}
+      </p>
+      <button className="demo-replay" onClick={() => setRun((r) => r + 1)}>重播</button>
+    </div>
+  )
+}
+function GridBg() {
+  return (
+    <div className="af-gridbg">
+      <strong>内容浮在网格上</strong>
+      <span>细线缓慢漂移，边缘渐隐</span>
+    </div>
+  )
+}
+function KbdDemo() {
+  const [pressed, setPressed] = useState('')
+  useEffect(() => {
+    const down = (e: KeyboardEvent) => setPressed(e.key.toLowerCase())
+    const up = () => setPressed('')
+    window.addEventListener('keydown', down)
+    window.addEventListener('keyup', up)
+    return () => {
+      window.removeEventListener('keydown', down)
+      window.removeEventListener('keyup', up)
+    }
+  }, [])
+  const keys = [
+    { label: '⌘', key: 'meta' },
+    { label: 'K', key: 'k' },
+  ]
+  return (
+    <div className="af-kbd-wrap">
+      <div className="af-kbd">
+        {keys.map((k, i) => (
+          <span key={k.label}>
+            {i > 0 && <i>+</i>}
+            <kbd className={pressed === k.key ? 'pressed' : ''}>{k.label}</kbd>
+          </span>
+        ))}
+      </div>
+      <span>真的按一下 ⌘ K 试试</span>
+    </div>
+  )
+}
+function NumberInput() {
+  const [val, setVal] = useState(3)
+  const [pop, setPop] = useState(0)
+  const step = (d: number) => {
+    setVal((v) => Math.max(0, Math.min(10, v + d)))
+    setPop((p) => p + 1)
+  }
+  return (
+    <div className="af-stepper">
+      <button disabled={val === 0} onClick={() => step(-1)}>−</button>
+      <strong key={pop}>{val}</strong>
+      <button disabled={val === 10} onClick={() => step(1)}>+</button>
+    </div>
+  )
+}
+function MsgActions() {
+  const [copied, setCopied] = useState(false)
+  const [vote, setVote] = useState<'' | 'up' | 'down'>('')
+  return (
+    <div className="af-msg">
+      <p>弹性开关的参数是：拉长 1.3 倍，轨道颜色 280ms 渐变，松手弹簧回弹。</p>
+      <div className="af-msg-acts">
+        <button onClick={() => { setCopied(true); setTimeout(() => setCopied(false), 1600) }}>
+          {copied ? '✓' : '⧉'}
+        </button>
+        <button className={vote === 'up' ? 'on' : ''} onClick={() => setVote(vote === 'up' ? '' : 'up')}>👍</button>
+        <button className={vote === 'down' ? 'on' : ''} onClick={() => setVote(vote === 'down' ? '' : 'down')}>👎</button>
+        <button>↻</button>
+      </div>
+    </div>
+  )
+}
+
 const DEMOS: Record<string, () => ReactNode> = {
   magnetic: () => <Magnetic />,
   switch: () => <ElasticSwitch />,
@@ -2319,6 +3208,46 @@ const DEMOS: Record<string, () => ReactNode> = {
   fillbutton: () => <FillButton />,
   imagezoom: () => <ImageZoom />,
   scrollstory: () => <ScrollStory />,
+  flip: () => <FlipList />,
+  stagger: () => <StaggerGrid />,
+  lottie: () => <VectorPlayer />,
+  canvasdrag: () => <CanvasDrag />,
+  springfollow: () => <SpringFollow />,
+  diagram: () => <DiagramDraw />,
+  tilt3d: () => <TiltCard />,
+  agenttrace: () => <AgentTrace />,
+  avatarstack: () => <AvatarStack />,
+  breadcrumb: () => <Breadcrumb />,
+  codeblock: () => <CodeBlock />,
+  colorpicker: () => <ColorPicker />,
+  commentthread: () => <CommentThread />,
+  decisioninbox: () => <DecisionInbox />,
+  emaildraft: () => <EmailDraft />,
+  filtermenu: () => <FilterMenu />,
+  hovercard: () => <HoverCard />,
+  notifstack: () => <NotifStack />,
+  otp: () => <OtpInput />,
+  pagination: () => <Pagination />,
+  profilemenu: () => <ProfileMenu />,
+  progresstracker: () => <ProgressTracker />,
+  rating: () => <Rating />,
+  reactionbar: () => <ReactionBar />,
+  smartrec: () => <SmartRec />,
+  taginput: () => <TagInput />,
+  thinking: () => <ThinkingLoader />,
+  timepicker: () => <TimePicker />,
+  tipspanel: () => <TipsPanel />,
+  tooltip: () => <TooltipDemo />,
+  treeview: () => <TreeView />,
+  changesummary: () => <ChangeSummary />,
+  logomarquee: () => <LogoMarquee />,
+  testimonial: () => <TestimonialWall />,
+  ticker: () => <NumberTicker />,
+  textreveal: () => <TextReveal />,
+  gridbg: () => <GridBg />,
+  kbd: () => <KbdDemo />,
+  numberinput: () => <NumberInput />,
+  msgactions: () => <MsgActions />,
 }
 
 export function Demo({ id }: { id: string }) {
