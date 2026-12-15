@@ -861,7 +861,7 @@ function EyeCare() {
     <div className="eyecare-demo">
       <svg className="eyecare-hills" viewBox="0 0 272 148" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 96 Q60 62 128 84 T272 76 V148 H0 Z" fill="#e3ecdf" />
-        <path d="M0 116 Q72 88 148 104 T272 100 V148 H0 Z" fill="#cfdfc9" />
+        <path d="M0 137 Q72 88 148 104 T272 100 V148 H0 Z" fill="#cfdfc9" />
         <circle cx="228" cy="34" r="13" fill="#f2cf92" />
       </svg>
       <span className="eyecare-ripple r1" />
@@ -1516,14 +1516,14 @@ function PinPad() {
     const next = (pin + k).slice(0, 4)
     setPin(next)
     if (next.length === 4) {
-      const ok = next === '1234'
+      const ok = next === '1374'
       setState(ok ? 'ok' : 'err')
       window.setTimeout(() => { setPin(''); setState('idle') }, ok ? 1400 : 700)
     }
   }
   return (
     <div className="ct-pin">
-      <p className="ct-pin-hint">{state === 'ok' ? '✓ 已解锁' : state === 'err' ? '密码不对，再试一次' : '输入大屏 PIN（试试 1234）'}</p>
+      <p className="ct-pin-hint">{state === 'ok' ? '✓ 已解锁' : state === 'err' ? '密码不对，再试一次' : '输入大屏 PIN（试试 1374）'}</p>
       <div className={`ct-pin-dots ${state}`}>
         {[0, 1, 2, 3].map((i) => (
           <i key={i} className={i < pin.length ? 'filled' : ''} />
@@ -2137,7 +2137,7 @@ function TextMarquee() {
 
 function StatsRow() {
   const stats = [
-    { v: 116, suffix: ' 个', label: '能点的组件' },
+    { v: 137, suffix: ' 个', label: '能点的组件' },
     { v: 9, suffix: ' 类', label: '组件分类' },
     { v: 100, suffix: '%', label: '带参数护栏' },
   ]
@@ -2449,7 +2449,7 @@ function TiltCard() {
           <span>移动倾斜 · 点击翻面</span>
         </div>
         <div className="an-tilt-face back">
-          <strong>116 个</strong>
+          <strong>137 个</strong>
           <span>参数决定手感</span>
         </div>
       </div>
@@ -2702,7 +2702,7 @@ function OtpInput() {
     setVals(next)
     setErr(false)
     if (digits && i < 5) refs.current[i + 1]?.focus()
-    if (next.every(Boolean) && next.join('') !== '123456') {
+    if (next.every(Boolean) && next.join('') !== '137456') {
       setErr(true)
       setTimeout(() => { setVals(['', '', '', '', '', '']); refs.current[0]?.focus() }, 650)
     }
@@ -2718,7 +2718,7 @@ function OtpInput() {
           />
         ))}
       </div>
-      <span>{err ? '验证码不对，再试一次' : '试试输入 123456，或粘贴整串'}</span>
+      <span>{err ? '验证码不对，再试一次' : '试试输入 137456，或粘贴整串'}</span>
     </div>
   )
 }
@@ -2809,7 +2809,7 @@ function ReactionBar() {
   return (
     <div className="af-reactions">
       <button className={liked ? 'liked' : ''} onClick={() => setLiked((l) => !l)}>
-        {liked ? '♥' : '♡'} {liked ? 129 : 128}
+        {liked ? '♥' : '♡'} {liked ? 137 : 128}
       </button>
       <button>💬 24</button>
       <button>↻ 36</button>
@@ -3024,7 +3024,7 @@ function TestimonialWall() {
   )
 }
 function NumberTicker() {
-  const [val, setVal] = useState(116)
+  const [val, setVal] = useState(137)
   const digits = String(val).padStart(3, '0').split('')
   return (
     <div className="af-ticker-wrap">
@@ -3123,6 +3123,487 @@ function MsgActions() {
         <button className={vote === 'down' ? 'on' : ''} onClick={() => setVote(vote === 'down' ? '' : 'down')}>👎</button>
         <button>↻</button>
       </div>
+    </div>
+  )
+}
+
+
+const BA_CASES = [
+  {
+    title: '首屏文案精简对比',
+    before: '本产品是一款面向广大设计师与产品团队用户的一站式产品素材以及设计管理工具，涵盖素材管理、设计风格提炼、原型设计和需求文档编写等诸多功能模块，致力于为用户提供全方位的服务体验。',
+    after: '一站式产品素材和设计管理工具：素材管理 → 设计风格提炼 → 原型和需求文档编写。',
+  },
+  {
+    title: '按钮文案对比',
+    before: '点击此处以提交您当前所填写的全部表单信息并完成后续流程',
+    after: '提交',
+  },
+  {
+    title: '空状态文案对比',
+    before: '当前暂无任何相关数据记录，请您在完成相关操作之后再返回本页面进行查看。',
+    after: '还没有数据，先创建一个吧。',
+  },
+]
+function BeforeAfter() {
+  const [idx, setIdx] = useState(0)
+  const [after, setAfter] = useState(true)
+  const c = BA_CASES[idx]
+  const move = (dir: number) => setIdx((idx + dir + BA_CASES.length) % BA_CASES.length)
+  return (
+    <div className="ba-wrap">
+      <button className="ba-arrow" onClick={() => move(-1)} aria-label="上一个案例">‹</button>
+      <div className="ba-card">
+        <div className="ba-head">
+          <strong>{c.title}</strong>
+          <div className="ba-seg">
+            <button className={!after ? 'on' : ''} onClick={() => setAfter(false)}>优化前</button>
+            <button className={after ? 'on' : ''} onClick={() => setAfter(true)}>优化后</button>
+          </div>
+        </div>
+        <p className="ba-body" key={`${idx}-${after}`}>{after ? c.after : c.before}</p>
+        <div className="ba-dots">
+          {BA_CASES.map((_, i) => <i key={i} className={i === idx ? 'on' : ''} />)}
+        </div>
+      </div>
+      <button className="ba-arrow" onClick={() => move(1)} aria-label="下一个案例">›</button>
+    </div>
+  )
+}
+
+
+function ChangelogCard() {
+  const rows = [
+    { date: '2026-12-15', ver: 'v1.0.4', title: '新增 8 套官网动态风格与实时更新', items: ['网页、小程序、APP 三端示例全面支持卡片微动效', '支持实时自动检测更新并在顶栏一键升级'] },
+    { date: '2026-12-08', ver: 'v1.0.3', title: '组件库扩到 116 个', items: ['新增 AI / 落地页 / 数据三个分类', '首屏视差分层，卡片可 3D 倾斜'] },
+  ]
+  return (
+    <div className="clc-wrap">
+      {rows.map((r) => (
+        <div className="clc-row" key={r.ver}>
+          <span className="clc-date">{r.date}</span>
+          <div>
+            <div className="clc-head"><code>{r.ver}</code><strong>{r.title}</strong></div>
+            <ul>{r.items.map((i) => <li key={i}>{i}</li>)}</ul>
+          </div>
+        </div>
+      ))}
+    </div>
+  )
+}
+function Dock() {
+  const [on, setOn] = useState(0)
+  const items = ['改文字', '换风格', '导出 HTML']
+  return (
+    <div className="dock-stage">
+      <div className="dock">
+        {items.map((t, i) => (
+          <button key={t} className={on === i ? 'on' : ''} onClick={() => setOn(i)}>{t}</button>
+        ))}
+        <i />
+        <button className="dock-main">推到飞书</button>
+      </div>
+    </div>
+  )
+}
+function ContextChips() {
+  const [chips, setChips] = useState([
+    { name: 'Linear 极光官网.md', color: '#5b8db8' },
+    { name: '需求模板.md', color: '#7fae7a' },
+    { name: '品牌色板.json', color: '#e85d1f' },
+  ])
+  const pool = ['竞品截图.png', '用户访谈.txt', '定价表.csv']
+  const add = () => {
+    const next = pool.find((n) => !chips.some((c) => c.name === n))
+    if (next) setChips([...chips, { name: next, color: '#b85b7a' }])
+  }
+  return (
+    <div className="cc-box">
+      <div className="cc-row">
+        {chips.map((c) => (
+          <span className="cc-chip" key={c.name}>
+            <i style={{ background: c.color }} />{c.name}
+            <button onClick={() => setChips(chips.filter((x) => x.name !== c.name))} aria-label="移除">×</button>
+          </span>
+        ))}
+        <button className="cc-add" onClick={add}>+ 添加上下文</button>
+      </div>
+      <p className="cc-ph">基于以上参考，帮我生成首页和定价区原型…</p>
+    </div>
+  )
+}
+function ThinkingFold() {
+  const [open, setOpen] = useState(true)
+  return (
+    <div className="tf-card">
+      <button className="tf-head" onClick={() => setOpen(!open)}>
+        <i /><span>已完成深度思考 · 用时 3.4 秒</span><em>{open ? '收起' : '展开'}</em>
+      </button>
+      <div className={`tf-body${open ? ' open' : ''}`}>
+        <ol>
+          <li>读取当前风格卡 DESIGN.md 与原页面源码</li>
+          <li>校验色值对比度（全部达到 WCAG AA 标准）</li>
+          <li>按单文件 HTML 约束组装可点击交互原型</li>
+        </ol>
+      </div>
+    </div>
+  )
+}
+function FilterBar() {
+  const [on, setOn] = useState(0)
+  const [q, setQ] = useState('')
+  const tabs = ['全部 24', '网页', '小程序', 'APP']
+  return (
+    <div className="fb-bar">
+      <div className="fb-seg">
+        {tabs.map((t, i) => (
+          <button key={t} className={on === i ? 'on' : ''} onClick={() => setOn(i)}>{t}</button>
+        ))}
+      </div>
+      <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="搜索…" />
+      <button className="fb-new">新建</button>
+    </div>
+  )
+}
+function Bento() {
+  return (
+    <div className="bento">
+      <div className="bento-big">
+        <span>核心能力</span>
+        <strong>本地唯一真相</strong>
+        <p>风格卡、原型和文档全都是本地标准文件，任意 Agent 可直接读写。</p>
+        <code>~/Documents/styles/ · prototypes/</code>
+      </div>
+      <div className="bento-col">
+        <div className="bento-small">
+          <strong className="bento-num">137 个</strong>
+          <p>九个分类的组件，参数与 Prompt 齐全</p>
+        </div>
+        <div className="bento-small">
+          <strong>所见即改字</strong>
+          <p>点预览里的文字直接改并写回源码</p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+
+function PricingCards() {
+  const plans = [
+    { name: '个人', price: '免费', unit: '', feats: ['3 个项目', '基础风格卡', '社区支持'], cta: '开始使用', hot: false },
+    { name: '专业', price: '¥39', unit: '/月', feats: ['无限项目', '全部风格卡', '优先支持'], cta: '免费试用 14 天', hot: true },
+    { name: '团队', price: '¥99', unit: '/人', feats: ['共享风格库', '权限管理', '专属顾问'], cta: '联系销售', hot: false },
+  ]
+  return (
+    <div className="pc-row">
+      {plans.map((pl) => (
+        <div className={`pc-card${pl.hot ? ' hot' : ''}`} key={pl.name}>
+          {pl.hot && <span className="pc-badge">最受欢迎</span>}
+          <span className="pc-name">{pl.name}</span>
+          <div className="pc-price">{pl.price}<small>{pl.unit}</small></div>
+          <ul>{pl.feats.map((f) => <li key={f}>{f}</li>)}</ul>
+          <button className={pl.hot ? 'pc-cta hot' : 'pc-cta'}>{pl.cta}</button>
+        </div>
+      ))}
+    </div>
+  )
+}
+function KpiCards() {
+  const kpis = [
+    { name: '销售额', val: '¥86.2万', trend: '↑ 12.4% 环比', cls: 'up' },
+    { name: '订单数', val: '3,902', trend: '↑ 5.1% 环比', cls: 'up' },
+    { name: '转化率', val: '4.8%', trend: '↓ 0.6% 环比', cls: 'down' },
+    { name: '客单价', val: '¥216', trend: '持平', cls: 'flat' },
+  ]
+  return (
+    <div className="kpi-row">
+      {kpis.map((k) => (
+        <div className="kpi-card" key={k.name}>
+          <span>{k.name}</span>
+          <strong>{k.val}</strong>
+          <em className={k.cls}>{k.trend}</em>
+        </div>
+      ))}
+    </div>
+  )
+}
+function UndoBar() {
+  const [state, setState] = useState<'idle' | 'gone' | 'back'>('idle')
+  return (
+    <div className="undo-stage">
+      {state !== 'gone' ? (
+        <div className="undo-item">
+          <span>会员中心原型</span>
+          <button onClick={() => setState('gone')}>删除</button>
+        </div>
+      ) : (
+        <div className="undo-bar">
+          <i /><span>已移到废纸篓「会员中心原型」</span>
+          <button onClick={() => setState('back')}>撤销</button>
+        </div>
+      )}
+      {state === 'back' && <p className="undo-note">已恢复</p>}
+    </div>
+  )
+}
+function AgentSteps() {
+  const [confirmed, setConfirmed] = useState(false)
+  const steps = [
+    { text: '读取 CRM 中本周的 126 条订单', st: 'done' },
+    { text: '按区域汇总并生成 3 张图表', st: 'done' },
+    { text: confirmed ? '撰写周报正文' : '撰写周报正文', st: confirmed ? 'done' : 'doing' },
+    { text: '发送给销售团队 12 人', st: confirmed ? 'doing' : 'todo' },
+  ]
+  return (
+    <div className="as-card">
+      <strong>正在整理本周销售周报</strong>
+      <ul>
+        {steps.map((s) => (
+          <li key={s.text} className={s.st}>
+            <i>{s.st === 'done' ? '✓' : ''}</i>{s.text}
+            {s.st === 'doing' && <em>进行中</em>}
+          </li>
+        ))}
+      </ul>
+      {!confirmed ? (
+        <div className="as-confirm">
+          <span>下一步会发送邮件给 12 人，是否继续？</span>
+          <button className="as-ghost">先预览</button>
+          <button className="as-main" onClick={() => setConfirmed(true)}>确认发送</button>
+        </div>
+      ) : (
+        <div className="as-confirm done"><span>已确认，正在发送…</span></div>
+      )}
+    </div>
+  )
+}
+function AiResult() {
+  const [fb, setFb] = useState('')
+  return (
+    <div className="ar-card">
+      <div className="ar-head"><i>AI</i><span>AI 助手 · 用时 3 秒</span></div>
+      <p>根据上季度数据，复购率下降主要来自新客，30 天内二次购买的比例从 18% 降到 12%。建议优先优化首单后的召回节奏。</p>
+      <div className="ar-refs">
+        <button>[1] 季度经营报表</button>
+        <button>[2] 用户分群数据</button>
+      </div>
+      <div className="ar-foot">
+        <button>重新生成</button>
+        <button>复制</button>
+        <button className={fb === 'up' ? 'on' : ''} onClick={() => setFb('up')}>有用</button>
+        <button className={fb === 'down' ? 'on' : ''} onClick={() => setFb('down')}>没用</button>
+        <span>内容由 AI 生成，请核对关键数据</span>
+      </div>
+    </div>
+  )
+}
+function AiInput() {
+  const [text, setText] = useState('')
+  const examples = ['生成登录注册流程', '做一个数据看板', '把这张截图变成页面']
+  return (
+    <div className="ai-wrap">
+      <div className="ai-box">
+        <textarea
+          value={text}
+          onChange={(e) => setText(e.target.value)}
+          placeholder="描述你想要的页面，比如：一个会员中心，展示等级、积分和权益"
+          rows={2}
+        />
+        <div className="ai-bar">
+          <button className="ai-attach">+ 添加附件</button>
+          <span className="ai-file">需求文档.pdf</span>
+          <span className="ai-model">模型：标准</span>
+          <button className="ai-send" aria-label="发送">↑</button>
+        </div>
+      </div>
+      <div className="ai-examples">
+        {examples.map((e) => (
+          <button key={e} onClick={() => setText(e)}>{e}</button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+
+function UploadQueue() {
+  const [pct, setPct] = useState(68)
+  const [failed, setFailed] = useState(true)
+  return (
+    <div className="uq-wrap">
+      <button className="uq-drop" onClick={() => setPct(Math.min(100, pct + 16))}>
+        <span className="uq-icon">↑</span>
+        <strong>拖入截图或 HTML 文件</strong>
+        <small>也可以直接粘贴截图（点这里模拟上传）</small>
+      </button>
+      <div className="uq-row">
+        <i className="uq-thumb" />
+        <div className="uq-main">
+          <div className="uq-line"><span>首页截图.png</span><em>{pct >= 100 ? '已完成' : `${pct}%`}</em></div>
+          <div className="uq-bar"><i style={{ width: `${pct}%` }} /></div>
+        </div>
+      </div>
+      <div className="uq-row">
+        <i className="uq-thumb err" />
+        <div className="uq-main">
+          <div className="uq-line"><span>landing.html</span>
+            {failed
+              ? <button className="uq-retry" onClick={() => setFailed(false)}>重试</button>
+              : <em className="ok">已完成</em>}
+          </div>
+          {failed && <p className="uq-err">上传失败，网络中断</p>}
+        </div>
+      </div>
+    </div>
+  )
+}
+function OrderConfirm() {
+  const [paid, setPaid] = useState(false)
+  return (
+    <div className="oc-card">
+      <div className="oc-item">
+        <i className="oc-icon">Pro</i>
+        <div><strong>Pro 买断版</strong><small>永久使用 · 后续版本免费更新</small></div>
+        <span>¥99</span>
+      </div>
+      <div className="oc-line"><span>早鸟优惠</span><em>-¥50</em></div>
+      <div className="oc-line total"><span>合计</span><strong>¥49</strong></div>
+      <div className="oc-pay"><i />微信支付<button>更换</button></div>
+      <button className="oc-btn" onClick={() => setPaid(true)}>{paid ? '支付成功 ✓' : '确认支付 ¥49'}</button>
+    </div>
+  )
+}
+function HeroCta() {
+  return (
+    <div className="hc-wrap">
+      <h4>十分钟画出能点的原型</h4>
+      <p>选一张风格卡，写一段需求，交给 Agent 就能生成高保真可交互页面。</p>
+      <div className="hc-btns">
+        <button className="hc-main">免费开始创建</button>
+        <button className="hc-ghost">看 2 分钟演示</button>
+      </div>
+      <small>无需注册 · 本地运行 · 数据不上传</small>
+    </div>
+  )
+}
+function MiniPlayer() {
+  const [playing, setPlaying] = useState(true)
+  const [pct, setPct] = useState(38)
+  return (
+    <div className="mp-bar">
+      <i className="mp-cover" />
+      <div className="mp-meta"><strong>产品设计的一百个细节</strong><small>第 12 期 · 空格</small></div>
+      <button onClick={() => { setPlaying(!playing); setPct(Math.min(100, pct + 6)) }} aria-label="暂停">{playing ? '❚❚' : '▶'}</button>
+      <button aria-label="下一首">⏭</button>
+      <div className="mp-progress"><i style={{ width: `${pct}%` }} /></div>
+    </div>
+  )
+}
+function Onboarding() {
+  const pages = [
+    { title: '挑一套风格', desc: '原型会照着它的配色、字体和组件来画。', hue: '#fdf0e7' },
+    { title: '写一段需求', desc: '像说话一样描述页面，Agent 负责落地。', hue: '#eef4ee' },
+    { title: '点着改细节', desc: '点预览里的文字直接改，写回源码。', hue: '#eef2f7' },
+  ]
+  const [idx, setIdx] = useState(0)
+  const page = pages[idx]
+  return (
+    <div className="ob-phone">
+      <button className="ob-skip" onClick={() => setIdx(2)}>跳过</button>
+      <div className="ob-art" style={{ background: page.hue }} key={idx}>
+        <i className="ob-card back" /><i className="ob-card front" />
+      </div>
+      <strong>{page.title}</strong>
+      <p>{page.desc}</p>
+      <div className="ba-dots">
+        {pages.map((_, i) => <i key={i} className={i === idx ? 'on' : ''} />)}
+      </div>
+      <button className="ob-next" onClick={() => setIdx(Math.min(2, idx + 1))}>
+        {idx === 2 ? '开始使用' : '下一步'}
+      </button>
+    </div>
+  )
+}
+function SplitCompare() {
+  const [pos, setPos] = useState(52)
+  const ref = useRef<HTMLDivElement>(null)
+  const move = (clientX: number) => {
+    const r = ref.current?.getBoundingClientRect()
+    if (!r) return
+    setPos(Math.max(6, Math.min(94, ((clientX - r.left) / r.width) * 100)))
+  }
+  return (
+    <div
+      className="sc-wrap" ref={ref}
+      onPointerDown={(e) => { (e.target as HTMLElement).setPointerCapture(e.pointerId); move(e.clientX) }}
+      onPointerMove={(e) => { if (e.buttons) move(e.clientX) }}
+    >
+      <div className="sc-side light">
+        <span className="sc-tag">改版前 · 浅色经典</span>
+        <div className="sc-metric"><small>转化率</small><strong>11.2%</strong></div>
+      </div>
+      <div className="sc-side dark" style={{ clipPath: `inset(0 0 0 ${pos}%)` }}>
+        <span className="sc-tag">改版后 · 暗夜聚焦</span>
+        <div className="sc-metric"><small>平均停留</small><strong>4m 26s</strong></div>
+      </div>
+      <div className="sc-handle" style={{ left: `${pos}%` }}><i>‹›</i></div>
+    </div>
+  )
+}
+function Pipeline() {
+  return (
+    <div className="pl-card">
+      <div className="pl-head">
+        <strong>发布流水线 · <code>main@84f2c1</code></strong>
+        <span>进行中 2/3</span>
+      </div>
+      <div className="pl-step done"><i>✓</i>编译与静态规范检查<em>1.4s</em></div>
+      <div className="pl-step doing">
+        <div className="pl-step-line"><i />同步静态资源至边缘节点<em>2.8s</em></div>
+        <pre>{'→ Uploading 12 objects to R2\n→ Invalidating edge cache…'}</pre>
+      </div>
+      <div className="pl-step todo"><i />线上健康检查与通知<em>待执行</em></div>
+    </div>
+  )
+}
+function MegaMenu() {
+  const [open, setOpen] = useState(true)
+  const items = [
+    { icon: '⬡', title: '风格提炼引擎', desc: '网页和截图一键转成 DESIGN.md' },
+    { icon: '▣', title: '可点击原型画布', desc: '点预览里的字直接改并写回源码' },
+    { icon: '▤', title: 'PRD 一键推飞书', desc: '对照原型和模板自动成稿' },
+  ]
+  return (
+    <div className="mm-wrap">
+      <div className="mm-nav">
+        <strong><i className="mm-logo" />PromptUI</strong>
+        <button className={open ? 'on' : ''} onClick={() => setOpen(!open)}>产品 {open ? '⌃' : '⌄'}</button>
+        <button>风格库</button>
+        <button>定价</button>
+        <span className="mm-kbd">⌘K</span>
+        <button className="mm-main">免费开始</button>
+      </div>
+      {open && (
+        <div className="mm-panel">
+          <div className="mm-list">
+            {items.map((it) => (
+              <button key={it.title}>
+                <i>{it.icon}</i>
+                <span><strong>{it.title}</strong><small>{it.desc}</small></span>
+                <em>→</em>
+              </button>
+            ))}
+          </div>
+          <div className="mm-side">
+            <span className="mm-new">NEW · v2.0</span>
+            <div className="mm-thumb"><i /><i /></div>
+            <strong>新增液态玻璃动效库</strong>
+            <small>60fps 微交互即复制即用</small>
+            <a>查看更新日志 →</a>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -3248,6 +3729,27 @@ const DEMOS: Record<string, () => ReactNode> = {
   kbd: () => <KbdDemo />,
   numberinput: () => <NumberInput />,
   msgactions: () => <MsgActions />,
+  beforeafter: () => <BeforeAfter />,
+  changelogcard: () => <ChangelogCard />,
+  dock: () => <Dock />,
+  contextchips: () => <ContextChips />,
+  thinkingfold: () => <ThinkingFold />,
+  filterbar: () => <FilterBar />,
+  bento: () => <Bento />,
+  pricingcards: () => <PricingCards />,
+  kpicards: () => <KpiCards />,
+  undobar: () => <UndoBar />,
+  agentsteps: () => <AgentSteps />,
+  airesult: () => <AiResult />,
+  aiinput: () => <AiInput />,
+  uploadqueue: () => <UploadQueue />,
+  orderconfirm: () => <OrderConfirm />,
+  herocta: () => <HeroCta />,
+  miniplayer: () => <MiniPlayer />,
+  onboarding: () => <Onboarding />,
+  splitcompare: () => <SplitCompare />,
+  pipeline: () => <Pipeline />,
+  megamenu: () => <MegaMenu />,
 }
 
 export function Demo({ id }: { id: string }) {
