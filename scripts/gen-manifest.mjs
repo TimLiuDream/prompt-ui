@@ -10,7 +10,7 @@ const catName = Object.fromEntries(cats.map((c) => [c.id, c.name]))
 const body = src.slice(src.indexOf('export const ITEMS'))
 const chunks = body.split(/\n  \{\n|\n  \{ id: '/).slice(1)
 const field = (chunk, key) => {
-  const m = chunk.match(new RegExp(`${key}: '((?:[^'\\\\]|\\\\.)*)'`))
+  const m = chunk.match(new RegExp(`${key}:\\s*'((?:[^'\\\\]|\\\\.)*)'`))
   return m ? m[1].replace(/\\'/g, "'") : ''
 }
 const items = chunks.map((chunk) => {

@@ -2137,8 +2137,8 @@ function TextMarquee() {
 
 function StatsRow() {
   const stats = [
-    { v: 158, suffix: ' 个', label: '能点的组件' },
-    { v: 10, suffix: ' 类', label: '组件分类' },
+    { v: 166, suffix: ' 个', label: '能点的组件' },
+    { v: 11, suffix: ' 类', label: '组件分类' },
     { v: 100, suffix: '%', label: '带参数护栏' },
   ]
   const [vals, setVals] = useState([0, 0, 0])
@@ -2449,7 +2449,7 @@ function TiltCard() {
           <span>移动倾斜 · 点击翻面</span>
         </div>
         <div className="an-tilt-face back">
-          <strong>158 个</strong>
+          <strong>166 个</strong>
           <span>参数决定手感</span>
         </div>
       </div>
@@ -3024,7 +3024,7 @@ function TestimonialWall() {
   )
 }
 function NumberTicker() {
-  const [val, setVal] = useState(158)
+  const [val, setVal] = useState(166)
   const digits = String(val).padStart(3, '0').split('')
   return (
     <div className="af-ticker-wrap">
@@ -3841,6 +3841,138 @@ function ThemeToggle() {
   )
 }
 
+function PortfolioHero() {
+  return (
+    <div className="tpl-hero">
+      <span className="tpl-badge"><i />开放合作中</span>
+      <h4>你好，我是 Tim</h4>
+      <p>独立开发者 · 做 AI 工具与好看的界面。白天写代码，晚上陪两个儿子读绘本。</p>
+      <div className="hc-btns">
+        <button className="hc-main">看我的作品</button>
+        <button className="hc-ghost">联系我</button>
+      </div>
+      <div className="tpl-social"><span>GitHub</span><span>X / Twitter</span><span>微信公众号</span></div>
+    </div>
+  )
+}
+function WorkGrid() {
+  const works = [
+    { t: 'Prompt UI 组件库', tag: '开源 · 166 个组件', c: 'linear-gradient(135deg,#f6e3d3,#f0a35e)' },
+    { t: 'DadHustle 工作台', tag: '自托管 · 情报与资产', c: 'linear-gradient(135deg,#e8efe4,#9db98f)' },
+    { t: 'TinyTrophies', tag: '家庭积分 · PWA', c: 'linear-gradient(135deg,#f3e8ef,#c49bb8)' },
+    { t: 'ccTeacher', tag: '教师工作台', c: 'linear-gradient(135deg,#e6ecf3,#8fa8c4)' },
+  ]
+  return (
+    <div className="tpl-grid">
+      {works.map((w) => (
+        <button key={w.t} className="tpl-work">
+          <i style={{ background: w.c }} />
+          <strong>{w.t}</strong>
+          <small>{w.tag}</small>
+        </button>
+      ))}
+    </div>
+  )
+}
+function CaseCard() {
+  return (
+    <div className="tpl-case">
+      <i className="tpl-case-img" />
+      <div>
+        <span className="tpl-case-tag">案例 · 组件库</span>
+        <strong>让 AI 自己来挑组件</strong>
+        <p>背景：AI 写的界面总有廉价味。做法：158 个组件带参数与 Prompt，再给 llms.txt 索引。</p>
+        <div className="tpl-case-num"><strong>166</strong><span>个组件 · 11 个分类</span></div>
+        <div className="tpl-tags"><span>React</span><span>TypeScript</span><span>llms.txt</span></div>
+      </div>
+    </div>
+  )
+}
+function AboutSplit() {
+  return (
+    <div className="tpl-about">
+      <i className="tpl-photo">Tim</i>
+      <div>
+        <strong>关于我</strong>
+        <p>前 Golang 程序员，现居家做 <b>Web3 与 AI</b>。相信好看和好用可以同时成立，标准写死、反馈要快。</p>
+        <div className="tpl-about-nums">
+          <span><strong>10+</strong>年开发</span>
+          <span><strong>30+</strong>个项目</span>
+          <span><strong>2</strong>个儿子</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+function SkillMatrix() {
+  const groups = [
+    { g: '语言', items: ['Go', 'TypeScript', 'Python'] },
+    { g: '前端', items: ['React', 'Vite', '动效设计'] },
+    { g: '工具', items: ['Claude Code', 'MCP', 'llms.txt'] },
+  ]
+  return (
+    <div className="tpl-skills">
+      {groups.map((row) => (
+        <div key={row.g} className="tpl-skill-row">
+          <span>{row.g}</span>
+          <div>{row.items.map((i) => <button key={i}>{i}</button>)}</div>
+        </div>
+      ))}
+    </div>
+  )
+}
+function CareerTimeline() {
+  const rows = [
+    { y: '2024 — 现在', t: '独立开发 · AI 工具', d: '组件库、情报站、家庭积分系统，全部自托管上线', now: true },
+    { y: '2019 — 2024', t: '后端工程师 · Golang', d: '高并发服务与内部工具平台' },
+    { y: '2016 — 2019', t: '全栈开发', d: '从页面到部署一条龙' },
+  ]
+  return (
+    <div className="tpl-timeline">
+      {rows.map((r) => (
+        <div key={r.y} className={r.now ? 'now' : ''}>
+          <i />
+          <span>{r.y}</span>
+          <div><strong>{r.t}</strong><p>{r.d}</p></div>
+        </div>
+      ))}
+    </div>
+  )
+}
+function ContactCta() {
+  const [copied, setCopied] = useState(false)
+  return (
+    <div className="tpl-contact">
+      <h4>有想法？一起把它做出来。</h4>
+      <button className="tpl-email" onClick={() => { setCopied(true); setTimeout(() => setCopied(false), 1600) }}>
+        hello@timliu.xyz <span>{copied ? '✓ 已复制' : '复制'}</span>
+      </button>
+      <div className="tpl-social"><span>GitHub</span><span>X / Twitter</span><span>视频号</span></div>
+    </div>
+  )
+}
+function PortfolioFull() {
+  const [sec, setSec] = useState(0)
+  const secs = ['首屏', '作品', '关于', '经历', '联系']
+  return (
+    <div className="tpl-full">
+      <div className="tpl-full-nav">
+        <strong>Tim.</strong>
+        {secs.map((s, i) => (
+          <button key={s} className={sec === i ? 'on' : ''} onClick={() => setSec(i)}>{s}</button>
+        ))}
+      </div>
+      <div className="tpl-full-body" key={sec}>
+        {sec === 0 && <><h4>你好，我是 Tim</h4><p>独立开发者 · AI 工具与好看的界面</p><button className="hc-main">看我的作品</button></>}
+        {sec === 1 && <div className="tpl-full-works"><i /><i /><i /></div>}
+        {sec === 2 && <p className="tpl-full-text">前 Golang 程序员，现居家做 Web3 与 AI。好看 + 好用，标准写死给它执行。</p>}
+        {sec === 3 && <p className="tpl-full-text">2024 — 现在 独立开发<br />2019 — 2024 后端工程师</p>}
+        {sec === 4 && <><h4>一起把它做出来</h4><button className="hc-main">hello@timliu.xyz</button></>}
+      </div>
+    </div>
+  )
+}
+
 const DEMOS: Record<string, () => ReactNode> = {
   magnetic: () => <Magnetic />,
   switch: () => <ElasticSwitch />,
@@ -4004,6 +4136,14 @@ const DEMOS: Record<string, () => ReactNode> = {
   voiceorb: () => <VoiceOrb />,
   holdconfirm: () => <HoldConfirm />,
   themetoggle: () => <ThemeToggle />,
+  portfoliohero: () => <PortfolioHero />,
+  workgrid: () => <WorkGrid />,
+  casecard: () => <CaseCard />,
+  aboutsplit: () => <AboutSplit />,
+  skillmatrix: () => <SkillMatrix />,
+  careertimeline: () => <CareerTimeline />,
+  contactcta: () => <ContactCta />,
+  portfoliofull: () => <PortfolioFull />,
 }
 
 export function Demo({ id }: { id: string }) {

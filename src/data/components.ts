@@ -1,4 +1,4 @@
-export type CategoryId = 'button' | 'card' | 'nav' | 'form' | 'modal' | 'loading' | 'ai' | 'landing' | 'data' | 'motion'
+export type CategoryId = 'button' | 'card' | 'nav' | 'form' | 'modal' | 'loading' | 'ai' | 'landing' | 'data' | 'motion' | 'template'
 
 export interface Category {
   id: CategoryId
@@ -19,6 +19,7 @@ export const CATEGORIES: Category[] = [
   { id: 'landing', name: '落地页', en: 'Landing', blurb: '视差 Hero、定价表、大字页脚' },
   { id: 'data', name: '数据', en: 'Data', blurb: '图表、排行榜、资产净值' },
   { id: 'motion', name: '动效', en: 'Motion', blurb: '灵动岛、礼花、长按蓄力' },
+  { id: 'template', name: '模板', en: 'Templates', blurb: '个人主页、作品集整页' },
 ]
 
 export interface ComponentItem {
@@ -1507,5 +1508,53 @@ export const ITEMS: ComponentItem[] = [
     scene: '深浅色主题切换的过渡。', params: '切换时全卡颜色**过渡约 450ms**，太阳/月亮图标旋转变形；不闪白。',
     prompt: '做一个昼夜主题丝滑切换动效：切换时全卡颜色过渡约 450ms，太阳/月亮图标旋转变形；不闪白。 动效克制、跟手，尊重 prefers-reduced-motion，状态变化要有真实反馈不做假动画。',
     tags: ['动效'], accent: '#e85d1f',
+  },
+  {
+    id: 'portfoliohero', cat: 'template', name: '个人主页首屏', en: 'Portfolio Hero',
+    scene: '个人主页第一屏：名字、身份、一句话、双按钮、社交链接。', params: '大标题名字 **48px+**，身份标签胶囊，一句话定位不超过 **30 字**；主按钮看作品、次按钮联系我；底部社交链接一排。',
+    prompt: '做一个个人主页首屏：大标题名字 48px+，身份标签胶囊，一句话定位不超过 30 字；主按钮看作品、次按钮联系我；底部社交链接一排。 配色暖米白底、白面板、墨字、单点缀烧橙 #E85D1F，禁止蓝紫渐变；文案用真实占位（名字{你的名字}、身份{你的身份}），不要 Lorem ipsum。',
+    tags: ['模板', '个人主页', '作品集'], accent: '#e85d1f',
+  },
+  {
+    id: 'workgrid', cat: 'template', name: '作品集网格', en: 'Work Grid',
+    scene: '作品集列表：封面、标题、标签，悬停放大。', params: '双列网格，封面比例 **4:3**，悬停封面放大 **1.05** 约 400ms；标题下标签小字；首件可跨列做精选。',
+    prompt: '做一个作品集网格：双列网格，封面比例 4:3，悬停封面放大 1.05 约 400ms；标题下标签小字；首件可跨列做精选。 配色暖米白底、白面板、墨字、单点缀烧橙 #E85D1F，禁止蓝紫渐变；文案用真实占位（名字{你的名字}、身份{你的身份}），不要 Lorem ipsum。',
+    tags: ['模板', '个人主页', '作品集'], accent: '#e85d1f',
+  },
+  {
+    id: 'casecard', cat: 'template', name: '项目案例卡', en: 'Case Study Card',
+    scene: '单个项目深讲：背景、做法、结果数字。', params: '左图右文，**结果数字最大**（如转化 +38%）；背景/做法各一句；底部技术标签 + 查看链接。',
+    prompt: '做一个项目案例卡：左图右文，结果数字最大（如转化 +38%）；背景/做法各一句；底部技术标签 + 查看链接。 配色暖米白底、白面板、墨字、单点缀烧橙 #E85D1F，禁止蓝紫渐变；文案用真实占位（名字{你的名字}、身份{你的身份}），不要 Lorem ipsum。',
+    tags: ['模板', '个人主页', '作品集'], accent: '#e85d1f',
+  },
+  {
+    id: 'aboutsplit', cat: 'template', name: '关于我双栏', en: 'About Split',
+    scene: '关于我区块：照片与自述并排。', params: '左照片圆角 **20px** 微旋转，右自述三段内；关键经历加粗；底部一排小数据（年限/项目/客户）。',
+    prompt: '做一个关于我双栏：左照片圆角 20px 微旋转，右自述三段内；关键经历加粗；底部一排小数据（年限/项目/客户）。 配色暖米白底、白面板、墨字、单点缀烧橙 #E85D1F，禁止蓝紫渐变；文案用真实占位（名字{你的名字}、身份{你的身份}），不要 Lorem ipsum。',
+    tags: ['模板', '个人主页', '作品集'], accent: '#e85d1f',
+  },
+  {
+    id: 'skillmatrix', cat: 'template', name: '技能矩阵', en: 'Skill Matrix',
+    scene: '技能展示：分组标签云，不打虚假百分比。', params: '按组分行（语言/框架/工具），标签胶囊悬停描边变主色；**不写熟练度百分比**，用项目数或年限背书。',
+    prompt: '做一个技能矩阵：按组分行（语言/框架/工具），标签胶囊悬停描边变主色；不写熟练度百分比，用项目数或年限背书。 配色暖米白底、白面板、墨字、单点缀烧橙 #E85D1F，禁止蓝紫渐变；文案用真实占位（名字{你的名字}、身份{你的身份}），不要 Lorem ipsum。',
+    tags: ['模板', '个人主页', '作品集'], accent: '#e85d1f',
+  },
+  {
+    id: 'careertimeline', cat: 'template', name: '经历时间线', en: 'Career Timeline',
+    scene: '工作经历纵向时间线。', params: '左侧竖线 + 节点圆点，当前职位节点主色脉冲；每段年份等宽、职位加粗、成果一句带数字。',
+    prompt: '做一个经历时间线：左侧竖线 + 节点圆点，当前职位节点主色脉冲；每段年份等宽、职位加粗、成果一句带数字。 配色暖米白底、白面板、墨字、单点缀烧橙 #E85D1F，禁止蓝紫渐变；文案用真实占位（名字{你的名字}、身份{你的身份}），不要 Lorem ipsum。',
+    tags: ['模板', '个人主页', '作品集'], accent: '#e85d1f',
+  },
+  {
+    id: 'contactcta', cat: 'template', name: '联系合作区', en: 'Contact CTA',
+    scene: '主页收尾：合作邀约 + 邮箱一键复制。', params: '大字邀约一句，邮箱做成**可复制胶囊**（点击变对勾），社交链接次级；背景与全站拉开一档。',
+    prompt: '做一个联系合作区：大字邀约一句，邮箱做成可复制胶囊（点击变对勾），社交链接次级；背景与全站拉开一档。 配色暖米白底、白面板、墨字、单点缀烧橙 #E85D1F，禁止蓝紫渐变；文案用真实占位（名字{你的名字}、身份{你的身份}），不要 Lorem ipsum。',
+    tags: ['模板', '个人主页', '作品集'], accent: '#e85d1f',
+  },
+  {
+    id: 'portfoliofull', cat: 'template', name: '个人主页整页模板', en: 'Portfolio Full Page',
+    scene: '整页成套：首屏+作品+关于+经历+联系，一条 Prompt 出全页。', params: '五段顺序固定：首屏→作品集→关于我→经历→联系；全站单色系单点缀，段间留白 **96px**；导航锚点平滑滚动。',
+    prompt: '做一个个人主页整页模板：五段顺序固定：首屏→作品集→关于我→经历→联系；全站单色系单点缀，段间留白 96px；导航锚点平滑滚动。 配色暖米白底、白面板、墨字、单点缀烧橙 #E85D1F，禁止蓝紫渐变；文案用真实占位（名字{你的名字}、身份{你的身份}），不要 Lorem ipsum。',
+    tags: ['模板', '个人主页', '作品集'], accent: '#e85d1f',
   },
 ]
