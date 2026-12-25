@@ -2137,7 +2137,7 @@ function TextMarquee() {
 
 function StatsRow() {
   const stats = [
-    { v: 166, suffix: ' 个', label: '能点的组件' },
+    { v: 184, suffix: ' 个', label: '能点的组件' },
     { v: 11, suffix: ' 类', label: '组件分类' },
     { v: 100, suffix: '%', label: '带参数护栏' },
   ]
@@ -2449,7 +2449,7 @@ function TiltCard() {
           <span>移动倾斜 · 点击翻面</span>
         </div>
         <div className="an-tilt-face back">
-          <strong>166 个</strong>
+          <strong>184 个</strong>
           <span>参数决定手感</span>
         </div>
       </div>
@@ -3024,7 +3024,7 @@ function TestimonialWall() {
   )
 }
 function NumberTicker() {
-  const [val, setVal] = useState(166)
+  const [val, setVal] = useState(184)
   const digits = String(val).padStart(3, '0').split('')
   return (
     <div className="af-ticker-wrap">
@@ -3973,6 +3973,187 @@ function PortfolioFull() {
   )
 }
 
+function VirtualList() {
+  const [start, setStart] = useState(0)
+  const total = 10000
+  const rowH = 44
+  const viewH = 220
+  const visible = Math.ceil(viewH / rowH) + 4
+  return (
+    <div className="vl-wrap">
+      <div className="vl-head">共 {total.toLocaleString()} 条 · 只渲染 {visible} 行</div>
+      <div
+        className="vl-scroll"
+        onScroll={(e) => setStart(Math.floor((e.target as HTMLDivElement).scrollTop / rowH))}
+      >
+        <div style={{ height: total * rowH, position: 'relative' }}>
+          {Array.from({ length: visible }).map((_, i) => {
+            const idx = start + i
+            if (idx >= total) return null
+            return (
+              <div key={idx} className="vl-row" style={{ top: idx * rowH }}>
+                <span>#{idx + 1}</span>订单记录 · 用户 {1000 + (idx % 900)}<em>¥{(idx * 37) % 900 + 49}</em>
+              </div>
+            )
+          })}
+        </div>
+      </div>
+    </div>
+  )
+}
+function Carousel() {
+  const slides = [
+    { t: '暖米白 · 烧橙', c: 'linear-gradient(135deg,#f6e3d3,#f0a35e)' },
+    { t: '鼠尾草绿', c: 'linear-gradient(135deg,#e8efe4,#9db98f)' },
+    { t: '雾蓝灰', c: 'linear-gradient(135deg,#e6ecf3,#8fa8c4)' },
+    { t: '藕荷粉', c: 'linear-gradient(135deg,#f3e8ef,#c49bb8)' },
+  ]
+  const [idx, setIdx] = useState(0)
+  useEffect(() => {
+    const t = setInterval(() => setIdx((v) => (v + 1) % slides.length), 4000)
+    return () => clearInterval(t)
+  }, [])
+  return (
+    <div className="car-wrap">
+      <div className="car-track" style={{ transform: `translateX(-${idx * 100}%)` }}>
+        {slides.map((s) => (
+          <div key={s.t} className="car-slide" style={{ background: s.c }}><strong>{s.t}</strong></div>
+        ))}
+      </div>
+      <button className="car-arrow left" onClick={() => setIdx((idx + slides.length - 1) % slides.length)} aria-label="上一张">‹</button>
+      <button className="car-arrow right" onClick={() => setIdx((idx + 1) % slides.length)} aria-label="下一张">›</button>
+      <div className="ba-dots car-dots">
+        {slides.map((_, i) => <i key={i} className={i === idx ? 'on' : ''} />)}
+      </div>
+    </div>
+  )
+}
+
+function Accordion() {
+  const [open, setOpen] = useState(0)
+  const items = [['怎么复制 Prompt？', '点卡片右下角复制，粘给你的 AI 就行。'], ['参数能改吗？', '能，参数是起点，手感自己调。'], ['支持哪些 AI？', 'Claude Code、Cursor、Codex 都行。']]
+  return <div className="acc">{items.map(([t, c], i) => (
+    <div key={t} className={'acc-item' + (open === i ? ' on' : '')}>
+      <button onClick={() => setOpen(open === i ? -1 : i)}>{t}<span>⌄</span></button>
+      <div className="acc-body"><p>{c}</p></div>
+    </div>))}</div>
+}
+function SliderDemo() {
+  const [v, setV] = useState(62)
+  return <div className="sld-wrap"><div className="sld-val" style={{ left: v + '%' }}>{v}</div>
+    <input type="range" min={0} max={100} value={v} onChange={(e) => setV(+e.target.value)} className="sld"
+      style={{ background: `linear-gradient(90deg,#e85d1f ${v}%,#eee7db ${v}%)` }} />
+    <div className="sld-lab"><span>音量</span><span>{v}%</span></div></div>
+}
+function ProgressBar() {
+  const [v, setV] = useState(0)
+  useEffect(() => { const t = setInterval(() => setV((x) => (x >= 100 ? 0 : x + 4)), 160); return () => clearInterval(t) }, [])
+  return <div className="pb-wrap"><div className="pb-lab"><span>上传中</span><b>{v}%</b></div>
+    <div className="pb"><i style={{ width: v + '%', background: v >= 100 ? '#3d9970' : '#e85d1f' }} /></div></div>
+}
+function RadioCards() {
+  const [v, setV] = useState(1)
+  const opts = [['免费版', '¥0', '基础组件'], ['专业版', '¥29/月', '全部组件 + 模板'], ['团队版', '¥99/月', '多人协作']]
+  return <div className="rc">{opts.map(([t, p, d], i) => (
+    <button key={t} className={v === i ? 'on' : ''} onClick={() => setV(i)}>
+      <span className="rc-dot" /><strong>{t}</strong><em>{p}</em><small>{d}</small></button>))}</div>
+}
+function PopoverDemo() {
+  const [on, setOn] = useState(false)
+  return <div className="pop-wrap"><button className="demo-btn" onClick={() => setOn(!on)}>分享 ▾</button>
+    {on && <div className="pop"><i className="pop-arrow" /><strong>分享链接</strong>
+      <p>prompt-ui-phi.vercel.app</p><button className="demo-btn small" onClick={() => setOn(false)}>复制链接</button></div>}</div>
+}
+function AlertDialogDemo() {
+  const [on, setOn] = useState(false)
+  return <div><button className="demo-btn danger" onClick={() => setOn(true)}>删除项目</button>
+    {on && <div className="ad-mask" onClick={() => setOn(false)}><div className="ad" onClick={(e) => e.stopPropagation()}>
+      <strong>确定删除？</strong><p>删除后无法恢复，168 个组件的配置会一起没。</p>
+      <div><button className="demo-btn ghost" onClick={() => setOn(false)}>取消</button>
+      <button className="demo-btn danger" onClick={() => setOn(false)}>删除</button></div></div></div>}</div>
+}
+function SortList() {
+  const [items, setItems] = useState(['写周报', '复盘数据', '发推文', '整理组件库'])
+  const drag = useRef(-1)
+  return <div className="sl">{items.map((t, i) => (
+    <div key={t} draggable className="sl-row"
+      onDragStart={() => { drag.current = i }}
+      onDragOver={(e) => { e.preventDefault(); if (drag.current !== i) { const n = [...items]; const [m] = n.splice(drag.current, 1); n.splice(i, 0, m); drag.current = i; setItems(n) } }}>
+      <span>⠿</span>{t}</div>))}</div>
+}
+function DateRange() {
+  const [a, setA] = useState(8); const [b, setB] = useState(14)
+  const pick = (d: number) => { if (a && b) { setA(d); setB(0) } else if (d > a) setB(d); else { setB(a); setA(d) } }
+  return <div className="dr"><div className="dr-head">2026 年 12 月</div><div className="dr-grid">
+    {Array.from({ length: 31 }).map((_, i) => { const d = i + 1
+      const cls = d === a || d === b ? 'edge' : b && d > a && d < b ? 'in' : ''
+      return <button key={d} className={cls} onClick={() => pick(d)}>{d}</button> })}</div>
+    <div className="dr-lab">{a ? `12月${a}日` : '选开始'} → {b ? `12月${b}日` : '选结束'}</div></div>
+}
+function SortableTable() {
+  const rows = [['组件库', 168, 92], ['工作台', 57, 88], ['绘本号', 23, 76], ['晚晚号', 16, 81]]
+  const [key, setKey] = useState(1); const [asc, setAsc] = useState(false)
+  const sorted = [...rows].sort((x, y) => asc ? +x[key] - +y[key] : +y[key] - +x[key])
+  const head = (label: string, k: number) => <th onClick={() => { if (key === k) setAsc(!asc); else { setKey(k); setAsc(false) } }}>{label}{key === k ? (asc ? ' ↑' : ' ↓') : ''}</th>
+  return <table className="st"><thead><tr><th>项目</th>{head('数量', 1)}{head('评分', 2)}</tr></thead>
+    <tbody>{sorted.map((r) => <tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody></table>
+}
+function AreaChart() {
+  const pts = [20, 35, 28, 48, 42, 65, 58, 80]
+  const path = pts.map((y, i) => `${i * 52},${110 - y}`).join(' ')
+  const [hov, setHov] = useState(-1)
+  return <div className="ac"><svg viewBox="0 0 364 120" onMouseLeave={() => setHov(-1)}>
+    <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stopColor="#e85d1f" stopOpacity=".28" /><stop offset="1" stopColor="#e85d1f" stopOpacity="0" /></linearGradient></defs>
+    <polygon points={`0,120 ${path} 364,120`} fill="url(#ag)" />
+    <polyline points={path} fill="none" stroke="#e85d1f" strokeWidth="2.5" strokeLinejoin="round" />
+    {pts.map((y, i) => <circle key={i} cx={i * 52} cy={110 - y} r={hov === i ? 6 : 3.5} fill="#fff" stroke="#e85d1f" strokeWidth="2"
+      onMouseEnter={() => setHov(i)} />)}
+    {hov >= 0 && <text x={hov * 52} y={92 - pts[hov]} textAnchor="middle" fontSize="14" fontWeight="700" fill="#1a1815">{pts[hov]}k</text>}
+  </svg><div className="ac-lab">近 8 周访问量{hov >= 0 ? ` · 第 ${hov + 1} 周 ${pts[hov]}k` : ''}</div></div>
+}
+function PriceTick() {
+  const [v, setV] = useState(128.4); const [dir, setDir] = useState(0)
+  useEffect(() => { const t = setInterval(() => setV((x) => { const d = (Math.random() - 0.46) * 3; setDir(d > 0 ? 1 : -1); return Math.max(90, x + d) }), 1400); return () => clearInterval(t) }, [])
+  return <div className="pt"><small>BTC / USDT</small>
+    <strong className={dir > 0 ? 'up' : dir < 0 ? 'down' : ''} key={v.toFixed(2)}>{v.toFixed(2)}</strong>
+    <span>{dir >= 0 ? '▲' : '▼'} 实时变动</span></div>
+}
+function SharedLayout() {
+  const [open, setOpen] = useState(-1)
+  const cards = [['磁吸按钮', '#f6e3d3'], ['液态玻璃', '#e8efe4'], ['灵动岛', '#e6ecf3']]
+  return <div className="shl">{open < 0
+    ? cards.map(([t, c], i) => <button key={t} style={{ background: c }} onClick={() => setOpen(i)}>{t}</button>)
+    : <div className="shl-big" style={{ background: cards[open][1] }} onClick={() => setOpen(-1)}>
+        <strong>{cards[open][0]}</strong><p>点任意处缩回列表</p></div>}</div>
+}
+function IconPicker() {
+  const icons = ['⌂', '★', '♥', '⚙', '✉', '♪', '☁', '⚡', '✎', '🔍', '📷', '🎁']
+  const [sel, setSel] = useState(1); const [q, setQ] = useState('')
+  return <div className="ip"><input placeholder="搜索图标…" value={q} onChange={(e) => setQ(e.target.value)} />
+    <div className="ip-grid">{icons.filter((_, i) => !q || String(i).includes(q)).map((ic, i) =>
+      <button key={ic} className={sel === i ? 'on' : ''} onClick={() => setSel(i)}>{ic}</button>)}</div></div>
+}
+function PromiseToast() {
+  const [st, setSt] = useState(0)
+  const go = () => { setSt(1); setTimeout(() => setSt(2), 1400); setTimeout(() => setSt(0), 3400) }
+  return <div className="pto-wrap"><button className="demo-btn" onClick={go}>提交保存</button>
+    {st > 0 && <div className="pto">{st === 1 ? <><i className="pto-spin" />保存中…</> : <><i className="pto-ok">✓</i>已保存</>}</div>}</div>
+}
+function CmdGroups() {
+  const [q, setQ] = useState('')
+  const groups: [string, string[]][] = [['最近', ['打开组件库', '复制 Prompt']], ['操作', ['新建项目', '导出图片', '分享链接']]]
+  return <div className="cg"><input placeholder="⌘K 搜索命令…" value={q} onChange={(e) => setQ(e.target.value)} />
+    {groups.map(([g, items]) => { const f = items.filter((x) => x.includes(q)); return f.length ? (
+      <div key={g}><div className="cg-g">{g}</div>{f.map((x) => <div key={x} className="cg-row">{x}<kbd>↵</kbd></div>)}</div>) : null })}
+    {q && !groups.some(([, items]) => items.some((x) => x.includes(q))) && <div className="cg-empty">没找到，换个词试试</div>}</div>
+}
+function ToggleGroup() {
+  const opts = ['列表', '网格', '看板']; const [v, setV] = useState(1)
+  return <div className="tg"><i style={{ transform: `translateX(${v * 100}%)` }} />
+    {opts.map((t, i) => <button key={t} className={v === i ? 'on' : ''} onClick={() => setV(i)}>{t}</button>)}</div>
+}
+
 const DEMOS: Record<string, () => ReactNode> = {
   magnetic: () => <Magnetic />,
   switch: () => <ElasticSwitch />,
@@ -4144,6 +4325,24 @@ const DEMOS: Record<string, () => ReactNode> = {
   careertimeline: () => <CareerTimeline />,
   contactcta: () => <ContactCta />,
   portfoliofull: () => <PortfolioFull />,
+  virtuallist: () => <VirtualList />,
+  carousel: () => <Carousel />,
+  accordion: () => <Accordion />,
+  slider: () => <SliderDemo />,
+  progressbar: () => <ProgressBar />,
+  radiocards: () => <RadioCards />,
+  popover: () => <PopoverDemo />,
+  alertdialog: () => <AlertDialogDemo />,
+  sortlist: () => <SortList />,
+  daterange: () => <DateRange />,
+  sortabletable: () => <SortableTable />,
+  areachart: () => <AreaChart />,
+  pricetick: () => <PriceTick />,
+  sharedlayout: () => <SharedLayout />,
+  iconpicker: () => <IconPicker />,
+  promisetoast: () => <PromiseToast />,
+  cmdgroups: () => <CmdGroups />,
+  togglegroup: () => <ToggleGroup />,
 }
 
 export function Demo({ id }: { id: string }) {

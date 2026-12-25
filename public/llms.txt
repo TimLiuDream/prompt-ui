@@ -1,6 +1,6 @@
 # Prompt UI
 
-> 好看的 UI 组件库：每个组件带实测参数与一键复制 Prompt，给 AI 编程工具执行。 共 166 个组件、11 个分类。
+> 好看的 UI 组件库：每个组件带实测参数与一键复制 Prompt，给 AI 编程工具执行。 共 184 个组件、11 个分类。
 
 ## 给 AI 的用法
 
@@ -9,18 +9,39 @@
 3. 执行其 prompt，把 {{占位符}} 替换为实际文案与主题色；params 里的数值是调好的标准，不要改。
 4. 配色守本站色系：暖米白 #FAF9F6、白面板、墨字 #1A1815、单点缀烧橙 #E85D1F；禁止蓝紫渐变 AI 风。
 
+## 现成库选型（别手搓）
+
+复杂交互优先用成熟开源库，本站 Prompt 负责参数与质感标准：
+
+- [交互类] 消息弹窗 Toast：sonner https://github.com/emilkowalski/sonner（本站对应：toast 滑入 / 可撤销提示条）
+- [交互类] 搜索命令面板：cmdk https://github.com/pacocoursey/cmdk（本站对应：命令搜索面板）
+- [交互类] 验证码输入：input-otp https://github.com/guilhermerodz/input-otp（本站对应：验证码输入）
+- [交互类] 拖拽排序：dnd-kit https://github.com/clauderic/dnd-kit（本站对应：项目看板拖拽 / 布局平滑换位）
+- [交互类] 气泡提示定位：floating-ui https://github.com/floating-ui/floating-ui（本站对应：工具提示 / 悬停预览卡）
+- [数据类] 数据表格：TanStack Table https://github.com/TanStack/table（本站对应：数据表格）
+- [数据类] 日历日期选择：react-day-picker https://github.com/gpbl/react-day-picker（本站对应：日期选择器）
+- [数据类] 文件拖放上传：react-dropzone https://github.com/react-dropzone/react-dropzone（本站对应：拖拽上传区 / 上传队列）
+- [数据类] 图表：recharts https://github.com/recharts/recharts（本站对应：图表描线 / 环形占比图）
+- [数据类] 虚拟列表：TanStack Virtual https://github.com/TanStack/virtual（本站对应：虚拟列表）
+- [动效类] 数字滚动：number-flow https://github.com/barvian/number-flow（本站对应：数字滚动 / 数字里程表）
+- [动效类] 轮播图：embla-carousel https://github.com/davidjerleke/embla-carousel（本站对应：轮播图 / 图片查看器）
+- [动效类] 动画引擎：motion https://github.com/motiondivision/motion（本站对应：动效分类全套参数）
+- [动效类] 骨架屏：react-loading-skeleton https://github.com/dvtng/react-loading-skeleton（本站对应：骨架屏）
+- [基础类] 无障碍原语：radix-ui https://github.com/radix-ui/primitives（本站对应：弹窗 / 下拉 / 标签页的参数标准）
+- [基础类] 图标：lucide https://github.com/lucide-icons/lucide（本站对应：—）
+
 ## 分类索引
 
-- 按钮（Buttons，12 个）：磁吸、波纹、液态玻璃
-- 卡片（Cards，29 个）：支付成功、成就解锁、人物卡片等
-- 导航（Navigation，11 个）：滑动标签页，指示器弹簧跟随
-- 表单（Forms，21 个）：心情选择器、校验抖动
-- 弹窗（Modals，13 个）：弹簧弹窗、Toast、底部弹层
-- 加载（Loading，4 个）：骨架屏、进度环、打字指示器
+- 按钮（Buttons，13 个）：磁吸、波纹、液态玻璃
+- 卡片（Cards，30 个）：支付成功、成就解锁、人物卡片等
+- 导航（Navigation，13 个）：滑动标签页，指示器弹簧跟随
+- 表单（Forms，25 个）：心情选择器、校验抖动
+- 弹窗（Modals，17 个）：弹簧弹窗、Toast、底部弹层
+- 加载（Loading，5 个）：骨架屏、进度环、打字指示器
 - AI（AI，15 个）：Agent 轨迹、决策收件箱、思考中
 - 落地页（Landing，15 个）：视差 Hero、定价表、大字页脚
-- 数据（Data，17 个）：图表、排行榜、资产净值
-- 动效（Motion，21 个）：灵动岛、礼花、长按蓄力
+- 数据（Data，21 个）：图表、排行榜、资产净值
+- 动效（Motion，22 个）：灵动岛、礼花、长按蓄力
 - 模板（Templates，8 个）：个人主页、作品集整页
 
 ## 组件清单（名称 · 场景）
@@ -191,3 +212,21 @@
 - [模板] 经历时间线（Career Timeline）：工作经历纵向时间线。
 - [模板] 联系合作区（Contact CTA）：主页收尾：合作邀约 + 邮箱一键复制。
 - [模板] 个人主页整页模板（Portfolio Full Page）：整页成套：首屏+作品+关于+经历+联系，一条 Prompt 出全页。
+- [数据] 虚拟列表（Virtual List）：上万条数据列表只渲染可见区，滚动不卡。
+- [卡片] 轮播图（Carousel）：图片/卡片横向轮播：拖拽、自动播放、进度点。
+- [导航] 手风琴折叠（Accordion）：FAQ/设置分组：点标题展开内容，其余自动收起。
+- [表单] 滑杆（Slider）：音量/亮度/价格区间：拖动圆点连续调值。
+- [加载] 进度条（Progress Bar）：上传/任务进度：一条横条走满。
+- [表单] 单选卡片组（Radio Cards）：选套餐/选方案：整卡可点，选中描边。
+- [弹窗] 弹出层气泡（Popover）：点按钮弹出小面板：带箭头、贴边自动翻转。
+- [弹窗] 警告确认框（Alert Dialog）：删除/危险操作二次确认：必须明确点按钮。
+- [导航] 拖拽排序列表（Sortable List）：待办/播放列表拖动调顺序，其余让位。
+- [表单] 日期范围选择（Date Range）：订房/报表选起止日期，区间高亮。
+- [数据] 可排序数据表（Sortable Table）：点表头按列排序，箭头指示方向。
+- [数据] 面积趋势图（Area Chart）：趋势走势：折线下填渐变，悬停看数值。
+- [数据] 价格变动数字（Price Tick）：行情/余额变化：数字滚动 + 涨跌闪色。
+- [动效] 共享元素转场（Shared Layout）：列表卡片点开变详情页，同一元素平滑放大。
+- [表单] 图标选择器（Icon Picker）：选图标：网格 + 搜索，选中高亮。
+- [弹窗] 异步状态 Toast（Promise Toast）：提交后：加载转圈→成功打勾，同一条变形。
+- [弹窗] 命令搜索分组（Command Groups）：⌘K 面板：结果按分组排，键盘上下选。
+- [按钮] 切换按钮组（Toggle Group）：视图切换：列表/网格/看板三选一。

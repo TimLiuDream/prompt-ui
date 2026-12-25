@@ -10,7 +10,7 @@ AI 生成界面最大的问题不是不会写代码，是参数全靠猜：动�
 
 ## 组件目录
 
-共 166 个：按钮 12 / 卡片 29 / 导航 11 / 表单 21 / 弹窗 13 / 加载 4 / AI 15 / 落地页 15 / 数据 17 / 动效 21
+共 184 个：按钮 12 / 卡片 29 / 导航 11 / 表单 21 / 弹窗 13 / 加载 4 / AI 15 / 落地页 15 / 数据 17 / 动效 21
 
 ### 按钮
 
@@ -155,3 +155,14 @@ src/
 
 两个文件由 `scripts/gen-manifest.mjs` 从 `src/data/components.ts` 自动生成（已挂进 `npm run build`），加组件后自动更新。
 - 模板分类 8 个（个人主页首屏/作品集网格/项目案例卡/关于我双栏/技能矩阵/经历时间线/联系合作区/个人主页整页模板），分类扩到 11 个。
+
+## 现成库选型（别手搓）
+
+复杂交互优先用成熟开源库，本站 Prompt 负责参数与质感标准。清单同步在 `llms.txt` 与 `components.json` 的 `libraries` 字段：
+
+- 交互类：sonner（Toast）、cmdk（搜索面板）、input-otp（验证码）、dnd-kit（拖拽排序）、floating-ui（气泡定位）
+- 数据类：TanStack Table（表格）、react-day-picker（日历）、react-dropzone（上传）、recharts（图表）、TanStack Virtual（虚拟列表）
+- 动效类：number-flow（数字滚动）、embla-carousel（轮播）、motion（动画引擎）、react-loading-skeleton（骨架屏）
+- 基础类：radix-ui（无障碍原语）、lucide（图标）
+
+用法直接跟 agent 说：「组件优先从这份清单里选，不要手搓，弹窗用 sonner，搜索用 cmdk」。
