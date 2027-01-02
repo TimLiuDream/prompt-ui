@@ -2137,7 +2137,7 @@ function TextMarquee() {
 
 function StatsRow() {
   const stats = [
-    { v: 184, suffix: ' 个', label: '能点的组件' },
+    { v: 197, suffix: ' 个', label: '能点的组件' },
     { v: 11, suffix: ' 类', label: '组件分类' },
     { v: 100, suffix: '%', label: '带参数护栏' },
   ]
@@ -2449,7 +2449,7 @@ function TiltCard() {
           <span>移动倾斜 · 点击翻面</span>
         </div>
         <div className="an-tilt-face back">
-          <strong>184 个</strong>
+          <strong>197 个</strong>
           <span>参数决定手感</span>
         </div>
       </div>
@@ -3024,7 +3024,7 @@ function TestimonialWall() {
   )
 }
 function NumberTicker() {
-  const [val, setVal] = useState(184)
+  const [val, setVal] = useState(197)
   const digits = String(val).padStart(3, '0').split('')
   return (
     <div className="af-ticker-wrap">
@@ -4154,6 +4154,111 @@ function ToggleGroup() {
     {opts.map((t, i) => <button key={t} className={v === i ? 'on' : ''} onClick={() => setV(i)}>{t}</button>)}</div>
 }
 
+function HpBar() {
+  const [hp, setHp] = useState(82); const [ghost, setGhost] = useState(82)
+  const hit = () => { const n = hp <= 18 ? 100 : hp - 17; setHp(n); setTimeout(() => setGhost(n), 350) }
+  return <div className="hp-wrap" onClick={hit} title="点我挨打">
+    <div className="hp-row"><span>术士 · Lv.10</span><b>{hp}/100</b></div>
+    <div className={'hp-bar' + (hp < 25 ? ' low' : '')}><i className="hp-ghost" style={{ width: ghost + '%' }} /><i className="hp-fill" style={{ width: hp + '%' }} /></div>
+    <div className="hp-bar mp"><i className="hp-fill" style={{ width: '64%' }} /></div>
+    <small>点一下挨打，看白残影追赶</small></div>
+}
+function Cooldown() {
+  const [left, setLeft] = useState(0)
+  useEffect(() => { if (!left) return; const t = setInterval(() => setLeft((v) => Math.max(0, +(v - 0.1).toFixed(1))), 100); return () => clearInterval(t) }, [left > 0])
+  const pct = left / 5 * 360
+  return <button className="cd" onClick={() => !left && setLeft(5)}>
+    <span className="cd-icon">炎</span>
+    {left > 0 && <><i style={{ background: `conic-gradient(rgba(26,24,21,.72) ${pct}deg, transparent ${pct}deg)` }} /><b>{left.toFixed(1)}</b></>}
+    <small>火球术</small></button>
+}
+function Backpack() {
+  const items = [['剑', 1, '#5b8fd6'], ['药', 12, '#5da85d'], ['盾', 1, '#e85d1f'], ['', 0, ''], ['弓', 1, '#a39c90'], ['玉', 3, '#5b8fd6'], ['肉', 8, '#a39c90'], ['', 0, ''], ['卷', 2, '#5da85d'], ['金', 256, '#e8b13c'], ['', 0, ''], ['宠', 1, '#e85d1f']]
+  const [sel, setSel] = useState(2)
+  return <div className="bp">{items.map(([ic, n, c], i) => (
+    <button key={i} className={'bp-cell' + (sel === i ? ' on' : '') + (!ic ? ' empty' : '')}
+      style={ic ? { borderColor: c as string } : undefined} onClick={() => setSel(i)}>
+      {ic as string}{+n > 1 && <em>{n}</em>}</button>))}</div>
+}
+function QualityFrame() {
+  const qs = [['普通', '#c9c0ae', 1], ['优良', '#5da85d', 2], ['精致', '#5b8fd6', 2], ['神话', '#e85d1f', 3]]
+  return <div className="qf">{qs.map(([t, c, w]) => (
+    <div key={t as string} className={t === '神话' ? 'qf-myth' : ''} style={{ border: `${w}px solid ${c}` }}>
+      <span>剑</span><small style={{ color: c as string }}>{t}</small></div>))}</div>
+}
+function DamageFloat() {
+  const [nums, setNums] = useState<{ id: number; v: number; crit: boolean; x: number }[]>([])
+  const hit = () => { const crit = Math.random() < 0.3; const id = Date.now() + Math.random()
+    setNums((n) => [...n.slice(-11), { id, v: crit ? 1288 : 320 + Math.floor(Math.random() * 200), crit, x: 30 + Math.random() * 40 }])
+    setTimeout(() => setNums((n) => n.filter((m) => m.id !== id)), 850) }
+  return <div className="df" onClick={hit}><span className="df-mon">野猪王</span>
+    {nums.map((n) => <b key={n.id} className={n.crit ? 'crit' : ''} style={{ left: n.x + '%' }}>{n.crit ? '暴击 ' : ''}{n.v}</b>)}
+    <small>点野猪打它</small></div>
+}
+function QuestTracker() {
+  const [n, setN] = useState(3)
+  return <div className="qt" onClick={() => setN(n >= 10 ? 0 : n + 1)}>
+    <strong>主线任务</strong>
+    <p>清剿芒砀山野猪 <b className={n >= 10 ? 'done' : ''}>{n >= 10 ? '✓ 完成' : `${n}/10`}</b></p>
+    <p className="qt-sub">支线：给张老师带封信</p><small>点一下推进度</small></div>
+}
+function Minimap() {
+  const [deg, setDeg] = useState(35)
+  return <div className="mm" onClick={() => setDeg(deg + 45)}>
+    <i className="mm-npc" style={{ left: '24%', top: '30%' }} /><i className="mm-mon" style={{ left: '70%', top: '62%' }} />
+    <i className="mm-quest" style={{ left: '78%', top: '22%' }}>!</i>
+    <span className="mm-arrow" style={{ transform: `translate(-50%,-50%) rotate(${deg}deg)` }}>▲</span>
+    <small>星宿村</small></div>
+}
+function GameDialog() {
+  const lines = ['少侠，芒砀山的野猪又下山拱地了。', '你去清剿十头，老夫教你一招火球术。', '记住，村里不遇怪，野外才打。']
+  const [li, setLi] = useState(0); const [chars, setChars] = useState(0)
+  useEffect(() => { setChars(0); const t = setInterval(() => setChars((c) => { if (c >= lines[li].length) { clearInterval(t); return c } return c + 1 }), 28); return () => clearInterval(t) }, [li])
+  const next = () => { if (chars < lines[li].length) setChars(lines[li].length); else setLi((li + 1) % lines.length) }
+  return <div className="gd" onClick={next}><span className="gd-name">指导师</span>
+    <p>{lines[li].slice(0, chars)}</p><i>▼</i></div>
+}
+function Gacha() {
+  const cards = [['剑', false], ['药', false], ['龙', true], ['盾', false], ['玉', false]]
+  const [open, setOpen] = useState(false)
+  return <div className="gc-wrap"><div className="gc">{cards.map(([ic, rare], i) => (
+    <div key={i} className={'gc-card' + (open ? ' open' : '') + (rare ? ' rare' : '')} style={{ transitionDelay: open ? i * 180 + 'ms' : '0ms' }}>
+      <div className="gc-inner"><div className="gc-back">?</div><div className="gc-face">{ic}</div></div></div>))}</div>
+    <button className="demo-btn small" onClick={() => setOpen(!open)}>{open ? '收起' : '十连抽'}</button></div>
+}
+function Podium() {
+  const p = [['银', '小明', 88], ['冠', 'tim', 120], ['铜', '阿强', 70]]
+  return <div className="pod">{p.map(([ic, name, h], i) => (
+    <div key={name as string} className="pod-col"><span>{ic}</span><b>{name}</b>
+      <i style={{ height: h as number, animationDelay: i * 120 + 'ms' }}>{[2, 1, 3][i]}</i></div>))}</div>
+}
+function ExpBar() {
+  const [exp, setExp] = useState(40); const [lv, setLv] = useState(10); const [up, setUp] = useState(false)
+  const gain = () => { const n = exp + 35; if (n >= 100) { setExp(n - 100); setLv(lv + 1); setUp(true); setTimeout(() => setUp(false), 950) } else setExp(n) }
+  return <div className="exp-wrap" onClick={gain}>{up && <b className="exp-up">升级！Lv.{lv}</b>}
+    <div className="hp-row"><span>Lv.{lv}</span><b>{exp}/100</b></div>
+    <div className="hp-bar exp"><i className="hp-fill" style={{ width: exp + '%' }} /></div>
+    <small>点一下得经验</small></div>
+}
+function Joystick() {
+  const [pos, setPos] = useState({ x: 0, y: 0 })
+  const ref = useRef<HTMLDivElement>(null)
+  const move = (e: PointerEvent) => { const r = ref.current!.getBoundingClientRect()
+    let x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2)
+    const d = Math.hypot(x, y); if (d > 40) { x = x / d * 40; y = y / d * 40 } setPos({ x, y }) }
+  return <div className="joy" ref={ref} onPointerDown={move} onPointerMove={(e) => e.buttons && move(e)}
+    onPointerUp={() => setPos({ x: 0, y: 0 })} onPointerLeave={() => setPos({ x: 0, y: 0 })}>
+    <i style={{ transform: `translate(calc(-50% + ${pos.x}px), calc(-50% + ${pos.y}px))` }} /></div>
+}
+function BossHp() {
+  const [hp, setHp] = useState(76)
+  return <div className="boss" onClick={() => setHp(hp <= 12 ? 100 : hp - 16)}>
+    <strong>芒砀山野猪王</strong>
+    <div className="boss-bar"><i style={{ width: hp + '%' }} />
+      {[25, 50, 75].map((t) => <em key={t} style={{ left: t + '%' }} />)}</div>
+    <small>{hp}% · 点一下打它</small></div>
+}
+
 const DEMOS: Record<string, () => ReactNode> = {
   magnetic: () => <Magnetic />,
   switch: () => <ElasticSwitch />,
@@ -4343,6 +4448,19 @@ const DEMOS: Record<string, () => ReactNode> = {
   promisetoast: () => <PromiseToast />,
   cmdgroups: () => <CmdGroups />,
   togglegroup: () => <ToggleGroup />,
+  hpbar: () => <HpBar />,
+  cooldown: () => <Cooldown />,
+  backpack: () => <Backpack />,
+  qualityframe: () => <QualityFrame />,
+  damagefloat: () => <DamageFloat />,
+  questtracker: () => <QuestTracker />,
+  minimap: () => <Minimap />,
+  gamedialog: () => <GameDialog />,
+  gacha: () => <Gacha />,
+  podium: () => <Podium />,
+  expbar: () => <ExpBar />,
+  joystick: () => <Joystick />,
+  bosshp: () => <BossHp />,
 }
 
 export function Demo({ id }: { id: string }) {

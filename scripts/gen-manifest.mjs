@@ -58,6 +58,7 @@ const manifest = {
   total: items.length,
   categories: cats.map((c) => ({ ...c, count: items.filter((i) => i.category === c.id).length })),
   libraries: LIBRARIES,
+  assets: '/assets.json',
   components: items,
 }
 writeFileSync('public/components.json', JSON.stringify(manifest, null, 2))
@@ -79,6 +80,10 @@ const lines = [
   '复杂交互优先用成熟开源库，本站 Prompt 负责参数与质感标准：',
   '',
   ...LIBRARIES.map((l) => `- [${l.group}] ${l.use}：${l.name} ${l.repo}（本站对应：${l.ours}）`),
+  '',
+  '## 游戏素材区（与组件分开）',
+  '',
+  '素材预览与清单见 /assets.json（画风：扁平 Q 版萌系）；全量原图在游戏仓 godot/assets/。游戏 UI 组件在「游戏」分类。',
   '',
   '## 分类索引',
   '',

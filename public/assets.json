@@ -1,0 +1,74 @@
+{
+  "name": "游戏素材区（与组件库分开）",
+  "note": "预览图在本仓 public/assets/game/；全量素材（3142 文件约 131MB：图标/立绘/地图/动作帧/特效）在游戏仓 godot/assets/，不塞进本仓免得部署臃肿。做游戏时先看预览定画风，再去游戏仓取原图。",
+  "style": "扁平 Q 版萌系，约 2 头身大头圆脸，扁平色块，蓝天绿山；图标真 1:1 方图、透明底",
+  "previews": [
+    {
+      "file": "/assets/game/characters.webp",
+      "label": "角色立绘"
+    },
+    {
+      "file": "/assets/game/frames.webp",
+      "label": "动作帧序列"
+    },
+    {
+      "file": "/assets/game/map-liangshan.webp",
+      "label": "梁山地图"
+    },
+    {
+      "file": "/assets/game/map-qinghe.webp",
+      "label": "清河地图"
+    },
+    {
+      "file": "/assets/game/map-jingyang.webp",
+      "label": "景阳冈地图"
+    },
+    {
+      "file": "/assets/game/mage.webp",
+      "label": "术士主角"
+    },
+    {
+      "file": "/assets/game/wusong.webp",
+      "label": "武松"
+    },
+    {
+      "file": "/assets/game/fox.webp",
+      "label": "狐狸宠物"
+    },
+    {
+      "file": "/assets/game/tiger.webp",
+      "label": "老虎宠物"
+    },
+    {
+      "file": "/assets/game/battle.webp",
+      "label": "战斗场景"
+    }
+  ],
+  "packs": [
+    {
+      "name": "装备/物品图标",
+      "count": "图标续编号至 71+，多批日终包",
+      "format": "1600×1600 透明/洋红底"
+    },
+    {
+      "name": "角色立绘与宠物",
+      "count": "主角/武松/宠物多批",
+      "format": "透明底 PNG/WebP"
+    },
+    {
+      "name": "地图",
+      "count": "星宿村/梁山/清河/景阳冈等",
+      "format": "大图，导入 Godot 前转 WebP"
+    },
+    {
+      "name": "动作帧",
+      "count": "走/攻/施法等 29 条动画 752 真实帧",
+      "format": "帧序列，零插值"
+    },
+    {
+      "name": "特效与道具",
+      "count": "vfx/props 多目录",
+      "format": "透明底"
+    }
+  ]
+}

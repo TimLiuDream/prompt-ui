@@ -1,4 +1,4 @@
-export type CategoryId = 'button' | 'card' | 'nav' | 'form' | 'modal' | 'loading' | 'ai' | 'landing' | 'data' | 'motion' | 'template'
+export type CategoryId = 'button' | 'card' | 'nav' | 'form' | 'modal' | 'loading' | 'ai' | 'landing' | 'data' | 'motion' | 'template' | 'game'
 
 export interface Category {
   id: CategoryId
@@ -20,6 +20,7 @@ export const CATEGORIES: Category[] = [
   { id: 'data', name: '数据', en: 'Data', blurb: '图表、排行榜、资产净值' },
   { id: 'motion', name: '动效', en: 'Motion', blurb: '灵动岛、礼花、长按蓄力' },
   { id: 'template', name: '模板', en: 'Templates', blurb: '个人主页、作品集整页' },
+  { id: 'game', name: '游戏', en: 'Game UI', blurb: '血条、背包、抽卡、摇杆' },
 ]
 
 export interface ComponentItem {
@@ -1682,5 +1683,96 @@ export const ITEMS: ComponentItem[] = [
     params: '滑块背景 **280ms** 弹簧滑动到选中项；文字色同步反转。',
     prompt: '做一个切换按钮组（radix ToggleGroup）：几个选项排一排，选中项下方有滑块背景 280ms 弹簧滑过去，文字同步变白。整组一个焦点，方向键切换。',
     tags: ['按钮', '切换', 'radix'], accent: '#e85d1f',
+  },
+  {
+    id: 'hpbar', cat: 'game', name: '血蓝条', en: 'HP / MP Bar',
+    scene: '角色血量蓝量：掉血有白色残影追赶。',
+    params: '掉血瞬间红条先走，白残影延迟 **350ms** 追赶 **600ms**；低血量 **<25%** 脉冲闪烁。',
+    prompt: '做一个游戏血蓝条：血条红色、蓝条蓝色，掉血时红条立刻缩短，白色残影延迟 350ms 再用 600ms 追上，让玩家看清掉了多少。血量低于 25% 时整条脉冲闪烁并轻微抖动。数字写在条内右侧，等宽字体。',
+    tags: ['游戏', 'HUD'], accent: '#e85d1f',
+  },
+  {
+    id: 'cooldown', cat: 'game', name: '技能冷却', en: 'Skill Cooldown',
+    scene: '技能图标冷却遮罩：扇形扫过恢复。',
+    params: '遮罩从 **360°** 扇形收拢，剩余秒数居中；就绪时闪光 **300ms** + 图标弹跳 **1.15**。',
+    prompt: '做一个技能冷却图标：释放后图标变灰，扇形遮罩随冷却时间收拢，剩余秒数大字居中。冷却结束瞬间闪光 300ms、图标弹跳 1.15 倍提示可用。冷却中点击给一个左右抖动反馈。',
+    tags: ['游戏', '技能'], accent: '#e85d1f',
+  },
+  {
+    id: 'backpack', cat: 'game', name: '背包格子', en: 'Inventory Grid',
+    scene: '背包/仓库格子：品质边框、数量角标、拖拽换位。',
+    params: '格子 **64px** 圆角 **12px**，数量右下角标；选中描边烧橙，空格虚线弱化。',
+    prompt: '做一个游戏背包格子区：64px 方格网格，每格物品图标居中、数量右下角小字、品质用边框颜色区分。空格子虚线弱化，选中格烧橙描边放大 1.05。支持拖拽换位，拖起时原格半透明。',
+    tags: ['游戏', '背包'], accent: '#e85d1f',
+  },
+  {
+    id: 'qualityframe', cat: 'game', name: '装备品质框', en: 'Rarity Frame',
+    scene: '装备品质：普通灰、优良绿、精致蓝、神话橙发光。',
+    params: '神话框外发光呼吸 **1.6s**；品质越高边框越厚（**1/2/2/3px**）。',
+    prompt: '做一套装备品质边框：普通灰 1px、优良绿 2px、精致蓝 2px、神话橙 3px 带外发光呼吸 1.6s。图标居中、等级角标左上。品质色只用在边框和名字上，不要整卡染色。',
+    tags: ['游戏', '装备'], accent: '#e85d1f',
+  },
+  {
+    id: 'damagefloat', cat: 'game', name: '伤害飘字', en: 'Damage Numbers',
+    scene: '打怪伤害数字上飘渐隐，暴击放大。',
+    params: '上飘 **48px** 用 **800ms**，暴击字号 **1.6 倍** + 抖动；同屏最多 **12** 个防刷屏。',
+    prompt: '做一个伤害飘字：命中时数字从目标头顶上飘 48px、800ms 渐隐，带轻微左右随机偏移。暴击字号 1.6 倍、橙色加抖动。同屏最多保留 12 个，超了合并显示总伤害。',
+    tags: ['游戏', '战斗'], accent: '#e85d1f',
+  },
+  {
+    id: 'questtracker', cat: 'game', name: '任务追踪', en: 'Quest Tracker',
+    scene: '右上角任务列表：进度更新闪一下。',
+    params: '新任务滑入 **350ms**；进度数字变化时高亮 **600ms**，完成打勾变绿。',
+    prompt: '做一个任务追踪面板：固定右上角，任务名加进度如 3/10。新任务从右侧滑入 350ms，进度更新时数字高亮 600ms，全部完成打勾变绿后 2 秒淡出。面板半透明不挡画面。',
+    tags: ['游戏', '任务'], accent: '#e85d1f',
+  },
+  {
+    id: 'minimap', cat: 'game', name: '小地图', en: 'Minimap',
+    scene: '右上角小地图：玩家箭头、NPC 点、任务标记脉冲。',
+    params: '圆形裁切 **140px**，任务标记脉冲 **1.2s**；玩家箭头随朝向旋转。',
+    prompt: '做一个游戏小地图：140px 圆形裁切，底图简化色块，玩家是中心箭头随朝向旋转，NPC 黄点、怪物红点、任务标记烧橙脉冲 1.2s。点小地图放大成全屏大地图。',
+    tags: ['游戏', '地图'], accent: '#e85d1f',
+  },
+  {
+    id: 'gamedialog', cat: 'game', name: '游戏对话', en: 'Game Dialogue',
+    scene: 'NPC 对话框：打字机逐字、点任意处推进。',
+    params: '逐字 **28ms/字**，点一次补全、再点下一句；名字牌在框左上。',
+    prompt: '做一个游戏对话系统：底部对话框，NPC 名字牌在左上，台词打字机逐字出现 28ms 一字。点任意处：打字中则立刻补全，打完则下一句。右下角小三角上下浮动提示可推进。',
+    tags: ['游戏', '对话'], accent: '#e85d1f',
+  },
+  {
+    id: 'gacha', cat: 'game', name: '抽卡翻牌', en: 'Gacha Reveal',
+    scene: '抽卡结果逐张翻开，稀有金光。',
+    params: '翻牌 **500ms** 逐张间隔 **180ms**；稀有卡翻开时金光放射 + 震屏 **120ms**。',
+    prompt: '做一个抽卡翻牌：卡背朝上排成一排，逐张 3D 翻开 500ms、间隔 180ms。稀有卡翻开瞬间金光放射加轻微震屏 120ms，普通卡平静翻开。全部翻完出现「再来十连」按钮。',
+    tags: ['游戏', '抽卡'], accent: '#e85d1f',
+  },
+  {
+    id: 'podium', cat: 'game', name: '领奖台', en: 'Leaderboard Podium',
+    scene: '排行榜前三领奖台：冠亚季军高低台。',
+    params: '冠军台最高居中，入场依次升起 **600ms** 交错；冠军加皇冠 + 光晕。',
+    prompt: '做一个排行榜领奖台：前三名站高低台，冠军居中最高，入场三台依次升起 600ms 交错 120ms。头像圆形带名次徽章，冠军加皇冠和呼吸光晕。台下接 4 名以后列表。',
+    tags: ['游戏', '排行'], accent: '#e85d1f',
+  },
+  {
+    id: 'expbar', cat: 'game', name: '经验升级', en: 'EXP Level Up',
+    scene: '经验条涨满升级：金光 + 等级跳字。',
+    params: '经验填充 **500ms**，满格闪光后清零溢出带入下一级；升级字上浮 **900ms**。',
+    prompt: '做一个经验条升级反馈：经验填充 500ms 平滑增长，涨满瞬间整条闪金光，溢出经验带入下一级不清零浪费。等级数字跳动放大，头顶「升级！」上浮 900ms 渐隐。',
+    tags: ['游戏', '成长'], accent: '#e85d1f',
+  },
+  {
+    id: 'joystick', cat: 'game', name: '虚拟摇杆', en: 'Virtual Joystick',
+    scene: '手游虚拟摇杆：拇指拖动方向移动。',
+    params: '底座 **120px** 半透明，摇杆头跟随上限 **40px**；松手 **200ms** 弹回中心。',
+    prompt: '做一个虚拟摇杆：左下 120px 半透明底座，拇指按下出现摇杆头，跟随手指移动上限 40px，方向和力度实时输出。松手 200ms 弹回中心。摇杆区域只响应单指，不和技能按钮冲突。',
+    tags: ['游戏', '操作'], accent: '#e85d1f',
+  },
+  {
+    id: 'bosshp', cat: 'game', name: 'BOSS 血条', en: 'Boss HP Bar',
+    scene: '屏幕顶部 BOSS 大血条：阶段刻度。',
+    params: '宽 **70%** 居中，高 **18px**；阶段刻度线，破阶段时碎裂闪光。',
+    prompt: '做一个 BOSS 血条：屏幕顶部居中宽 70%、高 18px，BOSS 名字在条上方居中。血条带阶段刻度线，进入新阶段时刻度处闪光加 BOSS 名字抖动。掉血白残影追赶同普通血条。',
+    tags: ['游戏', 'BOSS'], accent: '#e85d1f',
   },
 ]
